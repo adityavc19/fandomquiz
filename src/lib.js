@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+export const VARIANT = 'sets'
 import cfg from './data/config.json'
 
 export const sb = createClient(cfg.url, cfg.key)
@@ -42,7 +43,8 @@ setInterval(flush, 3000)
 
 export function log(kind, o = {}) {
   if (!player) return
-  const { set_id = null, item_id = null, correct = null, ms = null, ...payload } = o
+  const { set_id = null, item_id = null, correct = null, ms = null, ...rest } = o
+  const payload = { v: VARIANT, ...rest }
   queue.push({ t: 'events', row: { player_id: player.id, kind, set_id, item_id, correct, ms, payload } })
   LS('fz_queue', queue); flush()
 }

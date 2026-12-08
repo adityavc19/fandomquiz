@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
+# Builds two versions into one site: main (12-question sets) at /, rounds branch at /rounds/
 on:
   push:
-    branches: [main]
+    branches: [main, rounds]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,11 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main, path: sets }
+      - uses: actions/checkout@v4
+        with: { ref: rounds, path: rounds }
+        continue-on-error: true
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm ci && npm run build
+      - run: cd sets && npm ci && npm run build
+      - run: |
+          if [ -f rounds/package.json ]; then
+            cd rounds && npm ci && npm run build && mkdir -p ../sets/dist/rounds && cp -r dist/* ../sets/dist/rounds/
+          fi
       - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
+        with: { path: sets/dist }
   deploy:
     needs: build
     runs-on: ubuntu-latest
