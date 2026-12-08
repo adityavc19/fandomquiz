@@ -2,8 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
 import SETS from './data/sets.json'
 import SEEDS from './data/seed_lines.json'
+import COVERS from './data/covers.json'
 import { sb, LS, uuid, log, saveLine, savePick, setPlayer, getPlayer, shuffle, hash } from './lib'
 
+const ARTIST = { four_tet: 'Four Tet', bonobo: 'Bonobo', rufus_du_sol: 'RÜFÜS DU SOL', tame_impala: 'Tame Impala', fred_again: 'Fred again..' }
+const coverFor = (setId, title) => COVERS[(ARTIST[setId] || '') + '|' + title]
+function Cov({ src, size = 44, r = 6 }) {
+  const [bad, setBad] = useState(false)
+  if (!src || bad) return null
+  return <img className="cov" src={src} alt="" loading="lazy" width={size} height={size} style={{ borderRadius: r }} onError={() => setBad(true)} />
+}
 const KEYS = ['#968ef1', '#eb7d81', '#c9f56c']
 const keyOf = s => KEYS[SETS.findIndex(x => x.id === s.id) % 3]
 function CountUp({ to, ms = 1400 }) {
@@ -104,42 +112,43 @@ function Runner({ set, onExit }) {
     <div className="stories">{steps.map((_, n) => <i key={n} className={n <= i ? 'on' : ''} />)}</div>
     <div className="top"><button className="link" style={{ textDecoration: 'none' }} onClick={onExit}>← Sets</button><span>{set.title}</span></div>
     <div key={step.id} style={{ flex: 1 }}>
-      {k === 'question' && <Question q={step} onDone={(c, ms) => { graded(c, ms) }} onNext={() => next()} />}
+      {k === 'question' && <Question setId={set.id} q={step} onDone={(c, ms) => { graded(c, ms) }} onNext={() => next()} />}
       {k === 'lifeline' && <Lifeline set={set} onDone={(c, ms) => { log('lifeline', { set_id: set.id, correct: c, ms }) }} onNext={() => next()} />}
       {k === 'round' && <Round set={set} onDone={(c, ms) => log('round', { set_id: set.id, correct: c, ms })} onNext={() => next()} />}
       {k === 'stance' && <Choice step={step} onPick={o => { upd({ stance: o }); log('stance', { set_id: set.id, value: o }); next(step.branch?.[o]) }} />}
       {k === 'free_text' && <FreeText step={step} onSubmit={t => { upd({ line: t }); if (t) { saveLine(set.id, t); log('line', { set_id: set.id, len: t.length, ms: Date.now() - t0.current }) } next() }} />}
       {k === 'chips' && <Chips step={step} onSubmit={v => { upd({ chips: v }); log('chips', { set_id: set.id, value: v }); next() }} />}
       {k === 'feed' && <Feed st={st} onNext={() => next()} />}
-      {k === 'checklist' && <Checklist step={step} onSubmit={v => { upd({ checked: v }); log('checklist', { set_id: set.id, n: v.length, value: v }); next() }} />}
+      {k === 'checklist' && <Checklist setId={set.id} step={step} onSubmit={v => { upd({ checked: v }); log('checklist', { set_id: set.id, n: v.length, value: v }); next() }} />}
       {k === 'pick_one' && <PickOne set={set} step={step} st={st} onSubmit={(item, why) => { upd({ pick: item, why }); savePick(set.id, item, why); log('pick', { set_id: set.id, item, ms: Date.now() - t0.current }); next() }} />}
       {k === 'card' && <Card set={set} st={st} onExit={onExit} />}
     </div>
   </div>
 }
 
-function Question({ q, onDone, onNext }) {
+function Question({ q, setId, onDone, onNext }) {
   const [res, setRes] = useState(null)
   const t0 = useRef(Date.now())
   const finish = c => { if (res) return; const ms = Date.now() - t0.current; setRes({ c }); onDone(c, ms) }
   return <>
     <h2>{q.prompt}</h2>
     {q.format === 'match' ? <Match q={q} res={res} finish={finish} /> :
-      q.format === 'order' ? <Order q={q} res={res} finish={finish} /> :
-        <Mcq q={q} res={res} finish={finish} />}
+      q.format === 'order' ? <Order q={q} setId={setId} res={res} finish={finish} /> :
+        <Mcq q={q} setId={setId} res={res} finish={finish} />}
     {res && <>
       <div className="expl"><div className="verdict" style={{ color: res.c ? 'var(--ok)' : 'var(--bad)' }}>{res.c ? 'Correct' : 'Not quite'}</div>{q.explanation}</div>
       <button className="btn" onClick={onNext}>Next</button>
     </>}
   </>
 }
-function Mcq({ q, res, finish }) {
+function Mcq({ q, setId, res, finish }) {
   const opts = useMemo(() => q.format === 'higher_lower' ? q.options : shuffle(q.options, hash(q.id)), [q])
   const [pick, setPick] = useState(null)
   return opts.map(o => {
     let cls = 'opt'
     if (res) cls += o === q.answer ? ' ok' : o === pick ? ' bad' : ' dim'
-    return <button key={o} className={cls} onClick={() => { if (res) return; setPick(o); finish(o === q.answer) }}>{o}</button>
+    const c = coverFor(setId, o)
+    return <button key={o} className={cls + (c ? ' withcov' : '')} onClick={() => { if (res) return; setPick(o); finish(o === q.answer) }}><Cov src={c} />{o}</button>
   })
 }
 function Match({ q, res, finish }) {
@@ -163,12 +172,12 @@ function Match({ q, res, finish }) {
     {!res && <button className="btn" disabled={!full} onClick={() => finish(q.pairs.every(p => m[p[0]] === p[1]))}>Check</button>}
   </>
 }
-function Order({ q, res, finish }) {
+function Order({ q, setId, res, finish }) {
   const items = useMemo(() => shuffle(q.items, hash(q.id)), [q])
   const [seq, setSeq] = useState([])
   return <>
     <p style={{ fontSize: 14 }}>Tap in order, first to last.</p>
-    {items.map(it => { const n = seq.indexOf(it); return <button key={it} className={'opt ' + (n >= 0 ? 'sel' : '') + (res ? (seq[q.answer.indexOf(it)] === it ? ' ok' : ' bad') : '')} onClick={() => !res && setSeq(n >= 0 ? seq.filter(x => x !== it) : [...seq, it])}>{n >= 0 ? <b style={{ color: 'var(--blue)', marginRight: 8 }}>{n + 1}</b> : null}{it}</button> })}
+    {items.map(it => { const n = seq.indexOf(it); return <button key={it} className={'opt ' + (n >= 0 ? 'sel' : '') + (res ? (seq[q.answer.indexOf(it)] === it ? ' ok' : ' bad') : '')} onClick={() => !res && setSeq(n >= 0 ? seq.filter(x => x !== it) : [...seq, it])}>{n >= 0 ? <b style={{ marginRight: 8 }}>{n + 1}</b> : null}<Cov src={coverFor(setId, it)} size={36} />{it}</button> })}
     {res && <p style={{ fontSize: 13 }}>Right order: {q.answer.join(' → ')}</p>}
     {!res && <button className="btn" disabled={seq.length !== items.length} onClick={() => finish(seq.every((x, i) => x === q.answer[i]))}>Check</button>}
   </>
@@ -255,11 +264,13 @@ function Feed({ st, onNext }) {
     {all.map((l, i) => <div key={i} className="lineitem"><small>{l.me ? 'You' : l.who || 'A friend'} · {l.stance}</small>{l.text}</div>)}
     <button className="btn" onClick={onNext}>Continue</button></>
 }
-function Checklist({ step, onSubmit }) {
+function Checklist({ step, setId, onSubmit }) {
   const [v, setV] = useState([])
   const t = x => setV(v.includes(x) ? v.filter(y => y !== x) : [...v, x])
   return <><h2>{step.prompt}</h2>
-    {Object.entries(step.groups).map(([g, items]) => <div key={g}><p style={{ margin: '4px 0 8px', fontSize: 13 }}>{g}</p><div className="chips">{items.map(x => <button key={x} className={'chip ' + (v.includes(x) ? 'on' : '')} onClick={() => t(x)}>{x}</button>)}</div></div>)}
+    {Object.entries(step.groups).map(([g, items]) => <div key={g}><p style={{ margin: '4px 0 8px', fontSize: 13 }}>{g}</p>
+      {items.some(x => coverFor(setId, x)) ? <div className="covgrid">{items.map(x => <button key={x} className={'covtile ' + (v.includes(x) ? 'on' : '')} onClick={() => t(x)}><span className="img">{coverFor(setId, x) ? <Cov src={coverFor(setId, x)} size={110} r={4} /> : null}</span><small>{x}</small></button>)}</div>
+        : <div className="chips">{items.map(x => <button key={x} className={'chip ' + (v.includes(x) ? 'on' : '')} onClick={() => t(x)}>{x}</button>)}</div>}</div>)}
     <button className="btn" onClick={() => onSubmit(v)}>Continue</button></>
 }
 function PickOne({ set, step, st, onSubmit }) {
@@ -268,7 +279,8 @@ function PickOne({ set, step, st, onSubmit }) {
   const [pick, setPick] = useState(null)
   const [why, setWhy] = useState('')
   return <><h2>{step.prompt}</h2>
-    <div className="chips">{pool.map(x => <button key={x} className={'chip ' + (pick === x ? 'on' : '')} onClick={() => setPick(x)}>{x}</button>)}</div>
+    {pool.some(x => coverFor(set.id, x)) ? <div className="covgrid">{pool.map(x => <button key={x} className={'covtile ' + (pick === x ? 'on' : '')} onClick={() => setPick(x)}><span className="img">{coverFor(set.id, x) ? <Cov src={coverFor(set.id, x)} size={110} r={4} /> : null}</span><small>{x}</small></button>)}</div>
+      : <div className="chips">{pool.map(x => <button key={x} className={'chip ' + (pick === x ? 'on' : '')} onClick={() => setPick(x)}>{x}</button>)}</div>}
     {pick && <><p style={{ fontSize: 14 }}>{step.then?.prompt || 'Why that one?'}</p><textarea rows={3} maxLength={step.then?.max_chars || 140} value={why} onChange={e => setWhy(e.target.value)} placeholder="One line…" /></>}
     <button className="btn" disabled={!pick} onClick={() => onSubmit(pick, why.trim())}>Continue</button></>
 }

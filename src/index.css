@@ -71,3 +71,13 @@ input:focus,textarea:focus{border-color:var(--key)}
 .link{background:none;border:0;color:var(--mut);font-family:var(--body);font-weight:700;font-size:13px;cursor:pointer;padding:8px 0;margin-top:6px;display:block;margin-left:auto;margin-right:auto}
 .top .link{margin:0;display:inline;font-family:var(--disp);font-stretch:125%;font-weight:450;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
 .p0{border-color:#968ef1!important;background:#2e2454!important}.p1{border-color:#eb7d81!important;background:#382124!important}.p2{border-color:#c9f56c!important;background:#303621!important}.p3{border-color:#89b6ed!important;background:#1d2b3f!important}
+
+.cov{display:block;object-fit:cover;background:var(--card2);flex:none}
+.opt.withcov{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.covgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.covtile{background:none;border:0;color:#fff;padding:0;text-align:left;cursor:pointer;font-family:var(--body);animation:pop .4s var(--out) both}
+.covtile .img{display:block;aspect-ratio:1;border-radius:6px;background:var(--card2);overflow:hidden;border:3px solid transparent}
+.covtile .img img{width:100%;height:100%;border-radius:0!important}
+.covtile small{display:block;font-size:12px;font-weight:700;line-height:15px;margin-top:6px;color:var(--mut)}
+.covtile.on .img{border-color:var(--key)}
+.covtile.on small{color:#fff}
