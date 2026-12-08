@@ -133,3 +133,7 @@ input:focus,textarea:focus{border-color:var(--key)}
 .hint{text-align:center;font-size:12px;margin:10px 0 0;cursor:pointer}
 .offscreen{position:fixed!important;left:-9999px;top:0;width:360px;animation:none!important}
 .freeze{animation:none!important;transform:none!important}
+
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px}
+.srow .sic{width:40px;height:40px;border-radius:8px;background:var(--k);color:var(--ink);display:grid;place-items:center;flex:none;overflow:hidden}
+.srow .sic img{width:40px;height:40px}
