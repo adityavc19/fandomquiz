@@ -3,7 +3,7 @@ import { toPng } from 'html-to-image'
 import SETS from './data/sets.json'
 import SEEDS from './data/seed_lines.json'
 import COVERS from './data/covers.json'
-import { sb, LS, uuid, log, saveLine, savePick, setPlayer, getPlayer, shuffle, hash } from './lib'
+import { sb, LS, uuid, log, saveLine, savePick, saveRequest, setPlayer, getPlayer, shuffle, hash } from './lib'
 
 const ARTIST = { four_tet: 'Four Tet', bonobo: 'Bonobo', rufus_du_sol: 'RÜFÜS DU SOL', tame_impala: 'Tame Impala', fred_again: 'Fred again..' }
 const coverFor = (setId, title) => COVERS[(ARTIST[setId] || '') + '|' + title]
@@ -13,30 +13,76 @@ function Cov({ src, size = 44, r = 6 }) {
   return <img className="cov" src={src} alt="" loading="lazy" width={size} height={size} style={{ borderRadius: r }} onError={() => setBad(true)} />
 }
 const KEYS = ['#968ef1', '#eb7d81', '#c9f56c']
-const keyOf = s => KEYS[SETS.findIndex(x => x.id === s.id) % 3]
+const keyOf = s => KEYS[Math.max(0, SETS.findIndex(x => x.id === s.id)) % 3]
 function CountUp({ to, ms = 1400 }) {
   const [v, setV] = useState(0)
   useEffect(() => { let r, t0; const f = t => { t0 ??= t; const p = Math.min((t - t0) / ms, 1); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) r = requestAnimationFrame(f) }; r = requestAnimationFrame(f); return () => cancelAnimationFrame(r) }, [to])
   return v
 }
-const doneSets = () => LS('fz_done') || {}
+const DONE = () => LS('fr_done') || {}
+const markDone = (id, r) => { const d = DONE(); d[id] = r; LS('fr_done', d) }
+const chunk = arr => { const n = arr.length, k = Math.max(1, Math.round(n / 4)), out = []; let i = 0; for (let j = 0; j < k; j++) { const sz = Math.ceil((n - i) / (k - j)); out.push(arr.slice(i, i + sz)); i += sz } return out }
+const ROUNDS = (() => {
+  const all = []
+  SETS.forEach(s => {
+    const qs = s.screens.filter(x => x.kind === 'question')
+    const rest = s.screens.filter(x => x.kind !== 'question' && x.kind !== 'card' && (x.kind !== 'feed' || SEEDS.length))
+    const list = []
+    chunk(qs).forEach(steps => list.push({ steps, label: 'Quiz' }))
+    if (s.lifeline) list.push({ steps: [{ kind: 'lifeline', id: s.id + '_life' }], label: 'Guess the word' })
+    if (s.round) list.push({ steps: [{ kind: 'round', id: s.id + '_round' }], label: 'Find them' })
+    if (rest.length) list.push({ steps: rest, label: s.id === 'digger' ? 'Your take' : 'Your loop' })
+    list.forEach((r, i) => all.push({ ...r, id: `${s.id}-${i + 1}`, set: s, n: i + 1, of: list.length }))
+  })
+  return all
+})()
+function feedOrder(pid) {
+  const order = shuffle(SETS.map(s => s.id), hash(pid || 'x'))
+  const out = []
+  for (let i = 1; i <= 8; i++) order.forEach(id => { const r = ROUNDS.find(x => x.id === `${id}-${i}`); if (r) out.push(r) })
+  return out
+}
+const today = () => new Date().toLocaleDateString('en-CA')
+const fmtDay = d => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+function dailyRound(day) {
+  const pool = SETS.flatMap(s => s.screens.filter(x => x.kind === 'question' && x.format !== 'match' && x.format !== 'order').map(q => ({ q, s })))
+  const picked = [], seen = new Set()
+  shuffle(pool, hash('daily' + day)).forEach(p => { if (picked.length < 5 && !seen.has(p.s.id)) { seen.add(p.s.id); picked.push(p) } })
+  return { id: 'daily-' + day, label: 'Daily five', daily: day, steps: picked.map(p => ({ ...p.q, _set: p.s.id })), set: { id: 'daily', title: 'Daily · ' + fmtDay(day), medium: 'mixed' } }
+}
+const findRound = id => id.startsWith('daily-') ? dailyRound(id.slice(6)) : ROUNDS.find(r => r.id === id)
+const sizeOf = R => R.kind === 'group' ? Object.values(R.groups)[0].length : R.targets.length
 
 export default function App() {
   const [route, setRoute] = useState(location.hash)
   const [player, setP] = useState(getPlayer())
-  const [active, setActive] = useState(null)
+  const [play, setPlay] = useState(null)
   const [, bump] = useState(0)
   useEffect(() => { const h = () => setRoute(location.hash); addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, [])
   useEffect(() => {
     if (!player) return
-    log('visit', { day: new Date().toISOString().slice(0, 10) })
-    const v = () => { if (document.visibilityState === 'hidden') log('leave', { set_id: active?.id || null, step: window.__step || null }) }
+    log('visit', { day: today() })
+    const v = () => { if (document.visibilityState === 'hidden') log('leave', { set_id: play?.round.set.id || null, step: window.__step || null }) }
     document.addEventListener('visibilitychange', v); return () => document.removeEventListener('visibilitychange', v)
-  }, [player, active])
+  }, [player, play])
+  useEffect(() => {
+    const m = route.match(/^#\/c\/([^/]+)\/(\d+)\/(\d+)\/(.*)$/)
+    if (!m || !player) return
+    const r = findRound(m[1])
+    history.replaceState(null, '', location.pathname); setRoute('')
+    if (r) { log('challenge_open', { item_id: r.id }); setPlay({ round: r, ctx: 'feed', ch: { score: +m[2], total: +m[3], name: decodeURIComponent(m[4]) } }) }
+  }, [route, player])
   if (route.startsWith('#/results')) return <Results />
   if (!player) return <Welcome onDone={p => { setPlayer(p); setP(p) }} />
-  if (active) return <Runner set={active} onExit={() => { setActive(null); bump(x => x + 1) }} />
-  return <Home player={player} onPick={s => setActive(s)} />
+  const next = cur => {
+    const done = DONE()
+    let r = cur.ctx === 'subject' ? ROUNDS.find(x => x.set.id === cur.round.set.id && !done[x.id]) : null
+    const ctx = r ? 'subject' : 'feed'
+    r ||= feedOrder(player.id).find(x => !done[x.id])
+    setPlay(r ? { round: r, ctx } : null); bump(x => x + 1); scrollTo(0, 0)
+  }
+  if (play) return <RoundRunner key={play.round.id} {...play} onExit={() => { setPlay(null); bump(x => x + 1) }} onNext={() => next(play)} />
+  return <Home player={player} onPlay={p => setPlay(p)} />
 }
 
 function Welcome({ onDone }) {
@@ -44,9 +90,9 @@ function Welcome({ onDone }) {
   const [seg, setSeg] = useState('')
   return <div className="app">
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-      <div className="top" style={{ marginBottom: 6 }}>Early test · takes 3–5 min per set</div>
+      <div className="top" style={{ marginBottom: 6 }}>Early test · 30-second rounds</div>
       <h1 className="hero">How well do you know your favourites?</h1>
-      <p>Ten short sets on film and music. Play any you like, in any order. Your answers help us learn what is fun to play.</p>
+      <p>Short rounds on film and music. Play one, swipe to the next.</p>
       <input type="text" placeholder="Your first name" value={name} onChange={e => setName(e.target.value)} maxLength={40} />
       <p style={{ marginBottom: 8, fontSize: 14 }}>How deep are you into film and music?</p>
       <div className="chips">
@@ -57,72 +103,68 @@ function Welcome({ onDone }) {
   </div>
 }
 
-function Home({ player, onPick }) {
-  const done = doneSets()
-  const n = Object.keys(done).length
+function Home({ player, onPlay }) {
+  const done = DONE(), d = today(), daily = dailyRound(d), dd = done[daily.id]
+  const feed = feedOrder(player.id), nextR = feed.find(r => !done[r.id]), played = feed.filter(r => done[r.id]).length
   return <div className="app">
-    <div className="top"><span>Hi {player.name}</span><span>{n}/{SETS.length} played</span></div>
-    <h1 className="hero sm">Pick a set</h1>
-    <p>Any order. Quit whenever, nothing is lost.</p>
-    {SETS.map((s, i) => <button key={s.id} className="set" style={{ background: KEYS[i % 3], animationDelay: i * 70 + 'ms' }} onClick={() => onPick(s)}>
-      <div className="tag">{s.medium}</div><b>{s.title}</b>
-      {done[s.id] && <span className="done">{done[s.id].score != null && done[s.id].total ? `${done[s.id].score}/${done[s.id].total}` : 'Played'}</span>}
-    </button>)}
-    <p style={{ fontSize: 13, marginTop: 14 }}>Come back tomorrow, we add more.</p>
+    <div className="top"><span>Hi {player.name}</span><span>{played}/{feed.length} rounds</span></div>
+    <button className="daily" onClick={() => !dd && onPlay({ round: daily, ctx: 'daily' })}>
+      <div className="tag">Today · {fmtDay(d)}</div><b>Daily five</b>
+      <span>{dd ? `You got ${dd.score}/${dd.total}. New one tomorrow.` : 'Five questions, one go. Same for everyone today.'}</span>
+    </button>
+    {nextR ? <button className="btn" style={{ margin: '4px 0 28px' }} onClick={() => onPlay({ round: nextR, ctx: 'feed' })}>{played ? 'Keep playing' : 'Start playing'}</button> : <p>You've played every round. More soon.</p>}
+    <p className="sub">Or pick a subject</p>
+    {SETS.map((s, i) => {
+      const rs = ROUNDS.filter(r => r.set.id === s.id), n = rs.filter(r => done[r.id]).length, nx = rs.find(r => !done[r.id])
+      return <button key={s.id} className="srow" style={{ '--k': KEYS[i % 3] }} disabled={!nx} onClick={() => onPlay({ round: nx, ctx: 'subject' })}><i /><span>{s.title}</span><small>{n}/{rs.length}</small></button>
+    })}
+    <RequestBox />
   </div>
 }
 
-function buildSteps(set) {
-  const qs = set.screens.filter(s => s.kind === 'question')
-  const rest = set.screens.filter(s => s.kind !== 'question')
-  if (set.id === 'digger') return set.screens.filter(s => s.kind !== 'feed' || SEEDS.length)
-  const steps = [...qs, { kind: 'lifeline', id: set.id + '_life' }]
-  if (set.round) steps.push({ kind: 'round', id: set.id + '_round' })
-  steps.push(...rest)
-  if (!rest.some(s => s.kind === 'card')) steps.push({ kind: 'card', id: set.id + '_card' })
-  return steps
+function RequestBox() {
+  const [t, setT] = useState(''), [sent, setSent] = useState(false)
+  if (sent) return <p className="sub" style={{ marginTop: 22 }}>Noted. Thanks.</p>
+  return <div className="req"><p className="sub">Who should we make rounds for next?</p>
+    <input type="text" maxLength={200} placeholder="An artist, film, director…" value={t} onChange={e => setT(e.target.value)} />
+    <button className="btn ghost" disabled={!t.trim()} onClick={() => { saveRequest(t.trim()); log('request', { len: t.length }); setSent(true) }}>Send</button></div>
 }
 
-function Runner({ set, onExit }) {
-  const steps = useMemo(() => buildSteps(set), [set])
+function RoundRunner({ round, ctx, ch, onExit, onNext }) {
+  const { set, steps } = round
   const [i, setI] = useState(0)
   const [st, setSt] = useState({ score: 0, total: 0, checked: [] })
-  const step = steps[i]
-  const t0 = useRef(0)
-  useEffect(() => { log('set_start', { set_id: set.id }) }, [])
-  useEffect(() => { window.__step = step.id; t0.current = Date.now(); log('step_view', { set_id: set.id, item_id: step.id, idx: i }) }, [i])
+  const [end, setEnd] = useState(false)
+  const stRef = useRef(st); stRef.current = st
+  const t0 = useRef(0), tR = useRef(Date.now())
+  const step = steps[i], k = step.kind
+  useEffect(() => { log('round_start', { set_id: set.id, item_id: round.id, ctx, challenge: !!ch }) }, [])
+  useEffect(() => { if (end) return; window.__step = step.id; t0.current = Date.now(); log('step_view', { set_id: set.id, item_id: step.id, round: round.id, idx: i }) }, [i, end])
+  useEffect(() => { if (!end) return; const s = stRef.current; markDone(round.id, { score: s.score, total: s.total }); log('round_finish', { set_id: set.id, item_id: round.id, score: s.score, total: s.total, ms: Date.now() - tR.current, ctx, challenge: !!ch, vs: ch?.score ?? null }) }, [end])
   const upd = p => setSt(s => ({ ...s, ...p }))
-  const next = (jumpTo) => {
-    let n = i + 1
-    if (jumpTo) { const j = steps.findIndex(s => s.id === jumpTo); if (j >= 0) n = j }
-    setI(Math.min(n, steps.length - 1))
+  const next = jumpTo => {
+    if (jumpTo) { const j = steps.findIndex(s => s.id === jumpTo); if (j < 0) return setEnd(true); return setI(j) }
+    if (i + 1 >= steps.length) setEnd(true); else setI(i + 1)
   }
-  const graded = (correct, ms) => { setSt(s => ({ ...s, score: s.score + (correct ? 1 : 0), total: s.total + 1 })); log('answer', { set_id: set.id, item_id: step.id, correct, ms }) }
-  const finishRef = useRef(false)
-  useEffect(() => {
-    if (step.kind === 'card' && !finishRef.current) {
-      finishRef.current = true
-      const d = doneSets(); d[set.id] = { score: st.score, total: st.total }; LS('fz_done', d)
-      log('set_finish', { set_id: set.id, score: st.score, total: st.total })
-    }
-  }, [step.kind])
-  const pct = Math.round(i / (steps.length - 1) * 100)
-  const k = step.kind
-  return <div className="app" style={{ '--key': keyOf(set) }}>
-    <div className="stories">{steps.map((_, n) => <i key={n} className={n <= i ? 'on' : ''} />)}</div>
-    <div className="top"><button className="link" style={{ textDecoration: 'none' }} onClick={onExit}>← Sets</button><span>{set.title}</span></div>
-    <div key={step.id} style={{ flex: 1 }}>
-      {k === 'question' && <Question setId={set.id} q={step} onDone={(c, ms) => { graded(c, ms) }} onNext={() => next()} />}
-      {k === 'lifeline' && <Lifeline set={set} onDone={(c, ms) => { log('lifeline', { set_id: set.id, correct: c, ms }) }} onNext={() => next()} />}
-      {k === 'round' && <Round set={set} onDone={(c, ms, hits) => log('round', { set_id: set.id, correct: c, ms, hits })} onNext={() => next()} />}
-      {k === 'stance' && <Choice step={step} onPick={o => { upd({ stance: o }); log('stance', { set_id: set.id, value: o }); next(step.branch?.[o]) }} />}
-      {k === 'free_text' && <FreeText step={step} onSubmit={t => { upd({ line: t }); if (t) { saveLine(set.id, t); log('line', { set_id: set.id, len: t.length, ms: Date.now() - t0.current }) } next() }} />}
-      {k === 'chips' && <Chips step={step} onSubmit={v => { upd({ chips: v }); log('chips', { set_id: set.id, value: v }); next() }} />}
-      {k === 'feed' && <Feed st={st} onNext={() => next()} />}
-      {k === 'checklist' && <Checklist setId={set.id} step={step} onSubmit={v => { upd({ checked: v }); log('checklist', { set_id: set.id, n: v.length, value: v }); next() }} />}
-      {k === 'pick_one' && <PickOne set={set} step={step} st={st} onSubmit={(item, why) => { upd({ pick: item, why }); savePick(set.id, item, why); log('pick', { set_id: set.id, item, ms: Date.now() - t0.current }); next() }} />}
-      {k === 'card' && <Card set={set} st={st} onExit={onExit} />}
-    </div>
+  const add = (pts, of) => setSt(s => ({ ...s, score: s.score + pts, total: s.total + of }))
+  const graded = (c, ms) => { add(c ? 1 : 0, 1); log('answer', { set_id: step._set || set.id, item_id: step.id, correct: c, ms, round: round.id }) }
+  const key = set.id === 'daily' ? '#c9f56c' : keyOf(set)
+  return <div className="app" style={{ '--key': key }}>
+    <div className="stories">{steps.map((_, n) => <i key={n} className={end || n <= i ? 'on' : ''} />)}</div>
+    <div className="top"><button className="link" onClick={onExit}>← Home</button><span>{set.title}{round.n ? ` · ${round.n}/${round.of}` : ''}</span></div>
+    {ch && !end && i === 0 && <div className="chal">{ch.name} got {ch.score}/{ch.total}. Beat that.</div>}
+    {end ? <RoundEnd round={round} st={st} ch={ch} ctx={ctx} onNext={onNext} onExit={onExit} /> :
+      <div key={step.id} style={{ flex: 1 }}>
+        {k === 'question' && <Question setId={step._set || set.id} q={step} onDone={graded} onNext={() => next()} />}
+        {k === 'lifeline' && <Lifeline set={set} onDone={(c, ms) => { add(c ? 1 : 0, 1); log('lifeline', { set_id: set.id, correct: c, ms }) }} onNext={() => next()} />}
+        {k === 'round' && <Round set={set} onDone={(c, ms, hits) => { add(hits, sizeOf(set.round)); log('round', { set_id: set.id, correct: c, ms, hits }) }} onNext={() => next()} />}
+        {k === 'stance' && <Choice step={step} onPick={o => { upd({ stance: o }); log('stance', { set_id: set.id, value: o }); next(step.branch?.[o]) }} />}
+        {k === 'free_text' && <FreeText step={step} onSubmit={t => { upd({ line: t }); if (t) { saveLine(set.id, t); log('line', { set_id: set.id, len: t.length, ms: Date.now() - t0.current }) } next() }} />}
+        {k === 'chips' && <Chips step={step} onSubmit={v => { upd({ chips: v }); log('chips', { set_id: set.id, value: v }); next() }} />}
+        {k === 'feed' && <Feed st={st} onNext={() => next()} />}
+        {k === 'checklist' && <Checklist setId={set.id} step={step} onSubmit={v => { upd({ checked: v }); log('checklist', { set_id: set.id, n: v.length, value: v }); next() }} />}
+        {k === 'pick_one' && <PickOne set={set} step={step} st={st} onSubmit={(item, why) => { upd({ pick: item, why }); savePick(set.id, item, why); log('pick', { set_id: set.id, item, ms: Date.now() - t0.current }); next() }} />}
+      </div>}
   </div>
 }
 
@@ -297,42 +339,54 @@ function PickOne({ set, step, st, onSubmit }) {
     <button className="btn" disabled={!pick} onClick={() => onSubmit(pick, why.trim())}>Continue</button></>
 }
 
-function Card({ set, st, onExit }) {
-  const ref = useRef(null)
-  const isDigger = set.id === 'digger'
-  const hasPick = !!st.pick
+function RoundEnd({ round, st, ch, ctx, onNext, onExit }) {
+  const { set } = round
+  const ref = useRef(null), ty = useRef(null)
+  const [copied, setCopied] = useState(false), [fb, setFb] = useState(null)
+  const nDone = Object.keys(DONE()).length
+  const p = getPlayer()
+  const graded = st.total > 0
+  const link = `${location.origin}${location.pathname}#/c/${round.id}/${st.score}/${st.total}/${encodeURIComponent(p?.name || '')}`
+  const text = graded ? `${set.title}${round.daily ? '' : ' · ' + round.label}: ${st.score}/${st.total}. Beat me → ${link}` : `My ${set.title} take → ${link}`
   const share = async () => {
-    log('share_tap', { set_id: set.id })
+    log('share_tap', { set_id: set.id, item_id: round.id })
     try {
-      const url = await toPng(ref.current, { pixelRatio: 2, backgroundColor: '#0b0b0e' })
-      const blob = await (await fetch(url)).blob()
-      const file = new File([blob], set.id + '.png', { type: 'image/png' })
-      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text: 'How well do you know ' + set.title + '?' }); log('share_done', { set_id: set.id, via: 'native' }) }
-      else { const a = document.createElement('a'); a.href = url; a.download = set.id + '.png'; a.click(); log('share_done', { set_id: set.id, via: 'download' }) }
-    } catch (e) { }
+      let file
+      try { const url = await toPng(ref.current, { pixelRatio: 2, backgroundColor: '#1c1c1c' }); file = new File([await (await fetch(url)).blob()], round.id + '.png', { type: 'image/png' }) } catch { }
+      if (file && navigator.canShare?.({ files: [file], text })) { await navigator.share({ files: [file], text }); log('share_done', { item_id: round.id, via: 'image' }) }
+      else if (navigator.share) { await navigator.share({ text }); log('share_done', { item_id: round.id, via: 'text' }) }
+      else { await navigator.clipboard.writeText(text); setCopied(true); log('share_done', { item_id: round.id, via: 'copy' }) }
+    } catch { }
   }
-  const [fb, setFb] = useState(null)
-  return <>
+  const verdict = !ch || !graded ? null : st.score > ch.score ? `You beat ${ch.name}` : st.score === ch.score ? `Tied with ${ch.name}` : `${ch.name} wins this one`
+  return <div style={{ flex: 1 }} onTouchStart={e => ty.current = e.touches[0].clientY} onTouchEnd={e => { if (ty.current != null && ty.current - e.changedTouches[0].clientY > 70) onNext(); ty.current = null }}>
     <div ref={ref} className="share">
-      <div className="sm">{set.title}</div>
-      {isDigger ? <div>
-        <div className="sm" style={{ marginBottom: 8 }}>{st.stance || 'Haven\'t seen it'}</div>
-        <div className="q">{st.line ? '“' + st.line + '”' : 'Haven’t watched it yet.'}</div>
-        {st.chips?.length ? <div className="sm" style={{ marginTop: 12 }}>{st.chips.join(' · ')}</div> : null}
-      </div> : <div>
+      <div className="sm">{set.title}{round.daily ? '' : ' · ' + round.label}</div>
+      {graded ? <div>
         <div className="big"><CountUp to={st.score} /><span>/{st.total}</span></div>
-        {hasPick && <div className="q" style={{ marginTop: 14 }}><span className="sm">On repeat</span><br />{st.pick}{st.why ? <><br /><span style={{ color: 'var(--mut)', fontSize: 16 }}>“{st.why}”</span></> : null}</div>}
-        {st.checked?.length ? <div className="sm" style={{ marginTop: 12 }}>{st.checked.length} things heard</div> : null}
+        {verdict && <div className="q" style={{ marginTop: 14 }}>{verdict}</div>}
+      </div> : set.id === 'digger' ? <div>
+        <div className="sm" style={{ marginBottom: 8 }}>{st.stance || 'Haven’t seen it'}</div>
+        <div className="q">{st.line ? '“' + st.line + '”' : 'Haven’t watched it yet.'}</div>
+      </div> : <div>
+        <div className="sm">On repeat</div>
+        <div className="q" style={{ marginTop: 8 }}>{st.pick || '—'}</div>
+        {st.why && <div style={{ marginTop: 8, fontSize: 16 }}>“{st.why}”</div>}
+        {st.checked?.length ? <div className="sm" style={{ marginTop: 14 }}>{st.checked.length} things heard</div> : null}
       </div>}
-      <div className="brand">{getPlayer()?.name} · Can you beat it?</div>
+      <div className="brand">{p?.name} · {graded ? 'Can you beat it?' : 'What’s yours?'}</div>
     </div>
-    <button className="btn" onClick={share}>Share card</button>
+    <button className="btn" onClick={share}>{copied ? 'Link copied' : 'Share'}</button>
     <div style={{ height: 10 }} />
-    {fb === null ? <><p style={{ textAlign: 'center', fontSize: 14, marginBottom: 8 }}>Was this fun?</p>
-      <div className="row2" style={{ marginBottom: 10 }}>{[['yes', '👍 Yes'], ['meh', '😐 Meh']].map(([k, l]) => <button key={k} className="btn ghost" onClick={() => { setFb(k); log('rating', { set_id: set.id, value: k }) }}>{l}</button>)}</div></>
-      : <p style={{ textAlign: 'center', fontSize: 14 }}>Thanks.</p>}
-    <button className="btn ghost" onClick={onExit}>Play another set</button>
-  </>
+    <button className="btn ghost" onClick={onNext}>Next round ↑</button>
+    <p className="sub" style={{ textAlign: 'center', marginTop: 8 }}>or swipe up</p>
+    {nDone % 3 === 0 && <>
+      {fb === null ? <><p style={{ textAlign: 'center', fontSize: 14, margin: '18px 0 8px' }}>Enjoying it?</p>
+        <div className="row2">{[['yes', '👍 Yes'], ['meh', '😐 Meh']].map(([k, l]) => <button key={k} className="btn ghost" onClick={() => { setFb(k); log('rating', { set_id: set.id, item_id: round.id, value: k }) }}>{l}</button>)}</div></>
+        : <p style={{ textAlign: 'center', fontSize: 14, marginTop: 18 }}>Thanks.</p>}
+      <RequestBox />
+    </>}
+  </div>
 }
 
 function Results() {
@@ -379,6 +433,12 @@ function Results() {
     <table className="tbl"><tbody>{stat.map(r => <tr key={r.s.id}><td>{r.s.title}</td><td>{r.worst}</td></tr>)}</tbody></table>
     <h2>Hardest questions</h2>
     <table className="tbl"><tbody>{hardest.map(([id, h]) => <tr key={id}><td>{id}</td><td>{Math.round(h.c / h.n * 100)}% of {h.n}</td></tr>)}</tbody></table>
+    <h2>Rounds</h2>
+    <p style={{ fontSize: 13 }}>Players by version: {(() => { const v = {}; ev.filter(x => x.kind === 'visit').forEach(x => { (v[x.payload.v || 'sets'] ||= new Set()).add(x.player_id) }); return Object.entries(v).map(([k, s]) => k + ' ' + s.size).join(' · ') })()}</p>
+    <table className="tbl"><thead><tr><th>Round</th><th>Start</th><th>Done</th><th>Avg</th><th>Share</th><th>Chal.</th></tr></thead>
+      <tbody>{(() => { const ids = [...new Set(ev.filter(x => x.kind === 'round_start').map(x => x.item_id))].sort(); return ids.map(id => { const s = ev.filter(x => x.item_id === id); const st = new Set(s.filter(x => x.kind === 'round_start').map(x => x.player_id)).size; const f = s.filter(x => x.kind === 'round_finish'); const avg = f.length ? (f.reduce((a, x) => a + (x.payload.score || 0), 0) / f.length).toFixed(1) + '/' + (f[0].payload.total || 0) : '–'; return <tr key={id}><td>{id}</td><td>{st}</td><td>{f.length}</td><td>{avg}</td><td>{s.filter(x => x.kind === 'share_tap').length}</td><td>{s.filter(x => x.kind === 'round_start' && x.payload.challenge).length}</td></tr> }) })()}</tbody></table>
+    <h2>Requests</h2>
+    {(d.requests || []).map(l => <div className="lineitem" key={'r' + l.id}><small>{byP[l.player_id]?.name}</small>{l.body}</div>)}
     <h2>Lines and picks</h2>
     {d.lines.map(l => <div className="lineitem" key={'l' + l.id}><small>{byP[l.player_id]?.name} · {l.set_id}</small>{l.body}</div>)}
     {d.picks.map(l => <div className="lineitem" key={'p' + l.id}><small>{byP[l.player_id]?.name} · {l.set_id}</small><b>{l.item}</b>{l.why ? ' — ' + l.why : ''}</div>)}

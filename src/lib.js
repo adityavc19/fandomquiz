@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-export const VARIANT = 'sets'
+export const VARIANT = 'rounds'
 import cfg from './data/config.json'
 
 export const sb = createClient(cfg.url, cfg.key)
@@ -58,3 +58,4 @@ export const shuffle = (a, seed) => {
   return r
 }
 export const hash = str => { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 1e9; return h }
+export function saveRequest(body) { if (!player || !body) return; queue.push({ t: 'requests', row: { player_id: player.id, body } }); LS('fz_queue', queue); flush() }
