@@ -14,6 +14,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+      SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+      SURGE_DOMAIN: fandomquiz.surge.sh
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, path: sets }
@@ -27,6 +31,14 @@ jobs:
           if [ -f rounds/package.json ]; then
             cd rounds && npm ci && npm run build && mkdir -p ../sets/dist/rounds && cp -r dist/* ../sets/dist/rounds/
           fi
+      # Surge: rounds version at the root, 12-question sets version at /sets/
+      - name: Deploy to Surge
+        if: env.SURGE_TOKEN != ''
+        run: |
+          mkdir -p surge/sets
+          cp -r sets/dist/rounds/* surge/
+          cp -r sets/dist/* surge/sets/ && rm -rf surge/sets/rounds
+          npx --yes surge ./surge "$SURGE_DOMAIN"
       - uses: actions/upload-pages-artifact@v3
         with: { path: sets/dist }
   deploy:
