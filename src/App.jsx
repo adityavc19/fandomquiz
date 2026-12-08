@@ -78,8 +78,8 @@ export default function App() {
     const done = DONE()
     let r = cur.ctx === 'subject' ? ROUNDS.find(x => x.set.id === cur.round.set.id && !done[x.id]) : null
     const ctx = r ? 'subject' : 'feed'
-    r ||= feedOrder(player.id).find(x => !done[x.id])
-    setPlay(r ? { round: r, ctx } : null); bump(x => x + 1); scrollTo(0, 0)
+    r ||= feedOrder(player.id).find(x => !done[x.id] && (!cur.medium || x.set.medium === cur.medium))
+    setPlay(r ? { round: r, ctx, medium: cur.medium } : null); bump(x => x + 1); scrollTo(0, 0)
   }
   if (play) return <RoundRunner key={play.round.id} {...play} onExit={() => { setPlay(null); bump(x => x + 1) }} onNext={() => next(play)} />
   return <Home player={player} onPlay={p => setPlay(p)} />
@@ -104,20 +104,23 @@ function Welcome({ onDone }) {
 }
 
 function Home({ player, onPlay }) {
+  const [med, setMed] = useState(LS('fr_medium') || 'film')
+  const pickMed = m => { setMed(m); LS('fr_medium', m); log('medium_toggle', { value: m }) }
   const done = DONE(), d = today(), daily = dailyRound(d), dd = done[daily.id]
-  const feed = feedOrder(player.id), nextR = feed.find(r => !done[r.id]), played = feed.filter(r => done[r.id]).length
+  const feed = feedOrder(player.id).filter(r => r.set.medium === med)
+  const nextR = feed.find(r => !done[r.id]), played = feed.filter(r => done[r.id]).length
   return <div className="app">
-    <div className="top"><span>Hi {player.name}</span><span>{played}/{feed.length} rounds</span></div>
+    <div className="top"><span>Hi {player.name}</span><span>{Object.keys(done).filter(k => !k.startsWith('daily')).length} rounds played</span></div>
     <button className="daily" onClick={() => !dd && onPlay({ round: daily, ctx: 'daily' })}>
       <div className="tag">Today · {fmtDay(d)}</div><b>Daily five</b>
       <span>{dd ? `You got ${dd.score}/${dd.total}. New one tomorrow.` : 'Five questions, one go. Same for everyone today.'}</span>
     </button>
-    {nextR ? <button className="btn" style={{ margin: '4px 0 28px' }} onClick={() => onPlay({ round: nextR, ctx: 'feed' })}>{played ? 'Keep playing' : 'Start playing'}</button> : <p>You've played every round. More soon.</p>}
-    <p className="sub">Or pick a subject</p>
-    {SETS.map((s, i) => {
+    <div className="seg">{[['film', 'Film'], ['music', 'Music']].map(([k, l]) => <button key={k} className={med === k ? 'on' : ''} onClick={() => pickMed(k)}>{l}</button>)}</div>
+    {nextR ? <button className="btn" style={{ margin: '0 0 24px' }} onClick={() => onPlay({ round: nextR, ctx: 'feed', medium: med })}>{played ? `Keep playing ${med}` : `Play ${med}`}</button> : <p>You've played every {med} round. More soon.</p>}
+    <div key={med}>{SETS.map((s, i) => [s, i]).filter(([s]) => s.medium === med).map(([s, i]) => {
       const rs = ROUNDS.filter(r => r.set.id === s.id), n = rs.filter(r => done[r.id]).length, nx = rs.find(r => !done[r.id])
       return <button key={s.id} className="srow" style={{ '--k': KEYS[i % 3] }} disabled={!nx} onClick={() => onPlay({ round: nx, ctx: 'subject' })}><i /><span>{s.title}</span><small>{n}/{rs.length}</small></button>
-    })}
+    })}</div>
     <RequestBox />
   </div>
 }
