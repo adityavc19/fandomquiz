@@ -111,3 +111,25 @@ input:focus,textarea:focus{border-color:var(--key)}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:999px;padding:4px;margin:8px 0 14px}
 .seg button{border:0;background:none;color:var(--mut);font-family:var(--disp);font-weight:900;font-stretch:125%;font-size:15px;padding:11px;border-radius:999px;cursor:pointer;transition:background .2s var(--io),color .2s}
 .seg button.on{background:#fff;color:var(--ink)}
+
+@keyframes flash{from{opacity:.45}to{opacity:0}}
+.flash{position:fixed;inset:0;background:var(--key);pointer-events:none;z-index:20;animation:flash .55s var(--out) forwards}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+.freeze{padding-bottom:210px}
+.freeze button{pointer-events:none}
+.freeze>.btn,.freeze>.link,.freeze .letters,.freeze>button.btn{display:none}
+.freeze .strip button{pointer-events:auto}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+.strip{position:fixed;left:0;right:0;bottom:0;z-index:25;max-width:440px;margin:0 auto;background:#232323;border-radius:20px 20px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.5);animation:slideup .38s cubic-bezier(.24,.55,.37,1) both}
+.strip-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.strip-score{font-family:var(--disp);font-weight:900;font-stretch:90%;font-size:56px;line-height:.9;color:var(--key)}
+.strip-score span{font-size:24px;opacity:.6;color:#fff;font-stretch:125%}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chips2 span{background:var(--card2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.chips2 .hi{background:var(--key);color:var(--ink)}
+.nextbtn{position:relative;overflow:hidden}
+.nextbtn i{position:absolute;left:0;top:0;bottom:0;background:rgba(0,0,0,.18)}
+.nextbtn b{position:relative}
+.hint{text-align:center;font-size:12px;margin:10px 0 0;cursor:pointer}
+.offscreen{position:fixed!important;left:-9999px;top:0;width:360px;animation:none!important}
+.freeze{animation:none!important;transform:none!important}

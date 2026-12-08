@@ -152,12 +152,19 @@ function RoundRunner({ round, ctx, ch, onExit, onNext }) {
   const add = (pts, of) => setSt(s => ({ ...s, score: s.score + pts, total: s.total + of }))
   const graded = (c, ms) => { add(c ? 1 : 0, 1); log('answer', { set_id: step._set || set.id, item_id: step.id, correct: c, ms, round: round.id }) }
   const key = set.id === 'daily' ? '#c9f56c' : keyOf(set)
-  return <div className="app" style={{ '--key': key }}>
+  const [hold, setHold] = useState(false)
+  const endMs = useRef(0)
+  if (end && !endMs.current) endMs.current = Date.now() - tR.current
+  const gradedEnd = end && st.total > 0
+  const ty = useRef(null)
+  return <div className="app" style={{ '--key': key }} onTouchStart={e => { if (end) ty.current = e.touches[0].clientY }} onTouchEnd={e => { if (end && ty.current != null && ty.current - e.changedTouches[0].clientY > 70) onNext(); ty.current = null }}>
+    {end && <div className="flash" />}
+    {gradedEnd && st.score === st.total && <Confetti />}
     <div className="stories">{steps.map((_, n) => <i key={n} className={end || n <= i ? 'on' : ''} />)}</div>
     <div className="top"><button className="link" onClick={onExit}>← Home</button><span>{set.title}{round.n ? ` · ${round.n}/${round.of}` : ''}</span></div>
     {ch && !end && i === 0 && <div className="chal">{ch.name} got {ch.score}/{ch.total}. Beat that.</div>}
-    {end ? <RoundEnd round={round} st={st} ch={ch} ctx={ctx} onNext={onNext} onExit={onExit} /> :
-      <div key={step.id} style={{ flex: 1 }}>
+    {end && !gradedEnd ? <RoundEnd round={round} st={st} ch={ch} ctx={ctx} onNext={onNext} onExit={onExit} /> :
+      <div key={step.id} className={end ? 'freeze' : ''} style={{ flex: 1 }} onClick={() => end && setHold(true)}>
         {k === 'question' && <Question setId={step._set || set.id} q={step} onDone={graded} onNext={() => next()} />}
         {k === 'lifeline' && <Lifeline set={set} onDone={(c, ms) => { add(c ? 1 : 0, 1); log('lifeline', { set_id: set.id, correct: c, ms }) }} onNext={() => next()} />}
         {k === 'round' && <Round set={set} onDone={(c, ms, hits) => { add(hits, sizeOf(set.round)); log('round', { set_id: set.id, correct: c, ms, hits }) }} onNext={() => next()} />}
@@ -166,6 +173,7 @@ function RoundRunner({ round, ctx, ch, onExit, onNext }) {
         {k === 'chips' && <Chips step={step} onSubmit={v => { upd({ chips: v }); log('chips', { set_id: set.id, value: v }); next() }} />}
         {k === 'feed' && <Feed st={st} onNext={() => next()} />}
         {k === 'checklist' && <Checklist setId={set.id} step={step} onSubmit={v => { upd({ checked: v }); log('checklist', { set_id: set.id, n: v.length, value: v }); next() }} />}
+        {gradedEnd && <EndStrip round={round} st={st} ch={ch} ctx={ctx} ms={endMs.current} hold={hold} onHold={() => setHold(true)} onNext={onNext} />}
         {k === 'pick_one' && <PickOne set={set} step={step} st={st} onSubmit={(item, why) => { upd({ pick: item, why }); savePick(set.id, item, why); log('pick', { set_id: set.id, item, ms: Date.now() - t0.current }); next() }} />}
       </div>}
   </div>
@@ -340,6 +348,67 @@ function PickOne({ set, step, st, onSubmit }) {
       : <div className="chips">{pool.map(x => <button key={x} className={'chip ' + (pick === x ? 'on' : '')} onClick={() => setPick(x)}>{x}</button>)}</div>}
     {pick && <><p style={{ fontSize: 14 }}>{step.then?.prompt || 'Why that one?'}</p><textarea rows={3} maxLength={step.then?.max_chars || 140} value={why} onChange={e => setWhy(e.target.value)} placeholder="One line…" /></>}
     <button className="btn" disabled={!pick} onClick={() => onSubmit(pick, why.trim())}>Continue</button></>
+}
+
+
+const shareText = (round, st) => {
+  const p = getPlayer(), set = round.set
+  const link = `${location.origin}${location.pathname}#/c/${round.id}/${st.score}/${st.total}/${encodeURIComponent(p?.name || '')}`
+  return st.total > 0 ? `${set.title}${round.daily ? '' : ' · ' + round.label}: ${st.score}/${st.total}. Beat me → ${link}` : `My ${set.title} take → ${link}`
+}
+async function doShare(node, round, st, onCopied) {
+  log('share_tap', { set_id: round.set.id, item_id: round.id })
+  const text = shareText(round, st)
+  try {
+    let file
+    try { const url = await toPng(node, { pixelRatio: 2, backgroundColor: '#1c1c1c' }); file = new File([await (await fetch(url)).blob()], round.id + '.png', { type: 'image/png' }) } catch { }
+    if (file && navigator.canShare?.({ files: [file], text })) { await navigator.share({ files: [file], text }); log('share_done', { item_id: round.id, via: 'image' }) }
+    else if (navigator.share) { await navigator.share({ text }); log('share_done', { item_id: round.id, via: 'text' }) }
+    else { await navigator.clipboard.writeText(text); onCopied?.(); log('share_done', { item_id: round.id, via: 'copy' }) }
+  } catch { }
+}
+const vsLine = (st, ch) => !ch ? null : st.score > ch.score ? `You beat ${ch.name}` : st.score === ch.score ? `Tied with ${ch.name}` : `${ch.name} wins this one`
+function ScoreCard({ round, st, ch, cardRef, hidden }) {
+  const p = getPlayer(), v = vsLine(st, ch)
+  return <div ref={cardRef} className={'share' + (hidden ? ' offscreen' : '')}>
+    <div className="sm">{round.set.title}{round.daily ? '' : ' · ' + round.label}</div>
+    <div><div className="big">{hidden ? st.score : <CountUp to={st.score} />}<span>/{st.total}</span></div>{v && <div className="q" style={{ marginTop: 14 }}>{v}</div>}</div>
+    <div className="brand">{p?.name} · Can you beat it?</div>
+  </div>
+}
+function Confetti() {
+  const ref = useRef(null), [on, setOn] = useState(true)
+  useEffect(() => {
+    const c = ref.current, x = c.getContext('2d'), W = c.width = innerWidth * 2, H = c.height = innerHeight * 2
+    const cols = ['#968ef1', '#eb7d81', '#c9f56c', '#ffffff', '#89b6ed']
+    const ps = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .55, vx: (Math.random() - .5) * 34, vy: -Math.random() * 46 - 18, s: 10 + Math.random() * 14, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[Math.random() * cols.length | 0] }))
+    let raf, t0 = performance.now()
+    const f = t => { x.clearRect(0, 0, W, H); ps.forEach(p => { p.vy += 1.5; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore() }); if (t - t0 < 1700) raf = requestAnimationFrame(f); else setOn(false) }
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf)
+  }, [])
+  return on ? <canvas ref={ref} className="confetti" /> : null
+}
+function EndStrip({ round, st, ch, ctx, ms, hold, onHold, onNext }) {
+  const cardRef = useRef(null), [copied, setCopied] = useState(false)
+  const auto = ctx !== 'daily' && !ch && !hold
+  const AUTO = 2800
+  const [left, setLeft] = useState(AUTO)
+  useEffect(() => { if (!auto) return; const t0 = Date.now() - (AUTO - left); const iv = setInterval(() => { const l = AUTO - (Date.now() - t0); if (l <= 0) { clearInterval(iv); log('auto_advance', { item_id: round.id }); onNext() } else setLeft(l) }, 50); return () => clearInterval(iv) }, [auto])
+  const perfect = st.score === st.total, v = vsLine(st, ch)
+  const chip = v || (perfect ? 'Perfect' : null)
+  const time = `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`
+  return <div className="strip" onClick={e => e.stopPropagation()}>
+    <ScoreCard round={round} st={st} ch={ch} cardRef={cardRef} hidden />
+    <div className="strip-row">
+      <div className="strip-score"><CountUp to={st.score} ms={700} /><span>/{st.total}</span></div>
+      <div className="chips2"><span>⏱ {time}</span>{chip && <span className="hi">{chip}</span>}</div>
+    </div>
+    <div className="row2">
+      <button className="btn ghost" onClick={() => { onHold(); doShare(cardRef.current, round, st, () => setCopied(true)) }}>{copied ? 'Copied' : 'Share'}</button>
+      <button className="btn nextbtn" onClick={onNext}>{auto && <i style={{ width: (1 - left / AUTO) * 100 + '%' }} />}<b>Next ↑</b></button>
+    </div>
+    {auto ? <p className="hint" onClick={onHold}>Tap the round to stay and read</p> : null}
+  </div>
 }
 
 function RoundEnd({ round, st, ch, ctx, onNext, onExit }) {
