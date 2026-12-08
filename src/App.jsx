@@ -4,7 +4,13 @@ import SETS from './data/sets.json'
 import SEEDS from './data/seed_lines.json'
 import { sb, LS, uuid, log, saveLine, savePick, setPlayer, getPlayer, shuffle, hash } from './lib'
 
-const ICON = { film: '🎬', music: '🎧' }
+const KEYS = ['#968ef1', '#eb7d81', '#c9f56c']
+const keyOf = s => KEYS[SETS.findIndex(x => x.id === s.id) % 3]
+function CountUp({ to, ms = 1400 }) {
+  const [v, setV] = useState(0)
+  useEffect(() => { let r, t0; const f = t => { t0 ??= t; const p = Math.min((t - t0) / ms, 1); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) r = requestAnimationFrame(f) }; r = requestAnimationFrame(f); return () => cancelAnimationFrame(r) }, [to])
+  return v
+}
 const doneSets = () => LS('fz_done') || {}
 
 export default function App() {
@@ -31,7 +37,7 @@ function Welcome({ onDone }) {
   return <div className="app">
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <div className="top" style={{ marginBottom: 6 }}>Early test · takes 3–5 min per set</div>
-      <h1>How well do you know your favourites?</h1>
+      <h1 className="hero">How well do you know your favourites?</h1>
       <p>Ten short sets on film and music. Play any you like, in any order. Your answers help us learn what is fun to play.</p>
       <input type="text" placeholder="Your first name" value={name} onChange={e => setName(e.target.value)} maxLength={40} />
       <p style={{ marginBottom: 8, fontSize: 14 }}>How deep are you into film and music?</p>
@@ -48,12 +54,11 @@ function Home({ player, onPick }) {
   const n = Object.keys(done).length
   return <div className="app">
     <div className="top"><span>Hi {player.name}</span><span>{n}/{SETS.length} played</span></div>
-    <h1>Pick a set</h1>
+    <h1 className="hero sm">Pick a set</h1>
     <p>Any order. Quit whenever, nothing is lost.</p>
-    {SETS.map(s => <button key={s.id} className="set" onClick={() => onPick(s)}>
-      <div className="dot">{ICON[s.medium]}</div>
-      <div><div className="tag">{s.medium}</div><b>{s.title}</b></div>
-      {done[s.id] && <span className="done">✓ {done[s.id].score != null ? `${done[s.id].score}/${done[s.id].total}` : 'done'}</span>}
+    {SETS.map((s, i) => <button key={s.id} className="set" style={{ background: KEYS[i % 3], animationDelay: i * 70 + 'ms' }} onClick={() => onPick(s)}>
+      <div className="tag">{s.medium}</div><b>{s.title}</b>
+      {done[s.id] && <span className="done">{done[s.id].score != null && done[s.id].total ? `${done[s.id].score}/${done[s.id].total}` : 'Played'}</span>}
     </button>)}
     <p style={{ fontSize: 13, marginTop: 14 }}>Come back tomorrow, we add more.</p>
   </div>
@@ -95,9 +100,9 @@ function Runner({ set, onExit }) {
   }, [step.kind])
   const pct = Math.round(i / (steps.length - 1) * 100)
   const k = step.kind
-  return <div className="app">
+  return <div className="app" style={{ '--key': keyOf(set) }}>
+    <div className="stories">{steps.map((_, n) => <i key={n} className={n <= i ? 'on' : ''} />)}</div>
     <div className="top"><button className="link" style={{ textDecoration: 'none' }} onClick={onExit}>← Sets</button><span>{set.title}</span></div>
-    <div className="bar"><i style={{ width: pct + '%' }} /></div>
     <div key={step.id} style={{ flex: 1 }}>
       {k === 'question' && <Question q={step} onDone={(c, ms) => { graded(c, ms) }} onNext={() => next()} />}
       {k === 'lifeline' && <Lifeline set={set} onDone={(c, ms) => { log('lifeline', { set_id: set.id, correct: c, ms }) }} onNext={() => next()} />}
@@ -291,7 +296,7 @@ function Card({ set, st, onExit }) {
         <div className="q">{st.line ? '“' + st.line + '”' : 'Haven’t watched it yet.'}</div>
         {st.chips?.length ? <div className="sm" style={{ marginTop: 12 }}>{st.chips.join(' · ')}</div> : null}
       </div> : <div>
-        <div className="big">{st.score}<span style={{ color: 'var(--mut)', fontSize: 30 }}>/{st.total}</span></div>
+        <div className="big"><CountUp to={st.score} /><span>/{st.total}</span></div>
         {hasPick && <div className="q" style={{ marginTop: 14 }}><span className="sm">On repeat</span><br />{st.pick}{st.why ? <><br /><span style={{ color: 'var(--mut)', fontSize: 16 }}>“{st.why}”</span></> : null}</div>}
         {st.checked?.length ? <div className="sm" style={{ marginTop: 12 }}>{st.checked.length} things heard</div> : null}
       </div>}
