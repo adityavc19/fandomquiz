@@ -144,6 +144,11 @@ function Question({ q, setId, onDone, onNext }) {
 function Mcq({ q, setId, res, finish }) {
   const opts = useMemo(() => q.format === 'higher_lower' ? q.options : shuffle(q.options, hash(q.id)), [q])
   const [pick, setPick] = useState(null)
+  if (opts.every(o => coverFor(setId, o))) return <div className="cq">{opts.map(o => {
+    let cls = 'cqtile'
+    if (res) cls += o === q.answer ? ' ok' : o === pick ? ' bad' : ' dim'
+    return <button key={o} className={cls} onClick={() => { if (res) return; setPick(o); finish(o === q.answer) }}><span className="img"><Cov src={coverFor(setId, o)} size={300} r={0} /></span><small>{o}</small></button>
+  })}</div>
   return opts.map(o => {
     let cls = 'opt'
     if (res) cls += o === q.answer ? ' ok' : o === pick ? ' bad' : ' dim'
@@ -175,6 +180,18 @@ function Match({ q, res, finish }) {
 function Order({ q, setId, res, finish }) {
   const items = useMemo(() => shuffle(q.items, hash(q.id)), [q])
   const [seq, setSeq] = useState([])
+  if (items.every(it => coverFor(setId, it))) return <>
+    <p style={{ fontSize: 14 }}>Tap in order, first to last.</p>
+    <div className="cq">{items.map(it => {
+      const n = seq.indexOf(it)
+      let cls = 'cqtile' + (n >= 0 ? ' sel' : '')
+      if (res) cls += seq[q.answer.indexOf(it)] === it ? ' ok' : ' bad'
+      return <button key={it} className={cls} onClick={() => !res && setSeq(n >= 0 ? seq.filter(x => x !== it) : [...seq, it])}>
+        <span className="img"><Cov src={coverFor(setId, it)} size={300} r={0} />{n >= 0 && <b className="badge">{n + 1}</b>}</span><small>{it}</small></button>
+    })}</div>
+    {res && <p style={{ fontSize: 13 }}>Right order: {q.answer.join(' → ')}</p>}
+    {!res && <button className="btn" disabled={seq.length !== items.length} onClick={() => finish(seq.every((x, i) => x === q.answer[i]))}>Check</button>}
+  </>
   return <>
     <p style={{ fontSize: 14 }}>Tap in order, first to last.</p>
     {items.map(it => { const n = seq.indexOf(it); return <button key={it} className={'opt ' + (n >= 0 ? 'sel' : '') + (res ? (seq[q.answer.indexOf(it)] === it ? ' ok' : ' bad') : '')} onClick={() => !res && setSeq(n >= 0 ? seq.filter(x => x !== it) : [...seq, it])}>{n >= 0 ? <b style={{ marginRight: 8 }}>{n + 1}</b> : null}<Cov src={coverFor(setId, it)} size={36} />{it}</button> })}

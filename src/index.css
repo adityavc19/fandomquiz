@@ -81,3 +81,14 @@ input:focus,textarea:focus{border-color:var(--key)}
 .covtile small{display:block;font-size:12px;font-weight:700;line-height:15px;margin-top:6px;color:var(--mut)}
 .covtile.on .img{border-color:var(--key)}
 .covtile.on small{color:#fff}
+
+.cq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.cqtile{background:none;border:0;padding:0;color:#fff;text-align:left;cursor:pointer;font-family:var(--body);animation:pop .4s var(--out) both;transition:opacity .2s}
+.cqtile .img{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card2);border:3px solid transparent}
+.cqtile .img img{width:100%;height:100%;display:block;border-radius:0!important}
+.cqtile small{display:block;font-size:15px;font-weight:700;line-height:19px;margin-top:8px}
+.cqtile.sel .img{border-color:#fff}
+.cqtile.ok .img{border-color:var(--ok)}.cqtile.bad .img{border-color:var(--bad)}
+.cqtile.dim{opacity:.35}
+.cqtile .badge{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 6px rgba(0,0,0,.5);display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:18px}
+.opt .cov{display:inline-block;vertical-align:middle;margin-right:10px}
