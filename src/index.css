@@ -92,3 +92,5 @@ input:focus,textarea:focus{border-color:var(--key)}
 .cqtile.dim{opacity:.35}
 .cqtile .badge{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 6px rgba(0,0,0,.5);display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:18px}
 .opt .cov{display:inline-block;vertical-align:middle;margin-right:10px}
+.tile.bad{background:var(--bad);color:var(--ink)}.tile.missed{border-color:var(--ok)}.tile.dim{opacity:.35}
+.tile.dim{opacity:1!important;filter:brightness(.55)}

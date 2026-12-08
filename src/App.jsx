@@ -114,7 +114,7 @@ function Runner({ set, onExit }) {
     <div key={step.id} style={{ flex: 1 }}>
       {k === 'question' && <Question setId={set.id} q={step} onDone={(c, ms) => { graded(c, ms) }} onNext={() => next()} />}
       {k === 'lifeline' && <Lifeline set={set} onDone={(c, ms) => { log('lifeline', { set_id: set.id, correct: c, ms }) }} onNext={() => next()} />}
-      {k === 'round' && <Round set={set} onDone={(c, ms) => log('round', { set_id: set.id, correct: c, ms })} onNext={() => next()} />}
+      {k === 'round' && <Round set={set} onDone={(c, ms, hits) => log('round', { set_id: set.id, correct: c, ms, hits })} onNext={() => next()} />}
       {k === 'stance' && <Choice step={step} onPick={o => { upd({ stance: o }); log('stance', { set_id: set.id, value: o }); next(step.branch?.[o]) }} />}
       {k === 'free_text' && <FreeText step={step} onSubmit={t => { upd({ line: t }); if (t) { saveLine(set.id, t); log('line', { set_id: set.id, len: t.length, ms: Date.now() - t0.current }) } next() }} />}
       {k === 'chips' && <Chips step={step} onSubmit={v => { upd({ chips: v }); log('chips', { set_id: set.id, value: v }); next() }} />}
@@ -226,36 +226,31 @@ function Lifeline({ set, onDone, onNext }) {
 
 function Round({ set, onDone, onNext }) {
   const R = set.round
+  // One-shot rule: pick the N that belong, submit once, see the full reveal. No retries.
   const groups = R.kind === 'group' ? Object.entries(R.groups) : [['Yes', R.targets]]
-  const size = groups[0][1].length
+  const [name, targets] = groups[0]
+  const size = targets.length
+  const prompt = R.kind === 'group' ? `${R.prompt} Pick the ${size} that go with “${name}”.` : R.prompt
   const tiles = useMemo(() => shuffle([...groups.flatMap(g => g[1]), ...(R.others || [])], hash(set.id)), [set])
   const [sel, setSel] = useState([])
-  const [found, setFound] = useState([])
-  const [lives, setLives] = useState(R.kind === 'group' ? 4 : 3)
-  const [msg, setMsg] = useState('')
+  const [done, setDone] = useState(false)
   const t0 = useRef(Date.now())
-  const foundTiles = found.flatMap(f => groups.find(g => g[0] === f)[1])
-  const won = found.length === groups.length
-  const lost = lives <= 0
-  const end = won || lost
-  const rep = useRef(false)
-  useEffect(() => { if (end && !rep.current) { rep.current = true; onDone(won, Date.now() - t0.current) } }, [end])
-  const submit = () => {
-    const hit = groups.find(g => !found.includes(g[0]) && sel.every(s => g[1].includes(s)))
-    if (hit) { setFound([...found, hit[0]]); setMsg(R.kind === 'group' ? hit[0] : 'Yes!') }
-    else { setLives(lives - 1); setMsg(sel.length && groups.some(g => sel.filter(s => g[1].includes(s)).length === size - 1) ? 'One away' : 'Not quite') }
-    setSel([])
+  const hits = sel.filter(t => targets.includes(t)).length
+  const submit = () => { setDone(true); onDone(hits === size, Date.now() - t0.current, hits) }
+  const cls = t => {
+    if (!done) return sel.includes(t) ? 'on' : ''
+    if (sel.includes(t)) return targets.includes(t) ? 'found' : 'bad'
+    return targets.includes(t) ? 'missed' : 'dim'
   }
   return <>
-    <div className="top" style={{ marginBottom: 4 }}>Bonus · {R.kind === 'group' ? 'group it' : 'find them'}</div>
-    <h2>{R.prompt}</h2>
+    <div className="top" style={{ marginBottom: 4 }}>Bonus · find them</div>
+    <h2>{prompt}</h2>
     <div className={'grid' + (R.kind === 'group' ? '' : ' g4')}>
-      {tiles.map(t => <button key={t} className={'tile ' + (foundTiles.includes(t) ? 'found' : sel.includes(t) ? 'on' : '')} onClick={() => { if (end || foundTiles.includes(t)) return; setSel(sel.includes(t) ? sel.filter(x => x !== t) : sel.length < size ? [...sel, t] : sel) }}>{t}</button>)}
+      {tiles.map(t => <button key={t} className={'tile ' + cls(t)} onClick={() => { if (done) return; setSel(sel.includes(t) ? sel.filter(x => x !== t) : sel.length < size ? [...sel, t] : sel) }}>{t}</button>)}
     </div>
-    <div className="lives">{'●'.repeat(Math.max(lives, 0))}{'○'.repeat(Math.max((R.kind === 'group' ? 4 : 3) - lives, 0))} {msg && <span style={{ letterSpacing: 0, marginLeft: 8, color: 'var(--fg)' }}>{msg}</span>}</div>
-    {!end && <button className="btn" disabled={sel.length !== size} onClick={submit}>Submit {sel.length}/{size}</button>}
-    {end && <><div className="expl"><div className="verdict" style={{ color: won ? 'var(--ok)' : 'var(--bad)' }}>{won ? 'Cleared' : 'Out of lives'}</div>{!won && groups.map(g => g[0] + ': ' + g[1].join(', ')).join(' · ')}</div><button className="btn" onClick={onNext}>Next</button></>}
-    {!end && <button className="link" onClick={onNext}>Skip</button>}
+    {!done && <button className="btn" disabled={sel.length !== size} onClick={submit}>Submit {sel.length}/{size}</button>}
+    {done && <><div className="expl"><div className="verdict" style={{ color: hits === size ? 'var(--ok)' : 'var(--bad)' }}>{hits}/{size} right</div>{hits < size ? `Green outline = the ones you missed. Coral = wrong picks.` : 'Clean sweep.'}</div><button className="btn" onClick={onNext}>Next</button></>}
+    {!done && <button className="link" onClick={onNext}>Skip</button>}
   </>
 }
 
