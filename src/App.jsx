@@ -120,7 +120,14 @@ function Home({ player, onPlay }) {
   const pickMed = m => { setMed(m); LS('fr_medium', m); log('medium_toggle', { value: m }) }
   const done = DONE(), d = today(), daily = dailyRound(d), dd = done[daily.id]
   const feed = feedOrder(player.id).filter(r => r.set.medium === med)
-  const nextR = feed.find(r => !done[r.id]), played = feed.filter(r => done[r.id]).length
+  const nextR = feed.find(r => !done[r.id])
+  const subs = SETS.map((s, i) => [s, i]).filter(([s]) => s.medium === med)
+  const [selAll, setSelAll] = useState(() => { try { return JSON.parse(LS('fr_sel') || '{}') } catch { return {} } })
+  const sel = subs.some(([s]) => s.id === selAll[med]) ? selAll[med] : null
+  const pick = id => { const v = { ...selAll, [med]: sel === id ? null : id }; setSelAll(v); LS('fr_sel', JSON.stringify(v)); log('subject_select', { set_id: id }) }
+  const roundFor = id => { const rs = ROUNDS.filter(r => r.set.id === id); return rs.find(r => !done[r.id]) || rs[rs.filter(r => done[r.id]).length % rs.length] }
+  const selSet = sel && SETS.find(s => s.id === sel), selR = sel && roundFor(sel)
+  const go = selR || nextR
   return <div className="app">
     <div className="top"><span>Hi {player.name}</span><span>{Object.keys(done).filter(k => !k.startsWith('daily')).length} rounds played</span></div>
     <button className="daily" onClick={() => !dd && onPlay({ round: daily, ctx: 'daily' })}>
@@ -128,13 +135,15 @@ function Home({ player, onPlay }) {
       <span>{dd ? `You got ${dd.score}/${dd.total}. New one tomorrow.` : 'Five questions, one go. Same for everyone today.'}</span>
     </button>
     <div className="seg">{[['music', 'Music'], ['film', 'Film']].map(([k, l]) => <button key={k} className={med === k ? 'on' : ''} onClick={() => pickMed(k)}><Icon n={k} s={18} />{l}</button>)}</div>
-    <div key={med}>{SETS.map((s, i) => [s, i]).filter(([s]) => s.medium === med).map(([s, i]) => {
-      const rs = ROUNDS.filter(r => r.set.id === s.id), n = rs.filter(r => done[r.id]).length, nx = rs.find(r => !done[r.id])
-      return <button key={s.id} className="srow" style={{ '--k': KEYS[i % 3] }} disabled={!nx} onClick={() => onPlay({ round: nx, ctx: 'subject' })}>
+    <div key={med}>{subs.map(([s, i]) => {
+      const rs = ROUNDS.filter(r => r.set.id === s.id), n = rs.filter(r => done[r.id]).length
+      return <button key={s.id} className={'srow' + (sel === s.id ? ' sel' : '')} style={{ '--k': KEYS[i % 3] }} aria-pressed={sel === s.id} onClick={() => pick(s.id)}>
         <span className="sic">{s.medium === 'music' ? <Cov src={coverFor(s.id, LATEST[s.id])} size={40} r={8} /> : <Icon n={s.id} s={20} />}</span>
-        <span>{s.title}</span><small>{n}/{rs.length}</small></button>
+        <span>{s.title}</span><small>{n >= rs.length ? 'Done · replay' : `${n}/${rs.length}`}</small><b className="tick">{sel === s.id ? '✓' : ''}</b></button>
     })}</div>
-    {nextR ? <button className="btn" style={{ margin: '10px 0 0' }} onClick={() => onPlay({ round: nextR, ctx: 'feed', medium: med })}>Play</button> : <p>You've played every {med} round. More soon.</p>}
+    {go ? <button className="btn play" style={{ margin: '10px 0 0' }} onClick={() => onPlay(selR ? { round: selR, ctx: 'subject' } : { round: nextR, ctx: 'feed', medium: med })}>
+      {selSet ? <>Play {selSet.title}<small>{selR.label} · round {selR.n} of {selR.of}</small></> : <>Play a mix<small>{med === 'music' ? 'Tap an artist above to pick one' : 'Tap a film above to pick one'}</small></>}
+    </button> : <p>You've played every {med} round. More soon.</p>}
     <RequestBox />
   </div>
 }
