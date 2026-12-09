@@ -178,23 +178,29 @@ function ArtistPage({ id, player, onBack, onPlay }) {
   const rs = ROUNDS.filter(r => r.set.id === id), R = ratingOf(id)
   const nx = rs.find(r => !done[r.id])
   const [lb, setLb] = useState(null)
+  const myRank = lb && lb.length >= 3 ? lb.findIndex(p => p.me) + 1 : 0
   useEffect(() => { let on = true; sb.rpc('get_leaderboard', { p_set: id, p_player: player?.id || null }).then(({ data, error }) => { if (on) setLb(error ? [] : data || []) }); return () => { on = false } }, [id, player?.id, R.done])
   return <div className="app" style={{ '--key': keyFor(id) }}>
     <div className="top"><button className="link" onClick={onBack}>← Games</button><span>{s.medium}</span></div>
     <div className="ahead"><Thumb s={s} size={96} r={14} /><div><h1 className="hero" style={{ fontSize: 30, margin: 0 }}>{s.title}</h1>
       <small className="sub">{R.done}/{R.of} rounds done</small></div></div>
     <div className="rating"><div><b>{R.score != null ? R.score : '—'}</b><small>your fan score</small></div>
-      <p className="sub">{R.score != null ? `Your best points on each round you finished. ${R.score} of ${R.max} possible so far.` : 'Finish a round to get a score.'}</p></div>
+      {myRank > 0 && <div className="rank"><b>#{myRank}</b><small>of {lb.length} fans</small></div>}</div>
     <button className="btn" onClick={() => onPlay({ round: nx || rs[0], ctx: 'subject' })}>{nx ? (R.done ? 'Next round' : 'Play') : 'Play again'}</button>
+    <h3 className="sec">Top fans</h3>
+    {lb == null ? <p className="sub">Loading…</p> : lb.length < 3 ? <p className="sub">Rankings appear once 3 people have finished a round here.{lb.length ? ` ${lb.length} so far.` : ''}</p> : <>
+      {lb.slice(0, 5).map((p, i) => <LbRow key={i} p={p} i={i} />)}
+      {myRank > 5 && <><div className="lbgap">···</div><LbRow p={lb[myRank - 1]} i={myRank - 1} /></>}
+    </>}
     <h3 className="sec">Rounds</h3>
     {rs.map(r => { const x = done[r.id]; return <button key={r.id} className="rrow" onClick={() => onPlay({ round: r, ctx: 'subject' })}>
       <span>{r.n}. {r.label}</span><small>{x ? (x.total ? `${x.score}/${x.total}` : 'Done') : 'Play'}</small></button> })}
-    <h3 className="sec">Top fans</h3>
-    {lb == null ? <p className="sub">Loading…</p> : lb.length < 3 ? <p className="sub">Rankings appear once 3 people have finished a round here.{lb.length ? ` ${lb.length} so far.` : ''}</p> :
-      lb.map((p, i) => <div key={i} className={'lbrow' + (p.me ? ' me' : '')}><span className="rk">{i + 1}</span><span className="nm">{p.name}{p.me ? ' (you)' : ''}</span><small>{p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small><b>{p.score}</b></div>)}
   </div>
 }
 
+function LbRow({ p, i }) {
+  return <div className={'lbrow' + (p.me ? ' me' : '')}><span className="rk">{i + 1}</span><span className="nm">{p.name}{p.me ? ' (you)' : ''}</span><b>{p.score}</b></div>
+}
 function You({ player, onOpen }) {
   const done = DONE(), st = SETS.map(s => ({ s, ...ratingOf(s.id) })).filter(x => x.done > 0).sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
   const n = Object.keys(done).filter(k => !k.startsWith('daily')).length, days = Object.keys(done).filter(k => k.startsWith('daily')).length

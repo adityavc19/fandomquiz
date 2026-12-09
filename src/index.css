@@ -173,3 +173,7 @@ input:focus,textarea:focus{border-color:var(--key)}
 .lbrow small{color:var(--mut);font-weight:600}.lbrow b{font-family:var(--disp);color:var(--key)}
 
 .blurcov .pxl{width:100%;height:100%;display:block;image-rendering:pixelated}
+
+.rating{display:flex;justify-content:space-between;align-items:flex-end}
+.rank{text-align:right}.rank b{color:#fff;font-size:30px}
+.lbgap{text-align:center;color:var(--mut);letter-spacing:.3em;margin:2px 0 8px}
