@@ -60,7 +60,7 @@ function dailyRound(day) {
   const pool = SETS.flatMap(s => s.screens.filter(x => x.kind === 'question' && x.format !== 'match' && x.format !== 'order').map(q => ({ q, s })))
   const picked = [], seen = new Set()
   shuffle(pool, hash('daily' + day)).forEach(p => { if (picked.length < 5 && !seen.has(p.s.id)) { seen.add(p.s.id); picked.push(p) } })
-  return { id: 'daily-' + day, label: 'Daily five', daily: day, steps: picked.map(p => ({ ...p.q, _set: p.s.id })), set: { id: 'daily', title: 'Daily · ' + fmtDay(day), medium: 'mixed' } }
+  return { id: 'daily-' + day, label: 'Today', daily: day, steps: picked.map(p => ({ ...p.q, _set: p.s.id })), set: { id: 'daily', title: 'Daily · ' + fmtDay(day), medium: 'mixed' } }
 }
 const findRound = id => id.startsWith('daily-') ? dailyRound(id.slice(6)) : ROUNDS.find(r => r.id === id)
 const sizeOf = R => R.kind === 'group' ? Object.values(R.groups)[0].length : R.targets.length
@@ -102,8 +102,8 @@ function Welcome({ onDone }) {
   const [seg, setSeg] = useState('')
   return <div className="app">
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-      <div className="top" style={{ marginBottom: 6 }}>Early test · 30-second rounds</div>
-      <h1 className="hero">How well do you know your favourites?</h1>
+      <div className="top" style={{ marginBottom: 6 }}>Fanatic · early test</div>
+      <h1 className="hero">How deep does your fandom go?</h1>
       <p>Short rounds on film and music. Play one, swipe to the next.</p>
       <input type="text" placeholder="Your first name" value={name} onChange={e => setName(e.target.value)} maxLength={40} />
       <p style={{ marginBottom: 8, fontSize: 14 }}>How deep are you into film and music?</p>
@@ -129,9 +129,9 @@ function Home({ player, onPlay }) {
   const selSet = sel && SETS.find(s => s.id === sel), selR = sel && roundFor(sel)
   const go = selR || nextR
   return <div className="app">
-    <div className="top"><span>Hi {player.name}</span><span>{Object.keys(done).filter(k => !k.startsWith('daily')).length} rounds played</span></div>
+    <div className="top"><span className="brand">Fanatic</span><span>{Object.keys(done).filter(k => !k.startsWith('daily')).length} rounds played</span></div>
     <button className="daily" onClick={() => !dd && onPlay({ round: daily, ctx: 'daily' })}>
-      <div className="tag">Today · {fmtDay(d)}</div><b>Daily five</b>
+      <div className="tag">Today · {fmtDay(d)}</div><b>Today's fan test</b>
       <span>{dd ? `You got ${dd.score}/${dd.total}. New one tomorrow.` : 'Five questions, one go. Same for everyone today.'}</span>
     </button>
     <div className="seg">{[['music', 'Music'], ['film', 'Film']].map(([k, l]) => <button key={k} className={med === k ? 'on' : ''} onClick={() => pickMed(k)}><Icon n={k} s={18} />{l}</button>)}</div>
