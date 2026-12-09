@@ -32,7 +32,13 @@ function CountUp({ to, ms = 1400 }) {
   return v
 }
 const DONE = () => LS('fr_done') || {}
-const markDone = (id, r) => { const d = DONE(); d[id] = r; LS('fr_done', d) }
+const markDone = (id, r) => { const d = DONE(), o = d[id], pc = x => x && x.total ? x.score / x.total : -1; d[id] = pc(o) > pc(r) ? { ...o, last: r } : r; LS('fr_done', d) }
+const pctOf = r => r && r.total ? r.score / r.total : null
+function ratingOf(setId) {
+  const done = DONE(), rs = ROUNDS.filter(r => r.set.id === setId)
+  const played = rs.filter(r => done[r.id]), graded = played.map(r => pctOf(done[r.id])).filter(x => x != null)
+  return { done: played.length, of: rs.length, rating: graded.length ? Math.round(100 * graded.reduce((a, b) => a + b, 0) / graded.length) : null }
+}
 const chunk = arr => { const n = arr.length, k = Math.max(1, Math.round(n / 4)), out = []; let i = 0; for (let j = 0; j < k; j++) { const sz = Math.ceil((n - i) / (k - j)); out.push(arr.slice(i, i + sz)); i += sz } return out }
 const ROUNDS = (() => {
   const all = []
@@ -70,6 +76,9 @@ export default function App() {
   const [player, setP] = useState(getPlayer())
   const [play, setPlay] = useState(null)
   const [pending, setPending] = useState(null)
+  const [tab, setTab] = useState('home')
+  const [artist, setArtist] = useState(null)
+  const openArtist = id => { setTab('games'); setArtist(id); scrollTo(0, 0) }
   const start = pl => player ? setPlay(pl) : setPending(pl)
   const [, bump] = useState(0)
   useEffect(() => { const h = () => setRoute(location.hash); addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, [])
@@ -97,7 +106,12 @@ export default function App() {
     setPlay(r ? { round: r, ctx, medium: cur.medium } : null); bump(x => x + 1); scrollTo(0, 0)
   }
   if (play) return <RoundRunner key={play.round.id} {...play} onExit={() => { setPlay(null); bump(x => x + 1) }} onNext={() => next(play)} />
-  return <Home player={player} onPlay={start} />
+  const go = t => { setTab(t); setArtist(null); scrollTo(0, 0) }
+  return <><div style={{ paddingBottom: 76 }}>
+    {tab === 'home' && <Home player={player} onPlay={p => { setArtist(null); start(p) }} onOpen={openArtist} onGames={() => go('games')} />}
+    {tab === 'games' && (artist ? <ArtistPage id={artist} player={player} onBack={() => setArtist(null)} onPlay={start} /> : <Games onOpen={openArtist} />)}
+    {tab === 'you' && <You player={player} onOpen={openArtist} />}
+  </div><Tabs tab={tab} onTab={go} /></>
 }
 
 function NameGate({ onDone, onBack }) {
@@ -105,44 +119,92 @@ function NameGate({ onDone, onBack }) {
   const go = () => name.trim() && onDone({ id: uuid(), name: name.trim() })
   return <div className="app">
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-      <h1 className="hero">What's your name?</h1>
-      <input type="text" autoFocus placeholder="First name" value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && go()} maxLength={40} />
+      <h1 className="hero">What's your full name?</h1>
+      <input type="text" autoFocus placeholder="Full name" value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && go()} maxLength={40} />
       <button className="btn" disabled={!name.trim()} onClick={go}>Start</button>
       <button className="link" onClick={onBack}>Back</button>
     </div>
   </div>
 }
 
-function Home({ player, onPlay }) {
-  const [med, setMed] = useState(LS('fr_medium') || 'music')
-  const pickMed = m => { setMed(m); LS('fr_medium', m); log('medium_toggle', { value: m }) }
+function Tabs({ tab, onTab }) {
+  const T = [['home', 'Home', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['games', 'Games', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], ['you', 'You', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0z']]
+  return <nav className="tabs">{T.map(([k, l, d]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => onTab(k)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"><path d={d} /></svg>{l}</button>)}</nav>
+}
+const keyFor = id => KEYS[SETS.findIndex(s => s.id === id) % 3]
+function Thumb({ s, size = 40, r = 8 }) {
+  return <span className="sic" style={{ '--k': keyFor(s.id), width: size, height: size, borderRadius: r }}>{s.medium === 'music' ? <Cov src={coverFor(s.id, LATEST[s.id])} size={size} r={r} /> : <Icon n={s.id} s={Math.round(size / 2)} />}</span>
+}
+
+function Home({ player, onPlay, onOpen, onGames }) {
   const done = DONE(), d = today(), daily = dailyRound(d), dd = done[daily.id]
-  const feed = feedOrder(player?.id).filter(r => r.set.medium === med)
-  const nextR = feed.find(r => !done[r.id])
-  const subs = SETS.map((s, i) => [s, i]).filter(([s]) => s.medium === med)
-  const [selAll, setSelAll] = useState(() => { try { return JSON.parse(LS('fr_sel') || '{}') } catch { return {} } })
-  const sel = subs.some(([s]) => s.id === selAll[med]) ? selAll[med] : null
-  const pick = id => { const v = { ...selAll, [med]: sel === id ? null : id }; setSelAll(v); LS('fr_sel', JSON.stringify(v)); log('subject_select', { set_id: id }) }
-  const roundFor = id => { const rs = ROUNDS.filter(r => r.set.id === id); return rs.find(r => !done[r.id]) || rs[rs.filter(r => done[r.id]).length % rs.length] }
-  const selSet = sel && SETS.find(s => s.id === sel), selR = sel && roundFor(sel)
-  const go = selR || nextR
+  const st = SETS.map(s => ({ s, ...ratingOf(s.id) }))
+  const cont = st.filter(x => x.done > 0 && x.done < x.of)
+  const fresh = st.filter(x => x.done === 0 && x.s.medium === 'music').slice(0, 3)
+  const finished = st.filter(x => x.done >= x.of)
+  const Row = ({ x, tag }) => <button className="srow" style={{ '--k': keyFor(x.s.id) }} onClick={() => onOpen(x.s.id)}>
+    <Thumb s={x.s} /><span>{x.s.title}</span><small>{tag || `${x.done}/${x.of}`}</small></button>
   return <div className="app">
     <div className="top"><span className="brand">Fanatic</span><span>{Object.keys(done).filter(k => !k.startsWith('daily')).length} rounds played</span></div>
     <button className="daily" onClick={() => !dd && onPlay({ round: daily, ctx: 'daily' })}>
       <div className="tag">Today · {fmtDay(d)}</div><b>Today's fan test</b>
       <span>{dd ? `You got ${dd.score}/${dd.total}. New one tomorrow.` : 'Five questions, one go. Same for everyone today.'}</span>
     </button>
-    <div className="seg">{[['music', 'Music'], ['film', 'Film']].map(([k, l]) => <button key={k} className={med === k ? 'on' : ''} onClick={() => pickMed(k)}><Icon n={k} s={18} />{l}</button>)}</div>
-    <div key={med}>{subs.map(([s, i]) => {
-      const rs = ROUNDS.filter(r => r.set.id === s.id), n = rs.filter(r => done[r.id]).length
-      return <button key={s.id} className={'srow' + (sel === s.id ? ' sel' : '')} style={{ '--k': KEYS[i % 3] }} aria-pressed={sel === s.id} onClick={() => pick(s.id)}>
-        <span className="sic">{s.medium === 'music' ? <Cov src={coverFor(s.id, LATEST[s.id])} size={40} r={8} /> : <Icon n={s.id} s={20} />}</span>
-        <span>{s.title}</span><small>{n >= rs.length ? 'Done · replay' : `${n}/${rs.length}`}</small></button>
-    })}</div>
-    {go ? <button className="btn play" style={{ margin: '10px 0 0' }} onClick={() => onPlay(selR ? { round: selR, ctx: 'subject' } : { round: nextR, ctx: 'feed', medium: med })}>
-      {selSet ? <>Play {selSet.title}<small>{selR.label} · round {selR.n} of {selR.of}</small></> : <>Play a mix<small>{med === 'music' ? 'Tap an artist above to pick one' : 'Tap a film above to pick one'}</small></>}
-    </button> : <p>You've played every {med} round. More soon.</p>}
+    {cont.length > 0 && <><h3 className="sec">Continue</h3>{cont.map(x => <Row key={x.s.id} x={x} />)}</>}
+    {fresh.length > 0 && <><h3 className="sec">{cont.length ? 'Start another' : 'Pick your fandom'}</h3>{fresh.map(x => <Row key={x.s.id} x={x} />)}</>}
+    {finished.length > 0 && <><h3 className="sec">Completed</h3>{finished.map(x => <Row key={x.s.id} x={x} tag={x.rating != null ? x.rating + '%' : 'Done'} />)}</>}
+    <button className="btn ghost" onClick={onGames}>All games</button>
     <RequestBox />
+  </div>
+}
+
+function Games({ onOpen }) {
+  const [med, setMed] = useState(LS('fr_medium') || 'music')
+  const pickMed = m => { setMed(m); LS('fr_medium', m); log('medium_toggle', { value: m }) }
+  return <div className="app">
+    <div className="top"><span className="brand">Games</span><span /></div>
+    <div className="seg">{[['music', 'Music'], ['film', 'Film']].map(([k, l]) => <button key={k} className={med === k ? 'on' : ''} onClick={() => pickMed(k)}><Icon n={k} s={18} />{l}</button>)}</div>
+    <div className="ggrid" key={med}>{SETS.filter(s => s.medium === med).map(s => {
+      const r = ratingOf(s.id)
+      return <button key={s.id} className="gcard" style={{ '--k': keyFor(s.id) }} onClick={() => onOpen(s.id)}>
+        <span className="gimg"><Thumb s={s} size={140} r={0} /></span>
+        <b>{s.title}</b><small>{r.done}/{r.of} rounds{r.rating != null ? ` · ${r.rating}%` : ''}</small></button>
+    })}</div>
+  </div>
+}
+
+function ArtistPage({ id, player, onBack, onPlay }) {
+  const s = SETS.find(x => x.id === id), done = DONE()
+  const rs = ROUNDS.filter(r => r.set.id === id), R = ratingOf(id)
+  const nx = rs.find(r => !done[r.id])
+  const [lb, setLb] = useState(null)
+  useEffect(() => { let on = true; sb.rpc('get_leaderboard', { p_set: id, p_player: player?.id || null }).then(({ data, error }) => { if (on) setLb(error ? [] : data || []) }); return () => { on = false } }, [id, player?.id, R.done])
+  return <div className="app" style={{ '--key': keyFor(id) }}>
+    <div className="top"><button className="link" onClick={onBack}>← Games</button><span>{s.medium}</span></div>
+    <div className="ahead"><Thumb s={s} size={96} r={14} /><div><h1 className="hero" style={{ fontSize: 30, margin: 0 }}>{s.title}</h1>
+      <small className="sub">{R.done}/{R.of} rounds done</small></div></div>
+    <div className="rating"><div><b>{R.rating != null ? R.rating + '%' : '—'}</b><small>your fan rating</small></div>
+      <p className="sub">{R.rating != null ? 'Average of your best score on each round you finished.' : 'Finish a round to get a rating.'}</p></div>
+    <button className="btn" onClick={() => onPlay({ round: nx || rs[0], ctx: 'subject' })}>{nx ? (R.done ? 'Next round' : 'Play') : 'Play again'}</button>
+    <h3 className="sec">Rounds</h3>
+    {rs.map(r => { const x = done[r.id]; return <button key={r.id} className="rrow" onClick={() => onPlay({ round: r, ctx: 'subject' })}>
+      <span>{r.n}. {r.label}</span><small>{x ? (x.total ? `${x.score}/${x.total}` : 'Done') : 'Play'}</small></button> })}
+    <h3 className="sec">Top fans</h3>
+    {lb == null ? <p className="sub">Loading…</p> : lb.length < 3 ? <p className="sub">Rankings appear once 3 people have finished a round here.{lb.length ? ` ${lb.length} so far.` : ''}</p> :
+      lb.map((p, i) => <div key={i} className={'lbrow' + (p.me ? ' me' : '')}><span className="rk">{i + 1}</span><span className="nm">{p.name}{p.me ? ' (you)' : ''}</span><small>{p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small><b>{p.rating}%</b></div>)}
+  </div>
+}
+
+function You({ player, onOpen }) {
+  const done = DONE(), st = SETS.map(s => ({ s, ...ratingOf(s.id) })).filter(x => x.done > 0).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1))
+  const n = Object.keys(done).filter(k => !k.startsWith('daily')).length, days = Object.keys(done).filter(k => k.startsWith('daily')).length
+  return <div className="app">
+    <div className="top"><span className="brand">You</span><span /></div>
+    <div className="ahead"><span className="avatar">{(player?.name || '?')[0]?.toUpperCase()}</span><div><h1 className="hero" style={{ fontSize: 30, margin: 0 }}>{player?.name || 'Guest'}</h1>
+      <small className="sub">{n} rounds · {days} daily {days === 1 ? 'test' : 'tests'}</small></div></div>
+    <h3 className="sec">Your fan ratings</h3>
+    {st.length === 0 ? <p className="sub">Finish a round and your ratings show up here.</p> : st.map(x => <button key={x.s.id} className="srow" style={{ '--k': keyFor(x.s.id) }} onClick={() => onOpen(x.s.id)}>
+      <Thumb s={x.s} /><span>{x.s.title}</span><small>{x.done}/{x.of} rounds</small><b className="pct">{x.rating != null ? x.rating + '%' : '—'}</b></button>)}
   </div>
 }
 
