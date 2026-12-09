@@ -36,8 +36,8 @@ const markDone = (id, r) => { const d = DONE(), o = d[id], pc = x => x && x.tota
 const pctOf = r => r && r.total ? r.score / r.total : null
 function ratingOf(setId) {
   const done = DONE(), rs = ROUNDS.filter(r => r.set.id === setId)
-  const played = rs.filter(r => done[r.id]), graded = played.map(r => pctOf(done[r.id])).filter(x => x != null)
-  return { done: played.length, of: rs.length, rating: graded.length ? Math.round(100 * graded.reduce((a, b) => a + b, 0) / graded.length) : null }
+  const played = rs.filter(r => done[r.id]), g = played.map(r => done[r.id]).filter(x => x.total)
+  return { done: played.length, of: rs.length, score: g.length ? g.reduce((a, x) => a + x.score, 0) : null, max: g.reduce((a, x) => a + x.total, 0) }
 }
 const chunk = arr => { const n = arr.length, k = Math.max(1, Math.round(n / 4)), out = []; let i = 0; for (let j = 0; j < k; j++) { const sz = Math.ceil((n - i) / (k - j)); out.push(arr.slice(i, i + sz)); i += sz } return out }
 const ROUNDS = (() => {
@@ -152,7 +152,7 @@ function Home({ player, onPlay, onOpen, onGames }) {
     </button>
     {cont.length > 0 && <><h3 className="sec">Continue</h3>{cont.map(x => <Row key={x.s.id} x={x} />)}</>}
     {fresh.length > 0 && <><h3 className="sec">{cont.length ? 'Start another' : 'Pick your fandom'}</h3>{fresh.map(x => <Row key={x.s.id} x={x} />)}</>}
-    {finished.length > 0 && <><h3 className="sec">Completed</h3>{finished.map(x => <Row key={x.s.id} x={x} tag={x.rating != null ? x.rating + '%' : 'Done'} />)}</>}
+    {finished.length > 0 && <><h3 className="sec">Completed</h3>{finished.map(x => <Row key={x.s.id} x={x} tag={x.score != null ? x.score + ' pts' : 'Done'} />)}</>}
     <button className="btn ghost" onClick={onGames}>All games</button>
     <RequestBox />
   </div>
@@ -168,7 +168,7 @@ function Games({ onOpen }) {
       const r = ratingOf(s.id)
       return <button key={s.id} className="gcard" style={{ '--k': keyFor(s.id) }} onClick={() => onOpen(s.id)}>
         <span className="gimg"><Thumb s={s} size={140} r={0} /></span>
-        <b>{s.title}</b><small>{r.done}/{r.of} rounds{r.rating != null ? ` · ${r.rating}%` : ''}</small></button>
+        <b>{s.title}</b><small>{r.done}/{r.of} rounds{r.score != null ? ` · ${r.score} pts` : ''}</small></button>
     })}</div>
   </div>
 }
@@ -183,28 +183,28 @@ function ArtistPage({ id, player, onBack, onPlay }) {
     <div className="top"><button className="link" onClick={onBack}>← Games</button><span>{s.medium}</span></div>
     <div className="ahead"><Thumb s={s} size={96} r={14} /><div><h1 className="hero" style={{ fontSize: 30, margin: 0 }}>{s.title}</h1>
       <small className="sub">{R.done}/{R.of} rounds done</small></div></div>
-    <div className="rating"><div><b>{R.rating != null ? R.rating + '%' : '—'}</b><small>your fan rating</small></div>
-      <p className="sub">{R.rating != null ? 'Average of your best score on each round you finished.' : 'Finish a round to get a rating.'}</p></div>
+    <div className="rating"><div><b>{R.score != null ? R.score : '—'}</b><small>your fan score</small></div>
+      <p className="sub">{R.score != null ? `Your best points on each round you finished. ${R.score} of ${R.max} possible so far.` : 'Finish a round to get a score.'}</p></div>
     <button className="btn" onClick={() => onPlay({ round: nx || rs[0], ctx: 'subject' })}>{nx ? (R.done ? 'Next round' : 'Play') : 'Play again'}</button>
     <h3 className="sec">Rounds</h3>
     {rs.map(r => { const x = done[r.id]; return <button key={r.id} className="rrow" onClick={() => onPlay({ round: r, ctx: 'subject' })}>
       <span>{r.n}. {r.label}</span><small>{x ? (x.total ? `${x.score}/${x.total}` : 'Done') : 'Play'}</small></button> })}
     <h3 className="sec">Top fans</h3>
     {lb == null ? <p className="sub">Loading…</p> : lb.length < 3 ? <p className="sub">Rankings appear once 3 people have finished a round here.{lb.length ? ` ${lb.length} so far.` : ''}</p> :
-      lb.map((p, i) => <div key={i} className={'lbrow' + (p.me ? ' me' : '')}><span className="rk">{i + 1}</span><span className="nm">{p.name}{p.me ? ' (you)' : ''}</span><small>{p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small><b>{p.rating}%</b></div>)}
+      lb.map((p, i) => <div key={i} className={'lbrow' + (p.me ? ' me' : '')}><span className="rk">{i + 1}</span><span className="nm">{p.name}{p.me ? ' (you)' : ''}</span><small>{p.rounds} {p.rounds === 1 ? 'round' : 'rounds'}</small><b>{p.score}</b></div>)}
   </div>
 }
 
 function You({ player, onOpen }) {
-  const done = DONE(), st = SETS.map(s => ({ s, ...ratingOf(s.id) })).filter(x => x.done > 0).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1))
+  const done = DONE(), st = SETS.map(s => ({ s, ...ratingOf(s.id) })).filter(x => x.done > 0).sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
   const n = Object.keys(done).filter(k => !k.startsWith('daily')).length, days = Object.keys(done).filter(k => k.startsWith('daily')).length
   return <div className="app">
     <div className="top"><span className="brand">You</span><span /></div>
     <div className="ahead"><span className="avatar">{(player?.name || '?')[0]?.toUpperCase()}</span><div><h1 className="hero" style={{ fontSize: 30, margin: 0 }}>{player?.name || 'Guest'}</h1>
       <small className="sub">{n} rounds · {days} daily {days === 1 ? 'test' : 'tests'}</small></div></div>
-    <h3 className="sec">Your fan ratings</h3>
-    {st.length === 0 ? <p className="sub">Finish a round and your ratings show up here.</p> : st.map(x => <button key={x.s.id} className="srow" style={{ '--k': keyFor(x.s.id) }} onClick={() => onOpen(x.s.id)}>
-      <Thumb s={x.s} /><span>{x.s.title}</span><small>{x.done}/{x.of} rounds</small><b className="pct">{x.rating != null ? x.rating + '%' : '—'}</b></button>)}
+    <h3 className="sec">Your fan scores</h3>
+    {st.length === 0 ? <p className="sub">Finish a round and your scores show up here.</p> : st.map(x => <button key={x.s.id} className="srow" style={{ '--k': keyFor(x.s.id) }} onClick={() => onOpen(x.s.id)}>
+      <Thumb s={x.s} /><span>{x.s.title}</span><small>{x.done}/{x.of} rounds</small><b className="pct">{x.score != null ? x.score : '—'}</b></button>)}
   </div>
 }
 
@@ -280,18 +280,20 @@ function Question({ q, setId, onDone, onNext }) {
 }
 function Pixel({ src, open }) {
   const cv = useRef(null), im = useRef(null), [ok, setOk] = useState(false), [bad, setBad] = useState(false)
-  const draw = n => {
+  const draw = (n, mix = .55) => {
     const c = cv.current, i = im.current; if (!c || !i) return
     const S = 300; c.width = S; c.height = S
     const t = document.createElement('canvas'); t.width = n; t.height = n
     const g = t.getContext('2d'); g.imageSmoothingEnabled = true; g.drawImage(i, 0, 0, n, n)
-    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(t, 0, 0, S, S)
+    const x = c.getContext('2d')
+    x.imageSmoothingEnabled = true; x.drawImage(t, 0, 0, S, S)
+    x.globalAlpha = mix; x.imageSmoothingEnabled = false; x.drawImage(t, 0, 0, S, S); x.globalAlpha = 1
   }
   useEffect(() => { const i = new Image(); i.onload = () => { im.current = i; setOk(true) }; i.onerror = () => setBad(true); i.src = src }, [src])
   useEffect(() => {
     if (!ok) return
-    if (!open) { draw(28); return }
-    const steps = [48, 80, 140, 300]; let k = 0
+    if (!open) { draw(32); return }
+    const steps = [56, 90, 150, 300]; let k = 0
     const iv = setInterval(() => { draw(steps[k++]); if (k >= steps.length) clearInterval(iv) }, 110)
     return () => clearInterval(iv)
   }, [ok, open])
