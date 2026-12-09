@@ -1161,25 +1161,19 @@
       },
       {
         "kind": "question",
-        "id": "ti04",
-        "format": "order",
+        "id": "ti04b",
+        "format": "cover_blur",
         "difficulty": 2,
-        "prompt": "Put these albums in release order.",
-        "explanation": "2010, 2012, 2015, 2020. Deadbeat followed in 2025.",
-        "source": "artists.json: musicbrainz release_groups",
-        "answer": [
+        "prompt": "Which album is this?",
+        "answer": "Currents",
+        "options": [
           "Innerspeaker",
           "Lonerism",
           "Currents",
           "The Slow Rush"
         ],
-        "items": [
-          "Innerspeaker",
-          "Lonerism",
-          "Currents",
-          "The Slow Rush"
-        ],
-        "shuffle": true
+        "explanation": "Currents, 2015.",
+        "source": "artists.json: musicbrainz release_groups"
       },
       {
         "kind": "question",
@@ -1380,25 +1374,19 @@
       },
       {
         "kind": "question",
-        "id": "ft05",
-        "format": "order",
+        "id": "ft05b",
+        "format": "cover_blur",
         "difficulty": 2,
-        "prompt": "Put these albums in release order.",
-        "explanation": "2003, 2010, 2017, 2024.",
-        "source": "artists.json: musicbrainz release_groups",
-        "answer": [
+        "prompt": "Which album is this?",
+        "answer": "There Is Love in You",
+        "options": [
           "Rounds",
           "There Is Love in You",
           "New Energy",
           "Three"
         ],
-        "items": [
-          "Rounds",
-          "There Is Love in You",
-          "New Energy",
-          "Three"
-        ],
-        "shuffle": true
+        "explanation": "There Is Love in You, 2010.",
+        "source": "artists.json: musicbrainz release_groups"
       },
       {
         "kind": "question",
@@ -1583,25 +1571,19 @@
       },
       {
         "kind": "question",
-        "id": "bo05",
-        "format": "order",
+        "id": "bo05b",
+        "format": "cover_blur",
         "difficulty": 2,
-        "prompt": "Put these albums in release order.",
-        "explanation": "2006, 2010, 2013, 2022.",
-        "source": "artists.json: musicbrainz release_groups",
-        "answer": [
+        "prompt": "Which album is this?",
+        "answer": "Black Sands",
+        "options": [
           "Days to Come",
           "Black Sands",
           "The North Borders",
           "Fragments"
         ],
-        "items": [
-          "Days to Come",
-          "Black Sands",
-          "The North Borders",
-          "Fragments"
-        ],
-        "shuffle": true
+        "explanation": "Black Sands, 2010.",
+        "source": "artists.json: musicbrainz release_groups"
       },
       {
         "kind": "question",
@@ -1754,25 +1736,19 @@
       },
       {
         "kind": "question",
-        "id": "rd03",
-        "format": "order",
+        "id": "rd03b",
+        "format": "cover_blur",
         "difficulty": 2,
-        "prompt": "Put these albums in release order.",
-        "explanation": "2013, 2016, 2018, 2021. Inhale / Exhale followed in 2024.",
-        "source": "artists.json: musicbrainz release_groups",
-        "answer": [
+        "prompt": "Which album is this?",
+        "answer": "Solace",
+        "options": [
           "Atlas",
           "Bloom",
           "Solace",
           "Surrender"
         ],
-        "items": [
-          "Atlas",
-          "Bloom",
-          "Solace",
-          "Surrender"
-        ],
-        "shuffle": true
+        "explanation": "Solace, 2018.",
+        "source": "artists.json: musicbrainz release_groups"
       },
       {
         "kind": "question",
@@ -2021,25 +1997,19 @@
       },
       {
         "kind": "question",
-        "id": "fa07",
-        "format": "order",
+        "id": "fa07b",
+        "format": "cover_blur",
         "difficulty": 2,
-        "prompt": "Put these in release order.",
-        "explanation": "2021, 2022, 2023, 2024.",
-        "source": "artists.json: musicbrainz release_groups",
-        "answer": [
+        "prompt": "Which album is this?",
+        "answer": "Actual Life 3",
+        "options": [
           "Actual Life",
           "Actual Life 3",
           "Secret Life",
           "ten days"
         ],
-        "items": [
-          "Actual Life",
-          "Actual Life 3",
-          "Secret Life",
-          "ten days"
-        ],
-        "shuffle": true
+        "explanation": "Actual Life 3, 2022.",
+        "source": "artists.json: musicbrainz release_groups"
       },
       {
         "kind": "question",

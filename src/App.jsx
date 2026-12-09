@@ -209,12 +209,25 @@ function Question({ q, setId, onDone, onNext }) {
   return <>
     <h2>{q.prompt}</h2>
     {q.format === 'match' ? <Match q={q} res={res} finish={finish} /> :
+      q.format === 'cover_blur' ? <BlurCover q={q} setId={setId} res={res} finish={finish} /> :
       q.format === 'order' ? <Order q={q} setId={setId} res={res} finish={finish} /> :
         <Mcq q={q} setId={setId} res={res} finish={finish} />}
     {res && <>
       <div className="expl"><div className="verdict" style={{ color: res.c ? 'var(--ok)' : 'var(--bad)' }}>{res.c ? 'Correct' : 'Not quite'}</div>{q.explanation}</div>
       <button className="btn" onClick={onNext}>Next</button>
     </>}
+  </>
+}
+function BlurCover({ q, setId, res, finish }) {
+  const opts = useMemo(() => shuffle(q.options, hash(q.id)), [q])
+  const [pick, setPick] = useState(null)
+  return <>
+    <div className={'blurcov' + (res ? ' open' : '')}><Cov src={coverFor(setId, q.answer)} size={300} r={0} /></div>
+    <>{opts.map(o => {
+      let cls = 'opt'
+      if (res) cls += o === q.answer ? ' ok' : o === pick ? ' bad' : ' dim'
+      return <button key={o} className={cls} onClick={() => { if (res) return; setPick(o); finish(o === q.answer) }}>{o}</button>
+    })}</>
   </>
 }
 function Mcq({ q, setId, res, finish }) {
