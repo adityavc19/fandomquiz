@@ -284,7 +284,8 @@ function Lifeline({ set, onDone, onNext }) {
   const t0 = useRef(Date.now())
   const miss = g.filter(c => !word.includes(c)).length
   const won = [...word].every(c => g.includes(c))
-  const lost = miss >= 6
+  const [gave, setGave] = useState(false)
+  const lost = miss >= 6 || gave
   const end = won || lost
   const rep = useRef(false)
   useEffect(() => { if (end && !rep.current) { rep.current = true; onDone(won, Date.now() - t0.current) } }, [end])
@@ -296,7 +297,7 @@ function Lifeline({ set, onDone, onNext }) {
     {!end && <div style={{ textAlign: 'center' }}>{hint ? <p style={{ fontSize: 14 }}>Hint: {L.hint}</p> : <button className="link" onClick={() => setHint(true)}>Need a hint?</button>}</div>}
     {!end && <div className="letters">{'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => <button key={c} disabled={g.includes(c)} onClick={() => setG([...g, c])}>{c}</button>)}</div>}
     {end && <><div className="expl"><div className="verdict" style={{ color: won ? 'var(--ok)' : 'var(--bad)' }}>{won ? 'Got it' : 'The word was ' + word}</div></div><button className="btn" onClick={onNext}>Next</button></>}
-    {!end && <button className="link" onClick={onNext}>Skip</button>}
+    {!end && <button className="link" onClick={() => setGave(true)}>Skip</button>}
   </>
 }
 
@@ -326,7 +327,7 @@ function Round({ set, onDone, onNext }) {
     </div>
     {!done && <button className="btn" disabled={sel.length !== size} onClick={submit}>Submit {sel.length}/{size}</button>}
     {done && <><div className="expl"><div className="verdict" style={{ color: hits === size ? 'var(--ok)' : 'var(--bad)' }}>{hits}/{size} right</div>{hits < size ? `Green outline = the ones you missed. Coral = wrong picks.` : 'Clean sweep.'}</div><button className="btn" onClick={onNext}>Next</button></>}
-    {!done && <button className="link" onClick={onNext}>Skip</button>}
+    {!done && <button className="link" onClick={() => { onDone(false, 0, 0); onNext() }}>Skip</button>}
   </>
 }
 
