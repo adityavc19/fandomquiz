@@ -1,5 +1,5 @@
 name: Deploy to GitHub Pages
-# Builds two versions into one site: main (12-question sets) at /, rounds branch at /rounds/
+# One site: rounds version at /, 12-question sets version at /sets/
 on:
   push:
     branches: [main, rounds]
@@ -28,19 +28,18 @@ jobs:
         with: { node-version: 22 }
       - run: cd sets && npm ci && npm run build
       - run: |
+          mkdir -p site/sets
+          cp -r sets/dist/* site/sets/
           if [ -f rounds/package.json ]; then
-            cd rounds && npm ci && npm run build && mkdir -p ../sets/dist/rounds && cp -r dist/* ../sets/dist/rounds/
+            (cd rounds && npm ci && npm run build) && cp -r rounds/dist/* site/
+          else
+            cp -r sets/dist/* site/
           fi
-      # Surge: rounds version at the root, 12-question sets version at /sets/
       - name: Deploy to Surge
         if: env.SURGE_TOKEN != ''
-        run: |
-          mkdir -p surge/sets
-          cp -r sets/dist/rounds/* surge/
-          cp -r sets/dist/* surge/sets/ && rm -rf surge/sets/rounds
-          npx --yes surge ./surge "$SURGE_DOMAIN"
+        run: npx --yes surge ./site "$SURGE_DOMAIN"
       - uses: actions/upload-pages-artifact@v3
-        with: { path: sets/dist }
+        with: { path: site }
   deploy:
     needs: build
     runs-on: ubuntu-latest
