@@ -139,7 +139,7 @@ function Home({ player, onPlay }) {
       const rs = ROUNDS.filter(r => r.set.id === s.id), n = rs.filter(r => done[r.id]).length
       return <button key={s.id} className={'srow' + (sel === s.id ? ' sel' : '')} style={{ '--k': KEYS[i % 3] }} aria-pressed={sel === s.id} onClick={() => pick(s.id)}>
         <span className="sic">{s.medium === 'music' ? <Cov src={coverFor(s.id, LATEST[s.id])} size={40} r={8} /> : <Icon n={s.id} s={20} />}</span>
-        <span>{s.title}</span><small>{n >= rs.length ? 'Done · replay' : `${n}/${rs.length}`}</small><b className="tick">{sel === s.id ? '✓' : ''}</b></button>
+        <span>{s.title}</span><small>{n >= rs.length ? 'Done · replay' : `${n}/${rs.length}`}</small></button>
     })}</div>
     {go ? <button className="btn play" style={{ margin: '10px 0 0' }} onClick={() => onPlay(selR ? { round: selR, ctx: 'subject' } : { round: nextR, ctx: 'feed', medium: med })}>
       {selSet ? <>Play {selSet.title}<small>{selR.label} · round {selR.n} of {selR.of}</small></> : <>Play a mix<small>{med === 'music' ? 'Tap an artist above to pick one' : 'Tap a film above to pick one'}</small></>}
