@@ -290,8 +290,8 @@ function Pixel({ src, open }) {
   useEffect(() => { const i = new Image(); i.onload = () => { im.current = i; setOk(true) }; i.onerror = () => setBad(true); i.src = src }, [src])
   useEffect(() => {
     if (!ok) return
-    if (!open) { draw(14); return }
-    const steps = [18, 30, 60, 120, 300]; let k = 0
+    if (!open) { draw(28); return }
+    const steps = [48, 80, 140, 300]; let k = 0
     const iv = setInterval(() => { draw(steps[k++]); if (k >= steps.length) clearInterval(iv) }, 110)
     return () => clearInterval(iv)
   }, [ok, open])
