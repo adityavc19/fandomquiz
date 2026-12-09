@@ -1,1 +1,2123 @@
-[{"id": "dune", "title": "Dune", "medium": "film", "audience": "casual-to-fan (world fandom)", "screens": [{"id": "dune01", "format": "mcq", "difficulty": 1, "prompt": "Who directed Dune (2021) and Dune: Part Two?", "options": ["Denis Villeneuve", "Christopher Nolan", "Ridley Scott", "David Lynch"], "answer": "Denis Villeneuve", "explanation": "Villeneuve directed both. David Lynch made the 1984 adaptation.", "source": "specific_films_facts.json: Dune (2021 film).director", "kind": "question"}, {"id": "dune02", "format": "match", "difficulty": 1, "prompt": "Match the actor to their character.", "pairs": [["Timothée Chalamet", "Paul Atreides"], ["Zendaya", "Chani"], ["Javier Bardem", "Stilgar"], ["Austin Butler", "Feyd-Rautha"]], "explanation": "Butler joined in Part Two as the Baron's youngest nephew.", "source": "specific_films_cast_wikipedia.json", "kind": "question"}, {"id": "dune04", "format": "mcq", "difficulty": 1, "prompt": "What is the substance that exists only on Arrakis and makes space travel possible?", "options": ["Melange", "Sapho", "Semuta", "Elacca"], "answer": "Melange", "explanation": "Melange, or 'the spice', extends life and enables navigation. The others are lesser drugs in Herbert's universe.", "source": "specific_films_wikipedia.json: Dune novel (lead)", "kind": "question"}, {"id": "dune05", "format": "higher_lower", "difficulty": 1, "prompt": "Which film made more at the worldwide box office?", "options": ["Dune (2021)", "Dune: Part Two"], "answer": "Dune: Part Two", "explanation": "Part Two: about $715M. Part One: about $411M, released during the pandemic and streamed the same day in the US.", "source": "specific_films_facts.json: gross", "kind": "question"}, {"id": "dune06", "format": "match", "difficulty": 2, "prompt": "Match each character to their house or order.", "pairs": [["Duke Leto", "House Atreides"], ["Baron Vladimir", "House Harkonnen"], ["Stilgar", "Fremen"], ["Reverend Mother Mohiam", "Bene Gesserit"]], "explanation": "Mohiam is the Emperor's Truthsayer and a Reverend Mother of the Bene Gesserit.", "source": "specific_films_cast_wikipedia.json", "kind": "question"}, {"id": "dune07", "format": "mcq", "difficulty": 2, "prompt": "Who composed the score for both films?", "options": ["Hans Zimmer", "Ludwig Göransson", "Jóhann Jóhannsson", "Max Richter"], "answer": "Hans Zimmer", "explanation": "Zimmer turned down Tenet to score Dune. The Academy ruled Part Two's score ineligible because it reused material from Part One.", "source": "specific_films_facts.json: music; specific_films_wikipedia.json: Part Two Accolades", "kind": "question"}, {"id": "dune09", "format": "odd_one_out", "difficulty": 2, "prompt": "Which actor is NOT in the Dune: Part Two cast?", "options": ["Austin Butler", "Florence Pugh", "Léa Seydoux", "Oscar Isaac"], "answer": "Oscar Isaac", "explanation": "Isaac's Duke Leto dies in Part One.", "source": "specific_films_facts.json: Part Two.starring", "kind": "question"}, {"id": "dune10", "format": "mcq", "difficulty": 2, "prompt": "How many Oscars did Dune (2021) win?", "options": ["2", "4", "6", "8"], "answer": "6", "explanation": "It won 6 of 10 nominations. Part Two won 2 (Sound, Visual Effects).", "source": "specific_films_wikipedia.json: Dune (2021) Accolades", "kind": "question"}, {"id": "dune11", "format": "mcq", "difficulty": 2, "prompt": "Who shot both films as cinematographer?", "options": ["Greig Fraser", "Roger Deakins", "Emmanuel Lubezki", "Hoyte van Hoytema"], "answer": "Greig Fraser", "explanation": "Fraser won the Oscar for Dune (2021). Deakins shot Villeneuve's Blade Runner 2049.", "source": "specific_films_facts.json: cinematography", "kind": "question"}, {"id": "dune12", "format": "order", "difficulty": 3, "prompt": "Put Frank Herbert's Dune books in publication order.", "items": ["Dune", "Dune Messiah", "Children of Dune", "God Emperor of Dune"], "answer": ["Dune", "Dune Messiah", "Children of Dune", "God Emperor of Dune"], "shuffle": true, "explanation": "Herbert wrote five sequels. Heretics and Chapterhouse came after God Emperor.", "source": "specific_films_wikipedia.json: Dune novel", "kind": "question"}, {"id": "dune13", "format": "mcq", "difficulty": 3, "prompt": "Dune tied for the 1966 Hugo Award with which novel?", "options": ["This Immortal", "Stranger in a Strange Land", "The Left Hand of Darkness", "Foundation"], "answer": "This Immortal", "explanation": "Roger Zelazny's This Immortal. Dune also won the first-ever Nebula Award for Best Novel.", "source": "specific_films_wikipedia.json: Dune novel (lead)", "kind": "question"}, {"id": "dune15", "format": "mcq", "difficulty": 3, "prompt": "Dune: Part Two won two Oscars. Which two?", "options": ["Sound & Visual Effects", "Score & Cinematography", "Visual Effects & Production Design", "Sound & Score"], "answer": "Sound & Visual Effects", "explanation": "It had 5 nominations, half of what Part One got. The score was ruled ineligible.", "source": "specific_films_wikipedia.json: Part Two Accolades", "kind": "question"}], "lifeline": {"word": "ARRAKIS", "clue": "The desert planet at the heart of Dune", "hint": "Its other name is the book's title"}, "round": {"kind": "group", "prompt": "Sort the characters by house or order.", "groups": {"Atreides": ["Leto", "Duncan Idaho", "Gurney Halleck"], "Harkonnen": ["Vladimir", "Rabban", "Feyd-Rautha"], "Fremen": ["Stilgar", "Chani", "Jamis"], "Bene Gesserit": ["Mohiam", "Jessica", "Margot Fenring"]}}}, {"id": "digger", "title": "Digger", "medium": "film", "audience": "single-film fans and defenders (object fandom)", "screens": [{"id": "dig01", "kind": "question", "format": "mcq", "difficulty": 1, "prompt": "What does Digger Rockwell do?", "options": ["Oil magnate", "Tech billionaire", "Arms dealer", "Media mogul"], "answer": "Oil magnate", "explanation": "His company's drilling in Greenland sets off the disaster.", "source": "specific_films_wikipedia.json: Digger lead"}, {"id": "dig02", "kind": "question", "format": "mcq", "difficulty": 1, "prompt": "Who directed Digger?", "options": ["Alejandro G. Iñárritu", "Alfonso Cuarón", "Guillermo del Toro", "Paul Thomas Anderson"], "answer": "Alejandro G. Iñárritu", "explanation": "It's his first film since Bardo (2022). He conceived it after The Revenant.", "source": "specific_films_facts.json: Digger.director"}, {"id": "dig03", "kind": "question", "format": "match", "difficulty": 2, "prompt": "Match the actor to their role.", "pairs": [["John Goodman", "President Compson"], ["Sandra Hüller", "Emma Rockwell"], ["Riz Ahmed", "Dr. Nirav Ganesh"], ["Jesse Plemons", "Kenny Rockwell"]], "explanation": "Hüller plays Digger's half-sister and business partner.", "source": "specific_films_cast_wikipedia.json: Digger"}, {"id": "dig04", "kind": "question", "format": "mcq", "difficulty": 2, "prompt": "Spoiler-light: the film turns out to be scenes from a satirical play. What is the play called?", "options": ["Fossil Fools", "Crude Awakening", "Drill Baby Drill", "The Last Barrel"], "answer": "Fossil Fools", "explanation": "Cruise also plays Curtis Markson, the actor playing Digger.", "source": "specific_films_wikipedia.json: Digger plot"}, {"id": "dig05", "kind": "question", "format": "mcq", "difficulty": 3, "prompt": "Who shot it?", "options": ["Emmanuel Lubezki", "Greig Fraser", "Roger Deakins", "Hoyte van Hoytema"], "answer": "Emmanuel Lubezki", "explanation": "Lubezki reunited with Iñárritu after Birdman and The Revenant, which both won him Oscars.", "source": "specific_films_facts.json: Digger.cinematography"}, {"id": "dig06", "kind": "question", "format": "mcq", "difficulty": 2, "prompt": "What share of critics on Rotten Tomatoes reviewed it positively?", "options": ["31%", "52%", "74%", "88%"], "answer": "52%", "explanation": "Critics split almost exactly in half. It grossed about $51M against a $125–180M budget.", "source": "specific_films_wikipedia.json: Digger Reception"}, {"id": "dig07", "kind": "stance", "prompt": "Where do you stand on Digger?", "options": ["Loved it", "Liked it", "Mixed", "Didn't work for me", "Haven't seen it"], "branch": {"Haven't seen it": "dig10"}}, {"id": "dig08", "kind": "free_text", "prompt": "Defend it or bury it, in one line.", "placeholder": "The scene that…", "max_chars": 140}, {"id": "dig08b", "kind": "chips", "optional": true, "prompt": "What did it leave you with?", "options": ["Laughed", "Uneasy", "Angry", "Confused", "Moved", "Bored", "Want to rewatch"], "multi": true}, {"id": "dig09", "kind": "feed", "prompt": "What others said", "source": "lines submitted in dig08, grouped by stance", "note": "Seed with 8–10 lines from friends before sharing publicly; never paste Letterboxd reviews verbatim"}, {"id": "dig10", "kind": "card", "prompt": "Shareable card: your stance plus your one line", "fields": ["stance", "line", "% who agreed with you"]}], "lifeline": {"word": "LUBEZKI", "clue": "Digger's cinematographer, an Oscar winner three years running", "hint": "Shot Birdman and The Revenant"}, "round": null}, {"id": "whose_film", "title": "Whose film is this?", "medium": "film", "audience": "cinephiles (medium fans)", "screens": [{"id": "wf01", "format": "mcq", "difficulty": 1, "prompt": "A man with no short-term memory hunts his wife's killer using Polaroids, notes and tattoos. The story runs backwards.", "options": ["Christopher Nolan", "David Fincher", "Denis Villeneuve", "Quentin Tarantino"], "answer": "Christopher Nolan", "explanation": "Memento (2000). Nolan's signature is time as structure.", "source": "directors_plots.json: Memento (film)", "kind": "question"}, {"id": "wf02", "format": "mcq", "difficulty": 1, "prompt": "A poor family takes over a rich household one fake job at a time, until a secret in the basement changes everything.", "options": ["Bong Joon-ho", "Park Chan-wook", "Hirokazu Kore-eda", "Wong Kar-wai"], "answer": "Bong Joon-ho", "explanation": "Parasite (2019). Bong's signature is class divides built into architecture: stairs, basements, floods.", "source": "directors_plots.json: Parasite (2019 film)", "kind": "question"}, {"id": "wf04", "format": "mcq", "difficulty": 1, "prompt": "A legendary concierge and his lobby boy are swept into a fight over a stolen Renaissance painting in a fictional European republic.", "options": ["Wes Anderson", "Yorgos Lanthimos", "Sofia Coppola", "Greta Gerwig"], "answer": "Wes Anderson", "explanation": "The Grand Budapest Hotel (2014). Anderson's signature is symmetry, pastel palettes and nested storytelling.", "source": "directors_plots.json: The Grand Budapest Hotel", "kind": "question"}, {"id": "wf05", "format": "mcq", "difficulty": 2, "prompt": "A linguist grieving her daughter learns to read circular alien writing, and her sense of time comes undone.", "options": ["Denis Villeneuve", "Christopher Nolan", "Alex Garland", "Alfonso Cuarón"], "answer": "Denis Villeneuve", "explanation": "Arrival (2016). Villeneuve's signature is monumental, quiet sci-fi built on grief.", "source": "directors_plots.json: Arrival (film)", "kind": "question"}, {"id": "wf06", "format": "mcq", "difficulty": 2, "prompt": "A political cartoonist becomes obsessed with an unsolved string of killings and the coded letters the killer sends to a newspaper.", "options": ["David Fincher", "Martin Scorsese", "Denis Villeneuve", "Christopher Nolan"], "answer": "David Fincher", "explanation": "Zodiac (2007). Fincher's signature is obsessive procedure where the obsession becomes the subject.", "source": "directors_plots.json: Zodiac (film)", "kind": "question"}, {"id": "wf07", "format": "mcq", "difficulty": 2, "prompt": "Parents keep their adult children inside a fenced compound, teaching them false meanings of words. They'll be ready to leave once a canine tooth falls out.", "options": ["Yorgos Lanthimos", "Michael Haneke", "Lars von Trier", "Wes Anderson"], "answer": "Yorgos Lanthimos", "explanation": "Dogtooth (2009). Lanthimos's signature is deadpan absurdity and invented social rules.", "source": "directors_plots.json: Dogtooth (film)", "kind": "question"}, {"id": "wf08", "format": "mcq", "difficulty": 2, "prompt": "An insomniac detective in Busan falls for the calm widow of a man found dead at the foot of a mountain.", "options": ["Park Chan-wook", "Bong Joon-ho", "Lee Chang-dong", "Kim Ki-duk"], "answer": "Park Chan-wook", "explanation": "Decision to Leave (2022). Park's signature is desire tangled with crime, framed with elaborate precision.", "source": "directors_plots.json: Decision to Leave", "kind": "question"}, {"id": "wf10", "format": "mcq", "difficulty": 2, "prompt": "Three stories in Mexico City collide in one car crash: a fighting dog, a model, and a homeless ex-guerrilla.", "options": ["Alejandro G. Iñárritu", "Alfonso Cuarón", "Guillermo del Toro", "Carlos Reygadas"], "answer": "Alejandro G. Iñárritu", "explanation": "Amores perros (2000). Iñárritu's early signature is fractured timelines and lives linked by accident.", "source": "directors_plots.json: Amores perros", "kind": "question"}, {"id": "wf11", "format": "mcq", "difficulty": 3, "prompt": "In WWI France, a general orders an impossible attack. When it fails, three soldiers are put on trial for cowardice.", "options": ["Stanley Kubrick", "Steven Spielberg", "Sam Mendes", "Terrence Malick"], "answer": "Stanley Kubrick", "explanation": "Paths of Glory (1957). Kubrick's signature is cold geometry turned on institutions.", "source": "directors_plots.json: Paths of Glory", "kind": "question"}, {"id": "wf12", "format": "mcq", "difficulty": 3, "prompt": "A Hong Kong couple stranded in Buenos Aires keep breaking up and starting over. One works the door at a tango bar.", "options": ["Wong Kar-wai", "Ang Lee", "Hou Hsiao-hsien", "Tsai Ming-liang"], "answer": "Wong Kar-wai", "explanation": "Happy Together (1997). Wong's signature is longing, step-printed motion and saturated nights.", "source": "directors_plots.json: Happy Together (1997 film)", "kind": "question"}, {"id": "wf13", "format": "mcq", "difficulty": 3, "prompt": "A boy who says he remembers a past life in a golden fort is taken to Rajasthan, with kidnappers and a sharp detective close behind.", "options": ["Satyajit Ray", "Ritwik Ghatak", "Mrinal Sen", "Tapan Sinha"], "answer": "Satyajit Ray", "explanation": "Sonar Kella (1974), a Feluda adventure. Ray also wrote the detective stories.", "source": "directors_plots.json: Sonar Kella", "kind": "question"}, {"id": "wf14", "format": "mcq", "difficulty": 3, "prompt": "In small-town Uttar Pradesh, a boxer runs errands for a caste-proud federation boss and falls for the boss's niece, who can't speak.", "options": ["Anurag Kashyap", "Dibakar Banerjee", "Vishal Bhardwaj", "Tigmanshu Dhulia"], "answer": "Anurag Kashyap", "explanation": "Mukkabaaz (2017). Kashyap's signature is raw heartland politics and sport as class war.", "source": "directors_plots.json: Mukkabaaz", "kind": "question"}], "lifeline": {"word": "VILLENEUVE", "clue": "Director of Arrival, Sicario and both Dune films", "hint": "French-Canadian"}, "round": {"kind": "group", "prompt": "Sort the films by director.", "groups": {"Nolan": ["Memento", "Tenet", "Interstellar"], "Villeneuve": ["Arrival", "Sicario", "Prisoners"], "Bong": ["Parasite", "Okja", "Mother"], "Lanthimos": ["Dogtooth", "Poor Things", "The Favourite"]}}}, {"id": "world_cinema", "title": "The Big Prizes: world cinema", "medium": "film", "audience": "cinephiles (medium fans)", "screens": [{"id": "wc01", "format": "match", "difficulty": 1, "prompt": "Match the festival to its top prize.", "pairs": [["Cannes", "Palme d'Or"], ["Venice", "Golden Lion"], ["Berlin", "Golden Bear"], ["Locarno", "Golden Leopard"]], "explanation": "These are the four big European festival prizes.", "source": "festival_winners.json (award names); Locarno from general knowledge", "kind": "question"}, {"id": "wc02", "format": "mcq", "difficulty": 1, "prompt": "Which film won both the Palme d'Or and the Oscar for Best International Feature?", "options": ["Parasite", "Roma", "Shoplifters", "Drive My Car"], "answer": "Parasite", "explanation": "Bong Joon-ho's Parasite also became the first non-English-language Best Picture winner. Roma won the Golden Lion and the Oscar, not the Palme.", "source": "festival_winners.json: Palme 2019, Oscar 2020", "kind": "question"}, {"id": "wc04", "format": "mcq", "difficulty": 1, "prompt": "Which animated film won Berlin's Golden Bear?", "options": ["Spirited Away", "Princess Mononoke", "Persepolis", "Waltz with Bashir"], "answer": "Spirited Away", "explanation": "Miyazaki shared the 2002 Golden Bear, the only animated film to win it.", "source": "festival_winners.json: Golden Bear 2002", "kind": "question"}, {"id": "wc05", "format": "mcq", "difficulty": 2, "prompt": "Which of these directors has won the Palme d'Or twice?", "options": ["Michael Haneke", "Asghar Farhadi", "Hirokazu Kore-eda", "Bong Joon-ho"], "answer": "Michael Haneke", "explanation": "Haneke won for The White Ribbon (2009) and Amour (2012). The others have won once or never.", "source": "festival_winners.json: Palme 2009, 2012", "kind": "question"}, {"id": "wc06", "format": "odd_one_out", "difficulty": 2, "prompt": "Which film did NOT win the Palme d'Or?", "options": ["Anatomy of a Fall", "Titane", "Shoplifters", "Drive My Car"], "answer": "Drive My Car", "explanation": "Drive My Car won Best Screenplay at Cannes and the Oscar for International Feature, but not the Palme.", "source": "festival_winners.json", "kind": "question"}, {"id": "wc07", "format": "mcq", "difficulty": 2, "prompt": "Which film won the Golden Lion at Venice?", "options": ["Poor Things", "The Favourite", "Anatomy of a Fall", "The Zone of Interest"], "answer": "Poor Things", "explanation": "Lanthimos won in 2023. Anatomy of a Fall won the Palme the same year.", "source": "festival_winners.json: Golden Lion 2023", "kind": "question"}, {"id": "wc08", "format": "mcq", "difficulty": 2, "prompt": "Which Mira Nair film won the Golden Lion?", "options": ["Monsoon Wedding", "Salaam Bombay!", "The Namesake", "Mississippi Masala"], "answer": "Monsoon Wedding", "explanation": "It won in 2001. Salaam Bombay! won the Caméra d'Or at Cannes.", "source": "festival_winners.json: Golden Lion 2001", "kind": "question"}, {"id": "wc10", "format": "order", "difficulty": 2, "prompt": "Put these Palme d'Or winners in order, oldest first.", "items": ["The Piano", "Taste of Cherry", "The Pianist", "Parasite"], "answer": ["The Piano", "Taste of Cherry", "The Pianist", "Parasite"], "shuffle": true, "explanation": "1993, 1997, 2002, 2019.", "source": "festival_winners.json: Palme d'Or", "kind": "question"}, {"id": "wc11", "format": "mcq", "difficulty": 3, "prompt": "Dheepan won the 2015 Palme d'Or. Its refugee family mainly speaks which language?", "options": ["Tamil", "Sinhala", "Bengali", "Malayalam"], "answer": "Tamil", "explanation": "Jacques Audiard's film follows Sri Lankan Tamil refugees in a Paris suburb.", "source": "festival_winners.json: Palme 2015 (language: Tamil)", "kind": "question"}, {"id": "wc12", "format": "mcq", "difficulty": 3, "prompt": "Who directed Uncle Boonmee Who Can Recall His Past Lives?", "options": ["Apichatpong Weerasethakul", "Tsai Ming-liang", "Hou Hsiao-hsien", "Lav Diaz"], "answer": "Apichatpong Weerasethakul", "explanation": "It was the first Thai film to win the Palme (2010).", "source": "festival_winners.json: Palme 2010", "kind": "question"}, {"id": "wc13", "format": "mcq", "difficulty": 3, "prompt": "Jafar Panahi won the 2025 Palme d'Or for which film?", "options": ["It Was Just an Accident", "No Bears", "Taxi", "The Circle"], "answer": "It Was Just an Accident", "explanation": "The Circle won him the Golden Lion in 2000, and Taxi won the Golden Bear.", "source": "festival_winners.json: Palme 2025, Golden Lion 2000", "kind": "question"}, {"id": "wc14", "format": "mcq", "difficulty": 3, "prompt": "Which film won the 2007 Palme d'Or, launching the Romanian New Wave internationally?", "options": ["4 Months, 3 Weeks and 2 Days", "The Death of Mr. Lazarescu", "Child's Pose", "Police, Adjective"], "answer": "4 Months, 3 Weeks and 2 Days", "explanation": "Cristian Mungiu's film. Child's Pose won the Golden Bear in 2013.", "source": "festival_winners.json: Palme 2007, Golden Bear 2013", "kind": "question"}], "lifeline": {"word": "PARASITE", "clue": "First non-English-language film to win Best Picture", "hint": "Bong Joon-ho, 2019"}, "round": {"kind": "flip", "prompt": "Find the 4 Palme d'Or winners.", "targets": ["Parasite", "Shoplifters", "Titane", "Anatomy of a Fall"], "others": ["Drive My Car", "Roma", "Poor Things", "A Separation", "Spirited Away", "Monsoon Wedding", "The Lives of Others", "Cinema Paradiso", "The Zone of Interest", "Perfect Days", "The Wrestler", "Still Life"]}}, {"id": "indian_remakes", "title": "Original or remake?", "medium": "film", "audience": "Indian film fans, casual to cinephile", "screens": [{"id": "ir01", "format": "mcq", "difficulty": 1, "prompt": "Ajay Devgn's Drishyam (2015) remakes a film from which language?", "options": ["Malayalam", "Tamil", "Telugu", "Kannada"], "answer": "Malayalam", "explanation": "Jeethu Joseph's 2013 Malayalam original with Mohanlal. It was also remade in Tamil as Papanasam.", "source": "indian_remakes_wikidata.json: Drishyam 2015 <= Drishyam 2013", "kind": "question"}, {"id": "ir02", "format": "mcq", "difficulty": 1, "prompt": "Dil Bechara adapts which Hollywood film?", "options": ["The Fault in Our Stars", "Me Before You", "A Walk to Remember", "Five Feet Apart"], "answer": "The Fault in Our Stars", "explanation": "It was Sushant Singh Rajput's last film, released in 2020.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir04", "format": "match", "difficulty": 2, "prompt": "Match the Hindi film to the foreign film it's based on.", "pairs": [["Badla", "The Invisible Guest"], ["Zinda", "Oldboy"], ["Bharat", "Ode to My Father"], ["Brothers", "Warrior"]], "explanation": "The originals are from Spain, South Korea, South Korea and the US.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir05", "format": "mcq", "difficulty": 2, "prompt": "Bhool Bhulaiyaa, Chandramukhi and Apthamitra all remake which Malayalam classic?", "options": ["Manichitrathazhu", "Kireedam", "Premam", "Thenmavin Kombath"], "answer": "Manichitrathazhu", "explanation": "Fazil's 1993 film was remade in Kannada, Tamil, Hindi and Bengali.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir06", "format": "odd_one_out", "difficulty": 2, "prompt": "Which of these is NOT a remake of a Korean film?", "options": ["Zinda", "Rocky Handsome", "Radhe", "Badla"], "answer": "Badla", "explanation": "Badla is from Spain's The Invisible Guest. The others remake Oldboy, The Man from Nowhere and The Outlaws.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir07", "format": "mcq", "difficulty": 2, "prompt": "Rowdy Rathore (2012) remakes which Telugu film?", "options": ["Vikramarkudu", "Pokiri", "Okkadu", "Magadheera"], "answer": "Vikramarkudu", "explanation": "Pokiri became Wanted, and Okkadu became Tevar.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir08", "format": "mcq", "difficulty": 2, "prompt": "Gabbar Is Back remakes which Tamil film?", "options": ["Ramana", "Ghajini", "Thuppakki", "Kaththi"], "answer": "Ramana", "explanation": "Ramana (2002) was directed by A.R. Murugadoss. His Thuppakki became Holiday in Hindi.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir09", "format": "mcq", "difficulty": 2, "prompt": "Sitaare Zameen Par (2025) remakes which Spanish film?", "options": ["Champions", "The Invisible Guest", "Mirage", "Julia's Eyes"], "answer": "Champions", "explanation": "All four are Spanish films with Hindi remakes: Badla, Dobaaraa and Blurr.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir10", "format": "mcq", "difficulty": 2, "prompt": "Cirkus remakes Gulzar's Angoor. Both come from which Shakespeare play?", "options": ["The Comedy of Errors", "Twelfth Night", "A Midsummer Night's Dream", "Much Ado About Nothing"], "answer": "The Comedy of Errors", "explanation": "Two sets of twins, separated at birth.", "source": "indian_remakes_wikidata.json: Cirkus <= Angoor; play from general knowledge", "kind": "question"}, {"id": "ir11", "format": "mcq", "difficulty": 3, "prompt": "Andhadhun grew out of a 2010 French short film. Which one?", "options": ["L'Accordeur (The Piano Tuner)", "La Jetée", "Le Ballon rouge", "Le Samouraï"], "answer": "L'Accordeur (The Piano Tuner)", "explanation": "Olivier Treiner's short about a pianist who pretends to be blind.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir13", "format": "mcq", "difficulty": 3, "prompt": "Aamir Khan's Akele Hum Akele Tum (1995) is based on which Oscar winner?", "options": ["Kramer vs. Kramer", "Ordinary People", "Terms of Endearment", "Rain Man"], "answer": "Kramer vs. Kramer", "explanation": "It's a custody battle between separated parents.", "source": "indian_remakes_wikidata.json", "kind": "question"}, {"id": "ir15", "format": "match", "difficulty": 3, "prompt": "Match the Hindi remake to the language of its original.", "pairs": [["Bodyguard", "Malayalam"], ["Son of Sardaar", "Telugu"], ["Vikram Vedha", "Tamil"], ["Days of Tafree", "Gujarati"]], "explanation": "The originals are Bodyguard (2010), Maryada Ramanna, Vikram Vedha (2017) and Chhello Divas.", "source": "indian_remakes_wikidata.json", "kind": "question"}], "lifeline": {"word": "DRISHYAM", "clue": "Malayalam thriller remade in Hindi, Tamil and more", "hint": "Mohanlal, 2013"}, "round": {"kind": "flip", "prompt": "Find the 4 Hindi films remade from Korean originals.", "targets": ["Zinda", "Rocky Handsome", "Radhe", "Bharat"], "others": ["Badla", "Drishyam", "Andhadhun", "Looop Lapeta", "Dil Bechara", "Brothers", "Sitaare Zameen Par", "Farrey", "Akele Hum Akele Tum", "Cirkus", "Rowdy Rathore", "Gabbar Is Back"]}}, {"id": "tame_impala", "title": "Tame Impala", "medium": "music", "audience": "casual (broad fanbase)", "screens": [{"kind": "question", "id": "ti01", "format": "mcq", "difficulty": 1, "prompt": "Tame Impala is essentially one person. Who?", "explanation": "Watson and Allbrook have played in the live band.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Kevin Parker", "Jay Watson", "Nick Allbrook", "Mac DeMarco"], "answer": "Kevin Parker"}, {"kind": "question", "id": "ti02", "format": "mcq", "difficulty": 1, "prompt": "Which Australian city did Tame Impala come out of?", "explanation": "Parker started the project there in 2007.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Perth", "Sydney", "Melbourne", "Adelaide"], "answer": "Perth"}, {"kind": "question", "id": "ti03", "format": "mcq", "difficulty": 1, "prompt": "Which song topped triple j's Hottest 100 of the Decade?", "explanation": "It was announced in March 2020.", "source": "artists.json: wikipedia + musicbrainz", "options": ["The Less I Know the Better", "Let It Happen", "Elephant", "Feels Like We Only Go Backwards"], "answer": "The Less I Know the Better"}, {"kind": "question", "id": "ti04", "format": "order", "difficulty": 2, "prompt": "Put these albums in release order.", "explanation": "2010, 2012, 2015, 2020. Deadbeat followed in 2025.", "source": "artists.json: musicbrainz release_groups", "answer": ["Innerspeaker", "Lonerism", "Currents", "The Slow Rush"], "items": ["Innerspeaker", "Lonerism", "Currents", "The Slow Rush"], "shuffle": true}, {"kind": "question", "id": "ti05", "format": "mcq", "difficulty": 2, "prompt": "Parker co-wrote and produced which pop star's 2024 album, Radical Optimism?", "explanation": "Rihanna covered his 'New Person, Same Old Mistakes' as 'Same Ol' Mistakes'.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Dua Lipa", "Lady Gaga", "Rihanna", "Lorde"], "answer": "Dua Lipa"}, {"kind": "question", "id": "ti06", "format": "mcq", "difficulty": 2, "prompt": "Deadbeat's 'Dracula' became a US top-ten hit in a remix with which K-pop star?", "explanation": "It was Tame Impala's first US top-ten hit.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Jennie", "Rosé", "Lisa", "Jungkook"], "answer": "Jennie"}, {"kind": "question", "id": "ti07", "format": "mcq", "difficulty": 2, "prompt": "Parker played bass on Saturday Night Live for which rapper?", "explanation": "They performed 'Skeletons', which Parker co-wrote, in 2018.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Travis Scott", "Kanye West", "Kendrick Lamar", "A$AP Rocky"], "answer": "Travis Scott"}, {"kind": "question", "id": "ti08", "format": "mcq", "difficulty": 2, "prompt": "Lonerism got a Grammy nomination in which category?", "explanation": "That was at the 2014 Grammys.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Best Alternative Music Album", "Best Rock Album", "Album of the Year", "Best New Artist"], "answer": "Best Alternative Music Album"}, {"kind": "question", "id": "ti09", "format": "mcq", "difficulty": 3, "prompt": "Which song did Parker release after a Reddit AMA where fans begged for new music?", "explanation": "That was April 2015, ahead of Currents.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Disciples", "Let It Happen", "'Cause I'm a Man", "Eventually"], "answer": "Disciples"}, {"kind": "question", "id": "ti10", "format": "mcq", "difficulty": 3, "prompt": "Before Tame Impala, Parker played in a rock duo called what?", "explanation": "Pond and GUM are projects by his Perth bandmates.", "source": "artists.json: wikipedia + musicbrainz", "options": ["The Dee Dee Dums", "Pond", "GUM", "Mink Mussel Creek"], "answer": "The Dee Dee Dums"}, {"id": "tame_impala_check", "kind": "checklist", "prompt": "What have you actually heard? Tap everything you know.", "groups": {"Albums": ["Innerspeaker", "Lonerism", "Currents", "The Slow Rush", "Deadbeat"], "Tracks": ["The Less I Know the Better", "Let It Happen", "Feels Like We Only Go Backwards", "Elephant", "New Person, Same Old Mistakes", "Borderline", "Lost in Yesterday", "Eventually", "Dracula", "Solitude Is Bliss"]}, "note": "Ungraded and honest. Track names come from general knowledge: check before shipping."}, {"id": "tame_impala_loop", "kind": "pick_one", "prompt": "Which one do you keep coming back to?", "options_from": "tame_impala_check", "then": {"kind": "free_text", "prompt": "Why that one? One line.", "max_chars": 140}}, {"id": "tame_impala_card", "kind": "card", "prompt": "Depth card", "fields": ["quiz score /10", "albums heard x/5", "tracks heard", "your loop + your line", "% of players who also picked your loop"]}], "lifeline": {"word": "CURRENTS", "clue": "The 2015 album that includes Let It Happen", "hint": "Plural of a flow of water or electricity"}, "round": {"kind": "flip", "prompt": "Find the 4 Tame Impala albums.", "targets": ["Innerspeaker", "Lonerism", "Currents", "The Slow Rush"], "others": ["Rounds", "Pink", "New Energy", "Parallel", "Black Sands", "Migration", "Fragments", "The North Borders", "Atlas", "Bloom", "Solace", "Surrender"]}}, {"id": "four_tet", "title": "Four Tet", "medium": "music", "audience": "diehard-leaning", "screens": [{"kind": "question", "id": "ft01", "format": "mcq", "difficulty": 1, "prompt": "What is Four Tet's real name?", "explanation": "Simon Green is Bonobo, William Bevan is Burial and Sam Shepherd is Floating Points.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Kieran Hebden", "Simon Green", "William Bevan", "Sam Shepherd"], "answer": "Kieran Hebden"}, {"kind": "question", "id": "ft02", "format": "mcq", "difficulty": 1, "prompt": "In 2023, Four Tet, Fred again.. and Skrillex were a last-minute replacement closing which festival?", "explanation": "They were billed as 'TBA' after Frank Ocean pulled out.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Coachella", "Glastonbury", "Primavera Sound", "Tomorrowland"], "answer": "Coachella"}, {"kind": "question", "id": "ft03", "format": "mcq", "difficulty": 2, "prompt": "Before going solo, Hebden was in which post-rock band?", "explanation": "He formed it at school in Putney and signed a deal at 15.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Fridge", "Tortoise", "Mogwai", "Do Make Say Think"], "answer": "Fridge"}, {"kind": "question", "id": "ft04", "format": "mcq", "difficulty": 2, "prompt": "The press coined which genre tag for his 2001 album Pause?", "explanation": "It describes folk samples cut up into electronic music.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Folktronica", "Chillwave", "IDM", "Trip hop"], "answer": "Folktronica"}, {"kind": "question", "id": "ft05", "format": "order", "difficulty": 2, "prompt": "Put these albums in release order.", "explanation": "2003, 2010, 2017, 2024.", "source": "artists.json: musicbrainz release_groups", "answer": ["Rounds", "There Is Love in You", "New Energy", "Three"], "items": ["Rounds", "There Is Love in You", "New Energy", "Three"], "shuffle": true}, {"kind": "question", "id": "ft06", "format": "mcq", "difficulty": 2, "prompt": "Who joined Four Tet and Thom Yorke on the 2011 12-inch Ego / Mirror?", "explanation": "He's also a former schoolmate of Hebden's.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Burial", "Jamie xx", "Caribou", "Floating Points"], "answer": "Burial"}, {"kind": "question", "id": "ft07", "format": "mcq", "difficulty": 3, "prompt": "Hebden arranged which 2021 Madlib album?", "explanation": "Madvillainy is Madlib with MF DOOM. Piñata and Bandana are with Freddie Gibbs.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Sound Ancestors", "Madvillainy", "Piñata", "Bandana"], "answer": "Sound Ancestors"}, {"kind": "question", "id": "ft08", "format": "mcq", "difficulty": 3, "prompt": "Which label does Hebden run?", "explanation": "Text has also released Fred again.. records.", "source": "artists.json: release_labels (Text Records)", "options": ["Text Records", "Warp", "Hyperdub", "Ninja Tune"], "answer": "Text Records"}, {"kind": "question", "id": "ft09", "format": "mcq", "difficulty": 3, "prompt": "His first solo release, 'Double Density' (1997), came out under which name?", "explanation": "KH, Percussions and 00110100 01010100 are later aliases.", "source": "artists.json: wikipedia; aliases from general knowledge, verify", "options": ["4T Recordings", "KH", "Percussions", "00110100 01010100"], "answer": "4T Recordings"}, {"kind": "question", "id": "ft10", "format": "mcq", "difficulty": 3, "prompt": "Which remix is described as his breakout release?", "explanation": "He has remixed Radiohead and Bloc Party too, but this one broke him out.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Aphex Twin, Selected Ambient Works Vol. II opener", "Radiohead, 'Scatterbrain'", "Bloc Party, 'The Prayer'", "Battles, 'Atlas'"], "answer": "Aphex Twin, Selected Ambient Works Vol. II opener"}, {"id": "four_tet_check", "kind": "checklist", "prompt": "What have you actually heard? Tap everything you know.", "groups": {"Albums": ["Dialogue", "Pause", "Rounds", "Everything Ecstatic", "There Is Love in You", "Pink", "Beautiful Rewind", "Morning / Evening", "New Energy", "Sixteen Oceans", "Parallel", "Three"], "Tracks": ["Baby", "Angel Echoes", "Love Cry", "Two Thousand and Seventeen", "Parallel Jalebi", "Morning Side", "Teenage Birdsong", "She Just Likes to Fight", "Sing", "Locked"]}, "note": "Ungraded and honest. Track names come from general knowledge: check before shipping."}, {"id": "four_tet_loop", "kind": "pick_one", "prompt": "Which one do you keep coming back to?", "options_from": "four_tet_check", "then": {"kind": "free_text", "prompt": "Why that one? One line.", "max_chars": 140}}, {"id": "four_tet_card", "kind": "card", "prompt": "Depth card", "fields": ["quiz score /10", "albums heard x/12", "tracks heard", "your loop + your line", "% of players who also picked your loop"]}], "lifeline": {"word": "FRIDGE", "clue": "The post-rock band Kieran Hebden was in before going solo", "hint": "Something you keep food in"}, "round": {"kind": "flip", "prompt": "Find the 4 Four Tet albums.", "targets": ["Rounds", "Pink", "New Energy", "Parallel"], "others": ["Innerspeaker", "Lonerism", "Currents", "The Slow Rush", "Black Sands", "Migration", "Fragments", "The North Borders", "Atlas", "Bloom", "Solace", "Surrender"]}}, {"id": "bonobo", "title": "Bonobo", "medium": "music", "audience": "fan", "screens": [{"kind": "question", "id": "bo01", "format": "mcq", "difficulty": 1, "prompt": "What is Bonobo's real name?", "explanation": "He's from England and started out in Brighton.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Simon Green", "Kieran Hebden", "Fred Gibson", "Kevin Parker"], "answer": "Simon Green"}, {"kind": "question", "id": "bo02", "format": "mcq", "difficulty": 1, "prompt": "Which label signed Bonobo in 2001 and has released him ever since?", "explanation": "Ninja Tune is Coldcut's label. XL offered him a deal earlier.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Ninja Tune", "Warp", "Domino", "XL Recordings"], "answer": "Ninja Tune"}, {"kind": "question", "id": "bo03", "format": "mcq", "difficulty": 2, "prompt": "Which album earned him a Grammy nomination for Best Dance/Electronic Album?", "explanation": "It was released in 2017. 'Bambro Koyo Ganda' was nominated too.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Migration", "Black Sands", "The North Borders", "Fragments"], "answer": "Migration"}, {"kind": "question", "id": "bo04", "format": "mcq", "difficulty": 2, "prompt": "'The Keeper' features which vocalist?", "explanation": "Green later produced her debut album.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Andreya Triana", "Jamila Woods", "Rhye", "Erykah Badu"], "answer": "Andreya Triana"}, {"kind": "question", "id": "bo05", "format": "order", "difficulty": 2, "prompt": "Put these albums in release order.", "explanation": "2006, 2010, 2013, 2022.", "source": "artists.json: musicbrainz release_groups", "answer": ["Days to Come", "Black Sands", "The North Borders", "Fragments"], "items": ["Days to Come", "Black Sands", "The North Borders", "Fragments"], "shuffle": true}, {"kind": "question", "id": "bo06", "format": "mcq", "difficulty": 2, "prompt": "'Tides' on Fragments is a collaboration with whom?", "explanation": "It was released in October 2021.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Jamila Woods", "Andreya Triana", "Rhye", "Szjerdene"], "answer": "Jamila Woods"}, {"kind": "question", "id": "bo07", "format": "mcq", "difficulty": 2, "prompt": "For which album's tour did he first play with a full live band?", "explanation": "That was the 2010 tour.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Black Sands", "Days to Come", "Migration", "Animal Magic"], "answer": "Black Sands"}, {"kind": "question", "id": "bo08", "format": "mcq", "difficulty": 3, "prompt": "Early on, he turned down XL and Mute to stay with which small label?", "explanation": "His debut was on a Tru Thoughts compilation in 1999.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Tru Thoughts", "Fly Casual", "Big Dada", "Warp"], "answer": "Tru Thoughts"}, {"kind": "question", "id": "bo09", "format": "mcq", "difficulty": 3, "prompt": "'Bambro Koyo Ganda' features which Gnawa group?", "explanation": "They're a Brooklyn-based Moroccan Gnawa ensemble.", "source": "artists.json: wikipedia (track); featured artist from general knowledge, verify", "options": ["Innov Gnawa", "Tinariwen", "Songhoy Blues", "Bombino"], "answer": "Innov Gnawa"}, {"kind": "question", "id": "bo10", "format": "mcq", "difficulty": 3, "prompt": "Which singer appears on The North Borders track 'Heaven for the Sinner'?", "explanation": "Wikipedia lists Badu among his collaborators.", "source": "artists.json: wikipedia; track pairing from general knowledge, verify", "options": ["Erykah Badu", "Andreya Triana", "Grey Reverend", "Szjerdene"], "answer": "Erykah Badu"}, {"id": "bonobo_check", "kind": "checklist", "prompt": "What have you actually heard? Tap everything you know.", "groups": {"Albums": ["Animal Magic", "Dial 'M' for Monkey", "Days to Come", "Black Sands", "The North Borders", "Migration", "Fragments"], "Tracks": ["Kerala", "Kong", "Cirrus", "The Keeper", "Kiara", "Black Sands", "Days to Come", "Break Apart", "Rosewood", "Bambro Koyo Ganda"]}, "note": "Ungraded and honest. Track names come from general knowledge: check before shipping."}, {"id": "bonobo_loop", "kind": "pick_one", "prompt": "Which one do you keep coming back to?", "options_from": "bonobo_check", "then": {"kind": "free_text", "prompt": "Why that one? One line.", "max_chars": 140}}, {"id": "bonobo_card", "kind": "card", "prompt": "Depth card", "fields": ["quiz score /10", "albums heard x/7", "tracks heard", "your loop + your line", "% of players who also picked your loop"]}], "lifeline": {"word": "KERALA", "clue": "Bonobo track named after an Indian state", "hint": "From Migration"}, "round": {"kind": "flip", "prompt": "Find the 4 Bonobo albums.", "targets": ["Black Sands", "Migration", "Fragments", "The North Borders"], "others": ["Rounds", "Pink", "New Energy", "Parallel", "Innerspeaker", "Lonerism", "Currents", "The Slow Rush", "Atlas", "Bloom", "Solace", "Surrender"]}}, {"id": "rufus_du_sol", "title": "RÜFÜS DU SOL", "medium": "music", "audience": "casual-to-fan (live-show fandom)", "screens": [{"kind": "question", "id": "rd01", "format": "mcq", "difficulty": 1, "prompt": "Which city is RÜFÜS DU SOL from?", "explanation": "They're a trio: Tyrone Lindqvist, Jon George and James Hunt.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Sydney", "Melbourne", "Perth", "Brisbane"], "answer": "Sydney"}, {"kind": "question", "id": "rd02", "format": "mcq", "difficulty": 1, "prompt": "Which song won them a Grammy?", "explanation": "They won Best Dance/Electronic Recording in 2022, after two earlier nominations.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Alive", "Innerbloom", "Underwater", "On My Knees"], "answer": "Alive"}, {"kind": "question", "id": "rd03", "format": "order", "difficulty": 2, "prompt": "Put these albums in release order.", "explanation": "2013, 2016, 2018, 2021. Inhale / Exhale followed in 2024.", "source": "artists.json: musicbrainz release_groups", "answer": ["Atlas", "Bloom", "Solace", "Surrender"], "items": ["Atlas", "Bloom", "Solace", "Surrender"], "shuffle": true}, {"kind": "question", "id": "rd04", "format": "mcq", "difficulty": 2, "prompt": "Their 2020 live album and film were shot in which US national park?", "explanation": "It was presented by Mixmag and their label Rose Avenue.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Joshua Tree", "Yosemite", "Death Valley", "Zion"], "answer": "Joshua Tree"}, {"kind": "question", "id": "rd05", "format": "mcq", "difficulty": 2, "prompt": "Who is the lead vocalist?", "explanation": "George plays keys and Hunt plays drums. Kevin Parker is Tame Impala.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Tyrone Lindqvist", "Jon George", "James Hunt", "Kevin Parker"], "answer": "Tyrone Lindqvist"}, {"kind": "question", "id": "rd06", "format": "mcq", "difficulty": 2, "prompt": "For Bloom's 10th anniversary, which composer reimagined 'Innerbloom' with them?", "explanation": "It came out in November 2026.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Hans Zimmer", "Max Richter", "Ólafur Arnalds", "Nils Frahm"], "answer": "Hans Zimmer"}, {"kind": "question", "id": "rd07", "format": "mcq", "difficulty": 2, "prompt": "Which debut album went to #1 in Australia?", "explanation": "It was released in 2013. Bloom also debuted at #1, in 2016.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Atlas", "Bloom", "Solace", "Surrender"], "answer": "Atlas"}, {"kind": "question", "id": "rd08", "format": "mcq", "difficulty": 3, "prompt": "Outside Australia they were first released under which name?", "explanation": "MusicBrainz lists them as 'formerly known as RÜFÜS'.", "source": "artists.json: musicbrainz disambiguation and aliases", "options": ["RÜFÜS", "Du Sol", "Sol Collective", "Rüfüs & the Sun"], "answer": "RÜFÜS"}, {"kind": "question", "id": "rd09", "format": "mcq", "difficulty": 3, "prompt": "Which label released their Live from Joshua Tree album and film?", "explanation": "Rose Avenue presented it with Mixmag. Sweat It Out released their early music in Australia.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Rose Avenue", "Anjunadeep", "Sweat It Out", "Ultra"], "answer": "Rose Avenue"}, {"kind": "question", "id": "rd10", "format": "mcq", "difficulty": 3, "prompt": "In which year was Inhale / Exhale released?", "explanation": "It's their fifth studio album.", "source": "artists.json: musicbrainz release_groups", "options": ["2022", "2023", "2024", "2025"], "answer": "2024"}, {"id": "rufus_du_sol_check", "kind": "checklist", "prompt": "What have you actually heard? Tap everything you know.", "groups": {"Albums": ["Atlas", "Bloom", "Solace", "Surrender", "Inhale / Exhale", "Live from Joshua Tree"], "Tracks": ["Innerbloom", "Alive", "Underwater", "On My Knees", "You Were Right", "Treat You Better", "Next to Me", "Lost in My Mind", "Tonight", "Desert Night"]}, "note": "Ungraded and honest. Track names come from general knowledge: check before shipping."}, {"id": "rufus_du_sol_loop", "kind": "pick_one", "prompt": "Which one do you keep coming back to?", "options_from": "rufus_du_sol_check", "then": {"kind": "free_text", "prompt": "Why that one? One line.", "max_chars": 140}}, {"id": "rufus_du_sol_card", "kind": "card", "prompt": "Depth card", "fields": ["quiz score /10", "albums heard x/6", "tracks heard", "your loop + your line", "% of players who also picked your loop"]}], "lifeline": {"word": "INNERBLOOM", "clue": "The long, slow-building Bloom track fans treat as their anthem", "hint": "Two words fused into one"}, "round": {"kind": "flip", "prompt": "Find the 4 RÜFÜS DU SOL albums.", "targets": ["Atlas", "Bloom", "Solace", "Surrender"], "others": ["Rounds", "Pink", "New Energy", "Parallel", "Innerspeaker", "Lonerism", "Currents", "The Slow Rush", "Black Sands", "Migration", "Fragments", "The North Borders"]}}, {"id": "fred_again", "title": "Fred again..", "medium": "music", "audience": "casual-to-fan (big, recent, social)", "screens": [{"kind": "question", "id": "fa01", "format": "mcq", "difficulty": 1, "prompt": "What is the Actual Life series built from?", "explanation": "He calls it a 'collaborative diary' that started during the pandemic.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Voice memos and real-world clips", "Old soul records only", "Live field recordings of crowds", "AI-generated vocals"], "answer": "Voice memos and real-world clips"}, {"kind": "question", "id": "fa02", "format": "mcq", "difficulty": 1, "prompt": "Which artist joined him and Four Tet to close Coachella 2023?", "explanation": "They were a last-minute replacement for Frank Ocean.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Skrillex", "Calvin Harris", "Jamie xx", "Swedish House Mafia"], "answer": "Skrillex"}, {"kind": "question", "id": "fa03", "format": "mcq", "difficulty": 2, "prompt": "Which Grammy-winning track features Flowdan?", "explanation": "With Skrillex. It won Best Dance/Electronic Recording in 2024.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Rumble", "Delilah (pull me out of this)", "Jungle", "leavemealone"], "answer": "Rumble"}, {"kind": "question", "id": "fa04", "format": "mcq", "difficulty": 2, "prompt": "Secret Life (2023) is an ambient album made with which legend, who mentored him as a teen?", "explanation": "He met Eno at 16 in an a cappella group.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Brian Eno", "Damon Albarn", "Ryuichi Sakamoto", "Thom Yorke"], "answer": "Brian Eno"}, {"kind": "question", "id": "fa05", "format": "mcq", "difficulty": 2, "prompt": "He wrote or produced 12 of 15 tracks on which Ed Sheeran album?", "explanation": "It was released in 2019.", "source": "artists.json: wikipedia + musicbrainz", "options": ["No.6 Collaborations Project", "÷ (Divide)", "= (Equals)", "- (Subtract)"], "answer": "No.6 Collaborations Project"}, {"kind": "question", "id": "fa06", "format": "mcq", "difficulty": 2, "prompt": "'Marea (We've Lost Dancing)' plays in which Palme d'Or winner?", "explanation": "Ruben Östlund's 2022 film.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Triangle of Sadness", "Anatomy of a Fall", "The Square", "Titane"], "answer": "Triangle of Sadness"}, {"kind": "question", "id": "fa07", "format": "order", "difficulty": 2, "prompt": "Put these in release order.", "explanation": "2021, 2022, 2023, 2024.", "source": "artists.json: musicbrainz release_groups", "answer": ["Actual Life", "Actual Life 3", "Secret Life", "ten days"], "items": ["Actual Life", "Actual Life 3", "Secret Life", "ten days"], "shuffle": true}, {"kind": "question", "id": "fa08", "format": "mcq", "difficulty": 2, "prompt": "Which UK number one did he co-produce for Stormzy?", "explanation": "It features Ed Sheeran and Burna Boy.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Own It", "Vossi Bop", "Shut Up", "Big for Your Boots"], "answer": "Own It"}, {"kind": "question", "id": "fa09", "format": "mcq", "difficulty": 3, "prompt": "'leavemealone' (2023) features which rapper?", "explanation": "His joint EP with Skepta came in 2025.", "source": "artists.json: wikipedia + musicbrainz", "options": ["Baby Keem", "Skepta", "Flowdan", "Kendrick Lamar"], "answer": "Baby Keem"}, {"kind": "question", "id": "fa10", "format": "odd_one_out", "difficulty": 3, "prompt": "Actual Life 3 singles are named after people. Which is NOT from Actual Life 3?", "explanation": "'Kyle (i found you)' is from Actual Life 2. Danielle, Bleu, Kammy, Delilah and Clara are the Actual Life 3 singles.", "source": "artists.json: wikipedia (AL3 singles); Kyle on AL2 from general knowledge, verify", "options": ["Kyle", "Kammy", "Bleu", "Delilah"], "answer": "Kyle"}, {"id": "fred_again_check", "kind": "checklist", "prompt": "What have you actually heard? Tap everything you know.", "groups": {"Albums": ["Actual Life", "Actual Life 2", "Actual Life 3", "Secret Life", "ten days"], "Tracks": ["Delilah (pull me out of this)", "Marea (we've lost dancing)", "Rumble", "leavemealone", "Kyle (i found you)", "Danielle (smile on my face)", "Jungle", "adore u", "Turn On The Lights again..", "Billie (loving arms)"]}, "note": "Ungraded and honest. Track names come from general knowledge: check before shipping."}, {"id": "fred_again_loop", "kind": "pick_one", "prompt": "Which one do you keep coming back to?", "options_from": "fred_again_check", "then": {"kind": "free_text", "prompt": "Why that one? One line.", "max_chars": 140}}, {"id": "fred_again_card", "kind": "card", "prompt": "Depth card", "fields": ["quiz score /10", "albums heard x/5", "tracks heard", "your loop + your line", "% of players who also picked your loop"]}], "lifeline": {"word": "RUMBLE", "clue": "Grammy-winning track with Skrillex and Flowdan", "hint": "Released January 2023"}, "round": {"kind": "flip", "prompt": "Find the 4 Fred again.. albums.", "targets": ["Actual Life", "Actual Life 3", "Secret Life", "ten days"], "others": ["Rounds", "Pink", "New Energy", "Parallel", "Innerspeaker", "Lonerism", "Currents", "The Slow Rush", "Black Sands", "Migration", "Fragments", "The North Borders"]}}]
+[
+  {
+    "id": "dune",
+    "title": "Dune",
+    "medium": "film",
+    "audience": "casual-to-fan (world fandom)",
+    "screens": [
+      {
+        "id": "dune01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Who directed Dune (2021) and Dune: Part Two?",
+        "options": [
+          "Denis Villeneuve",
+          "Christopher Nolan",
+          "Ridley Scott",
+          "David Lynch"
+        ],
+        "answer": "Denis Villeneuve",
+        "explanation": "Villeneuve directed both. David Lynch made the 1984 adaptation.",
+        "source": "specific_films_facts.json: Dune (2021 film).director",
+        "kind": "question"
+      },
+      {
+        "id": "dune02",
+        "format": "match",
+        "difficulty": 1,
+        "prompt": "Match the actor to their character.",
+        "pairs": [
+          [
+            "Timothée Chalamet",
+            "Paul Atreides"
+          ],
+          [
+            "Zendaya",
+            "Chani"
+          ],
+          [
+            "Javier Bardem",
+            "Stilgar"
+          ],
+          [
+            "Austin Butler",
+            "Feyd-Rautha"
+          ]
+        ],
+        "explanation": "Butler joined in Part Two as the Baron's youngest nephew.",
+        "source": "specific_films_cast_wikipedia.json",
+        "kind": "question"
+      },
+      {
+        "id": "dune04",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "What is the substance that exists only on Arrakis and makes space travel possible?",
+        "options": [
+          "Melange",
+          "Sapho",
+          "Semuta",
+          "Elacca"
+        ],
+        "answer": "Melange",
+        "explanation": "Melange, or 'the spice', extends life and enables navigation. The others are lesser drugs in Herbert's universe.",
+        "source": "specific_films_wikipedia.json: Dune novel (lead)",
+        "kind": "question"
+      },
+      {
+        "id": "dune05",
+        "format": "higher_lower",
+        "difficulty": 1,
+        "prompt": "Which film made more at the worldwide box office?",
+        "options": [
+          "Dune (2021)",
+          "Dune: Part Two"
+        ],
+        "answer": "Dune: Part Two",
+        "explanation": "Part Two: about $715M. Part One: about $411M, released during the pandemic and streamed the same day in the US.",
+        "source": "specific_films_facts.json: gross",
+        "kind": "question"
+      },
+      {
+        "id": "dune06",
+        "format": "match",
+        "difficulty": 2,
+        "prompt": "Match each character to their house or order.",
+        "pairs": [
+          [
+            "Duke Leto",
+            "House Atreides"
+          ],
+          [
+            "Baron Vladimir",
+            "House Harkonnen"
+          ],
+          [
+            "Stilgar",
+            "Fremen"
+          ],
+          [
+            "Reverend Mother Mohiam",
+            "Bene Gesserit"
+          ]
+        ],
+        "explanation": "Mohiam is the Emperor's Truthsayer and a Reverend Mother of the Bene Gesserit.",
+        "source": "specific_films_cast_wikipedia.json",
+        "kind": "question"
+      },
+      {
+        "id": "dune07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Who composed the score for both films?",
+        "options": [
+          "Hans Zimmer",
+          "Ludwig Göransson",
+          "Jóhann Jóhannsson",
+          "Max Richter"
+        ],
+        "answer": "Hans Zimmer",
+        "explanation": "Zimmer turned down Tenet to score Dune. The Academy ruled Part Two's score ineligible because it reused material from Part One.",
+        "source": "specific_films_facts.json: music; specific_films_wikipedia.json: Part Two Accolades",
+        "kind": "question"
+      },
+      {
+        "id": "dune09",
+        "format": "odd_one_out",
+        "difficulty": 2,
+        "prompt": "Which actor is NOT in the Dune: Part Two cast?",
+        "options": [
+          "Austin Butler",
+          "Florence Pugh",
+          "Léa Seydoux",
+          "Oscar Isaac"
+        ],
+        "answer": "Oscar Isaac",
+        "explanation": "Isaac's Duke Leto dies in Part One.",
+        "source": "specific_films_facts.json: Part Two.starring",
+        "kind": "question"
+      },
+      {
+        "id": "dune10",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "How many Oscars did Dune (2021) win?",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "answer": "6",
+        "explanation": "It won 6 of 10 nominations. Part Two won 2 (Sound, Visual Effects).",
+        "source": "specific_films_wikipedia.json: Dune (2021) Accolades",
+        "kind": "question"
+      },
+      {
+        "id": "dune11",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Who shot both films as cinematographer?",
+        "options": [
+          "Greig Fraser",
+          "Roger Deakins",
+          "Emmanuel Lubezki",
+          "Hoyte van Hoytema"
+        ],
+        "answer": "Greig Fraser",
+        "explanation": "Fraser won the Oscar for Dune (2021). Deakins shot Villeneuve's Blade Runner 2049.",
+        "source": "specific_films_facts.json: cinematography",
+        "kind": "question"
+      },
+      {
+        "id": "dune12",
+        "format": "order",
+        "difficulty": 3,
+        "prompt": "Put Frank Herbert's Dune books in publication order.",
+        "items": [
+          "Dune",
+          "Dune Messiah",
+          "Children of Dune",
+          "God Emperor of Dune"
+        ],
+        "answer": [
+          "Dune",
+          "Dune Messiah",
+          "Children of Dune",
+          "God Emperor of Dune"
+        ],
+        "shuffle": true,
+        "explanation": "Herbert wrote five sequels. Heretics and Chapterhouse came after God Emperor.",
+        "source": "specific_films_wikipedia.json: Dune novel",
+        "kind": "question"
+      },
+      {
+        "id": "dune13",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Dune tied for the 1966 Hugo Award with which novel?",
+        "options": [
+          "This Immortal",
+          "Stranger in a Strange Land",
+          "The Left Hand of Darkness",
+          "Foundation"
+        ],
+        "answer": "This Immortal",
+        "explanation": "Roger Zelazny's This Immortal. Dune also won the first-ever Nebula Award for Best Novel.",
+        "source": "specific_films_wikipedia.json: Dune novel (lead)",
+        "kind": "question"
+      },
+      {
+        "id": "dune15",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Dune: Part Two won two Oscars. Which two?",
+        "options": [
+          "Sound & Visual Effects",
+          "Score & Cinematography",
+          "Visual Effects & Production Design",
+          "Sound & Score"
+        ],
+        "answer": "Sound & Visual Effects",
+        "explanation": "It had 5 nominations, half of what Part One got. The score was ruled ineligible.",
+        "source": "specific_films_wikipedia.json: Part Two Accolades",
+        "kind": "question"
+      }
+    ],
+    "lifeline": {
+      "word": "ARRAKIS",
+      "clue": "The desert planet at the heart of Dune",
+      "hint": "Its other name is the book's title"
+    },
+    "round": {
+      "kind": "group",
+      "prompt": "Sort the characters by house or order.",
+      "groups": {
+        "Atreides": [
+          "Leto",
+          "Duncan Idaho",
+          "Gurney Halleck"
+        ],
+        "Harkonnen": [
+          "Vladimir",
+          "Rabban",
+          "Feyd-Rautha"
+        ],
+        "Fremen": [
+          "Stilgar",
+          "Chani",
+          "Jamis"
+        ],
+        "Bene Gesserit": [
+          "Mohiam",
+          "Jessica",
+          "Margot Fenring"
+        ]
+      }
+    }
+  },
+  {
+    "id": "digger",
+    "title": "Digger",
+    "medium": "film",
+    "audience": "single-film fans and defenders (object fandom)",
+    "screens": [
+      {
+        "id": "dig01",
+        "kind": "question",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "What does Digger Rockwell do?",
+        "options": [
+          "Oil magnate",
+          "Tech billionaire",
+          "Arms dealer",
+          "Media mogul"
+        ],
+        "answer": "Oil magnate",
+        "explanation": "His company's drilling in Greenland sets off the disaster.",
+        "source": "specific_films_wikipedia.json: Digger lead"
+      },
+      {
+        "id": "dig02",
+        "kind": "question",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Who directed Digger?",
+        "options": [
+          "Alejandro G. Iñárritu",
+          "Alfonso Cuarón",
+          "Guillermo del Toro",
+          "Paul Thomas Anderson"
+        ],
+        "answer": "Alejandro G. Iñárritu",
+        "explanation": "It's his first film since Bardo (2022). He conceived it after The Revenant.",
+        "source": "specific_films_facts.json: Digger.director"
+      },
+      {
+        "id": "dig03",
+        "kind": "question",
+        "format": "match",
+        "difficulty": 2,
+        "prompt": "Match the actor to their role.",
+        "pairs": [
+          [
+            "John Goodman",
+            "President Compson"
+          ],
+          [
+            "Sandra Hüller",
+            "Emma Rockwell"
+          ],
+          [
+            "Riz Ahmed",
+            "Dr. Nirav Ganesh"
+          ],
+          [
+            "Jesse Plemons",
+            "Kenny Rockwell"
+          ]
+        ],
+        "explanation": "Hüller plays Digger's half-sister and business partner.",
+        "source": "specific_films_cast_wikipedia.json: Digger"
+      },
+      {
+        "id": "dig04",
+        "kind": "question",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Spoiler-light: the film turns out to be scenes from a satirical play. What is the play called?",
+        "options": [
+          "Fossil Fools",
+          "Crude Awakening",
+          "Drill Baby Drill",
+          "The Last Barrel"
+        ],
+        "answer": "Fossil Fools",
+        "explanation": "Cruise also plays Curtis Markson, the actor playing Digger.",
+        "source": "specific_films_wikipedia.json: Digger plot"
+      },
+      {
+        "id": "dig05",
+        "kind": "question",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Who shot it?",
+        "options": [
+          "Emmanuel Lubezki",
+          "Greig Fraser",
+          "Roger Deakins",
+          "Hoyte van Hoytema"
+        ],
+        "answer": "Emmanuel Lubezki",
+        "explanation": "Lubezki reunited with Iñárritu after Birdman and The Revenant, which both won him Oscars.",
+        "source": "specific_films_facts.json: Digger.cinematography"
+      },
+      {
+        "id": "dig06",
+        "kind": "question",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "What share of critics on Rotten Tomatoes reviewed it positively?",
+        "options": [
+          "31%",
+          "52%",
+          "74%",
+          "88%"
+        ],
+        "answer": "52%",
+        "explanation": "Critics split almost exactly in half. It grossed about $51M against a $125–180M budget.",
+        "source": "specific_films_wikipedia.json: Digger Reception"
+      }
+    ],
+    "lifeline": {
+      "word": "LUBEZKI",
+      "clue": "Digger's cinematographer, an Oscar winner three years running",
+      "hint": "Shot Birdman and The Revenant"
+    },
+    "round": null
+  },
+  {
+    "id": "whose_film",
+    "title": "Whose film is this?",
+    "medium": "film",
+    "audience": "cinephiles (medium fans)",
+    "screens": [
+      {
+        "id": "wf01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "A man with no short-term memory hunts his wife's killer using Polaroids, notes and tattoos. The story runs backwards.",
+        "options": [
+          "Christopher Nolan",
+          "David Fincher",
+          "Denis Villeneuve",
+          "Quentin Tarantino"
+        ],
+        "answer": "Christopher Nolan",
+        "explanation": "Memento (2000). Nolan's signature is time as structure.",
+        "source": "directors_plots.json: Memento (film)",
+        "kind": "question"
+      },
+      {
+        "id": "wf02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "A poor family takes over a rich household one fake job at a time, until a secret in the basement changes everything.",
+        "options": [
+          "Bong Joon-ho",
+          "Park Chan-wook",
+          "Hirokazu Kore-eda",
+          "Wong Kar-wai"
+        ],
+        "answer": "Bong Joon-ho",
+        "explanation": "Parasite (2019). Bong's signature is class divides built into architecture: stairs, basements, floods.",
+        "source": "directors_plots.json: Parasite (2019 film)",
+        "kind": "question"
+      },
+      {
+        "id": "wf04",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "A legendary concierge and his lobby boy are swept into a fight over a stolen Renaissance painting in a fictional European republic.",
+        "options": [
+          "Wes Anderson",
+          "Yorgos Lanthimos",
+          "Sofia Coppola",
+          "Greta Gerwig"
+        ],
+        "answer": "Wes Anderson",
+        "explanation": "The Grand Budapest Hotel (2014). Anderson's signature is symmetry, pastel palettes and nested storytelling.",
+        "source": "directors_plots.json: The Grand Budapest Hotel",
+        "kind": "question"
+      },
+      {
+        "id": "wf05",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "A linguist grieving her daughter learns to read circular alien writing, and her sense of time comes undone.",
+        "options": [
+          "Denis Villeneuve",
+          "Christopher Nolan",
+          "Alex Garland",
+          "Alfonso Cuarón"
+        ],
+        "answer": "Denis Villeneuve",
+        "explanation": "Arrival (2016). Villeneuve's signature is monumental, quiet sci-fi built on grief.",
+        "source": "directors_plots.json: Arrival (film)",
+        "kind": "question"
+      },
+      {
+        "id": "wf06",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "A political cartoonist becomes obsessed with an unsolved string of killings and the coded letters the killer sends to a newspaper.",
+        "options": [
+          "David Fincher",
+          "Martin Scorsese",
+          "Denis Villeneuve",
+          "Christopher Nolan"
+        ],
+        "answer": "David Fincher",
+        "explanation": "Zodiac (2007). Fincher's signature is obsessive procedure where the obsession becomes the subject.",
+        "source": "directors_plots.json: Zodiac (film)",
+        "kind": "question"
+      },
+      {
+        "id": "wf07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Parents keep their adult children inside a fenced compound, teaching them false meanings of words. They'll be ready to leave once a canine tooth falls out.",
+        "options": [
+          "Yorgos Lanthimos",
+          "Michael Haneke",
+          "Lars von Trier",
+          "Wes Anderson"
+        ],
+        "answer": "Yorgos Lanthimos",
+        "explanation": "Dogtooth (2009). Lanthimos's signature is deadpan absurdity and invented social rules.",
+        "source": "directors_plots.json: Dogtooth (film)",
+        "kind": "question"
+      },
+      {
+        "id": "wf08",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "An insomniac detective in Busan falls for the calm widow of a man found dead at the foot of a mountain.",
+        "options": [
+          "Park Chan-wook",
+          "Bong Joon-ho",
+          "Lee Chang-dong",
+          "Kim Ki-duk"
+        ],
+        "answer": "Park Chan-wook",
+        "explanation": "Decision to Leave (2022). Park's signature is desire tangled with crime, framed with elaborate precision.",
+        "source": "directors_plots.json: Decision to Leave",
+        "kind": "question"
+      },
+      {
+        "id": "wf10",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Three stories in Mexico City collide in one car crash: a fighting dog, a model, and a homeless ex-guerrilla.",
+        "options": [
+          "Alejandro G. Iñárritu",
+          "Alfonso Cuarón",
+          "Guillermo del Toro",
+          "Carlos Reygadas"
+        ],
+        "answer": "Alejandro G. Iñárritu",
+        "explanation": "Amores perros (2000). Iñárritu's early signature is fractured timelines and lives linked by accident.",
+        "source": "directors_plots.json: Amores perros",
+        "kind": "question"
+      },
+      {
+        "id": "wf11",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "In WWI France, a general orders an impossible attack. When it fails, three soldiers are put on trial for cowardice.",
+        "options": [
+          "Stanley Kubrick",
+          "Steven Spielberg",
+          "Sam Mendes",
+          "Terrence Malick"
+        ],
+        "answer": "Stanley Kubrick",
+        "explanation": "Paths of Glory (1957). Kubrick's signature is cold geometry turned on institutions.",
+        "source": "directors_plots.json: Paths of Glory",
+        "kind": "question"
+      },
+      {
+        "id": "wf12",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "A Hong Kong couple stranded in Buenos Aires keep breaking up and starting over. One works the door at a tango bar.",
+        "options": [
+          "Wong Kar-wai",
+          "Ang Lee",
+          "Hou Hsiao-hsien",
+          "Tsai Ming-liang"
+        ],
+        "answer": "Wong Kar-wai",
+        "explanation": "Happy Together (1997). Wong's signature is longing, step-printed motion and saturated nights.",
+        "source": "directors_plots.json: Happy Together (1997 film)",
+        "kind": "question"
+      },
+      {
+        "id": "wf13",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "A boy who says he remembers a past life in a golden fort is taken to Rajasthan, with kidnappers and a sharp detective close behind.",
+        "options": [
+          "Satyajit Ray",
+          "Ritwik Ghatak",
+          "Mrinal Sen",
+          "Tapan Sinha"
+        ],
+        "answer": "Satyajit Ray",
+        "explanation": "Sonar Kella (1974), a Feluda adventure. Ray also wrote the detective stories.",
+        "source": "directors_plots.json: Sonar Kella",
+        "kind": "question"
+      },
+      {
+        "id": "wf14",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "In small-town Uttar Pradesh, a boxer runs errands for a caste-proud federation boss and falls for the boss's niece, who can't speak.",
+        "options": [
+          "Anurag Kashyap",
+          "Dibakar Banerjee",
+          "Vishal Bhardwaj",
+          "Tigmanshu Dhulia"
+        ],
+        "answer": "Anurag Kashyap",
+        "explanation": "Mukkabaaz (2017). Kashyap's signature is raw heartland politics and sport as class war.",
+        "source": "directors_plots.json: Mukkabaaz",
+        "kind": "question"
+      }
+    ],
+    "lifeline": {
+      "word": "VILLENEUVE",
+      "clue": "Director of Arrival, Sicario and both Dune films",
+      "hint": "French-Canadian"
+    },
+    "round": {
+      "kind": "group",
+      "prompt": "Sort the films by director.",
+      "groups": {
+        "Nolan": [
+          "Memento",
+          "Tenet",
+          "Interstellar"
+        ],
+        "Villeneuve": [
+          "Arrival",
+          "Sicario",
+          "Prisoners"
+        ],
+        "Bong": [
+          "Parasite",
+          "Okja",
+          "Mother"
+        ],
+        "Lanthimos": [
+          "Dogtooth",
+          "Poor Things",
+          "The Favourite"
+        ]
+      }
+    }
+  },
+  {
+    "id": "world_cinema",
+    "title": "The Big Prizes: world cinema",
+    "medium": "film",
+    "audience": "cinephiles (medium fans)",
+    "screens": [
+      {
+        "id": "wc01",
+        "format": "match",
+        "difficulty": 1,
+        "prompt": "Match the festival to its top prize.",
+        "pairs": [
+          [
+            "Cannes",
+            "Palme d'Or"
+          ],
+          [
+            "Venice",
+            "Golden Lion"
+          ],
+          [
+            "Berlin",
+            "Golden Bear"
+          ],
+          [
+            "Locarno",
+            "Golden Leopard"
+          ]
+        ],
+        "explanation": "These are the four big European festival prizes.",
+        "source": "festival_winners.json (award names); Locarno from general knowledge",
+        "kind": "question"
+      },
+      {
+        "id": "wc02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which film won both the Palme d'Or and the Oscar for Best International Feature?",
+        "options": [
+          "Parasite",
+          "Roma",
+          "Shoplifters",
+          "Drive My Car"
+        ],
+        "answer": "Parasite",
+        "explanation": "Bong Joon-ho's Parasite also became the first non-English-language Best Picture winner. Roma won the Golden Lion and the Oscar, not the Palme.",
+        "source": "festival_winners.json: Palme 2019, Oscar 2020",
+        "kind": "question"
+      },
+      {
+        "id": "wc04",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which animated film won Berlin's Golden Bear?",
+        "options": [
+          "Spirited Away",
+          "Princess Mononoke",
+          "Persepolis",
+          "Waltz with Bashir"
+        ],
+        "answer": "Spirited Away",
+        "explanation": "Miyazaki shared the 2002 Golden Bear, the only animated film to win it.",
+        "source": "festival_winners.json: Golden Bear 2002",
+        "kind": "question"
+      },
+      {
+        "id": "wc05",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which of these directors has won the Palme d'Or twice?",
+        "options": [
+          "Michael Haneke",
+          "Asghar Farhadi",
+          "Hirokazu Kore-eda",
+          "Bong Joon-ho"
+        ],
+        "answer": "Michael Haneke",
+        "explanation": "Haneke won for The White Ribbon (2009) and Amour (2012). The others have won once or never.",
+        "source": "festival_winners.json: Palme 2009, 2012",
+        "kind": "question"
+      },
+      {
+        "id": "wc06",
+        "format": "odd_one_out",
+        "difficulty": 2,
+        "prompt": "Which film did NOT win the Palme d'Or?",
+        "options": [
+          "Anatomy of a Fall",
+          "Titane",
+          "Shoplifters",
+          "Drive My Car"
+        ],
+        "answer": "Drive My Car",
+        "explanation": "Drive My Car won Best Screenplay at Cannes and the Oscar for International Feature, but not the Palme.",
+        "source": "festival_winners.json",
+        "kind": "question"
+      },
+      {
+        "id": "wc07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which film won the Golden Lion at Venice?",
+        "options": [
+          "Poor Things",
+          "The Favourite",
+          "Anatomy of a Fall",
+          "The Zone of Interest"
+        ],
+        "answer": "Poor Things",
+        "explanation": "Lanthimos won in 2023. Anatomy of a Fall won the Palme the same year.",
+        "source": "festival_winners.json: Golden Lion 2023",
+        "kind": "question"
+      },
+      {
+        "id": "wc08",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which Mira Nair film won the Golden Lion?",
+        "options": [
+          "Monsoon Wedding",
+          "Salaam Bombay!",
+          "The Namesake",
+          "Mississippi Masala"
+        ],
+        "answer": "Monsoon Wedding",
+        "explanation": "It won in 2001. Salaam Bombay! won the Caméra d'Or at Cannes.",
+        "source": "festival_winners.json: Golden Lion 2001",
+        "kind": "question"
+      },
+      {
+        "id": "wc10",
+        "format": "order",
+        "difficulty": 2,
+        "prompt": "Put these Palme d'Or winners in order, oldest first.",
+        "items": [
+          "The Piano",
+          "Taste of Cherry",
+          "The Pianist",
+          "Parasite"
+        ],
+        "answer": [
+          "The Piano",
+          "Taste of Cherry",
+          "The Pianist",
+          "Parasite"
+        ],
+        "shuffle": true,
+        "explanation": "1993, 1997, 2002, 2019.",
+        "source": "festival_winners.json: Palme d'Or",
+        "kind": "question"
+      },
+      {
+        "id": "wc11",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Dheepan won the 2015 Palme d'Or. Its refugee family mainly speaks which language?",
+        "options": [
+          "Tamil",
+          "Sinhala",
+          "Bengali",
+          "Malayalam"
+        ],
+        "answer": "Tamil",
+        "explanation": "Jacques Audiard's film follows Sri Lankan Tamil refugees in a Paris suburb.",
+        "source": "festival_winners.json: Palme 2015 (language: Tamil)",
+        "kind": "question"
+      },
+      {
+        "id": "wc12",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Who directed Uncle Boonmee Who Can Recall His Past Lives?",
+        "options": [
+          "Apichatpong Weerasethakul",
+          "Tsai Ming-liang",
+          "Hou Hsiao-hsien",
+          "Lav Diaz"
+        ],
+        "answer": "Apichatpong Weerasethakul",
+        "explanation": "It was the first Thai film to win the Palme (2010).",
+        "source": "festival_winners.json: Palme 2010",
+        "kind": "question"
+      },
+      {
+        "id": "wc13",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Jafar Panahi won the 2025 Palme d'Or for which film?",
+        "options": [
+          "It Was Just an Accident",
+          "No Bears",
+          "Taxi",
+          "The Circle"
+        ],
+        "answer": "It Was Just an Accident",
+        "explanation": "The Circle won him the Golden Lion in 2000, and Taxi won the Golden Bear.",
+        "source": "festival_winners.json: Palme 2025, Golden Lion 2000",
+        "kind": "question"
+      },
+      {
+        "id": "wc14",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Which film won the 2007 Palme d'Or, launching the Romanian New Wave internationally?",
+        "options": [
+          "4 Months, 3 Weeks and 2 Days",
+          "The Death of Mr. Lazarescu",
+          "Child's Pose",
+          "Police, Adjective"
+        ],
+        "answer": "4 Months, 3 Weeks and 2 Days",
+        "explanation": "Cristian Mungiu's film. Child's Pose won the Golden Bear in 2013.",
+        "source": "festival_winners.json: Palme 2007, Golden Bear 2013",
+        "kind": "question"
+      }
+    ],
+    "lifeline": {
+      "word": "PARASITE",
+      "clue": "First non-English-language film to win Best Picture",
+      "hint": "Bong Joon-ho, 2019"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 Palme d'Or winners.",
+      "targets": [
+        "Parasite",
+        "Shoplifters",
+        "Titane",
+        "Anatomy of a Fall"
+      ],
+      "others": [
+        "Drive My Car",
+        "Roma",
+        "Poor Things",
+        "A Separation",
+        "Spirited Away",
+        "Monsoon Wedding",
+        "The Lives of Others",
+        "Cinema Paradiso",
+        "The Zone of Interest",
+        "Perfect Days",
+        "The Wrestler",
+        "Still Life"
+      ]
+    }
+  },
+  {
+    "id": "indian_remakes",
+    "title": "Original or remake?",
+    "medium": "film",
+    "audience": "Indian film fans, casual to cinephile",
+    "screens": [
+      {
+        "id": "ir01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Ajay Devgn's Drishyam (2015) remakes a film from which language?",
+        "options": [
+          "Malayalam",
+          "Tamil",
+          "Telugu",
+          "Kannada"
+        ],
+        "answer": "Malayalam",
+        "explanation": "Jeethu Joseph's 2013 Malayalam original with Mohanlal. It was also remade in Tamil as Papanasam.",
+        "source": "indian_remakes_wikidata.json: Drishyam 2015 <= Drishyam 2013",
+        "kind": "question"
+      },
+      {
+        "id": "ir02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Dil Bechara adapts which Hollywood film?",
+        "options": [
+          "The Fault in Our Stars",
+          "Me Before You",
+          "A Walk to Remember",
+          "Five Feet Apart"
+        ],
+        "answer": "The Fault in Our Stars",
+        "explanation": "It was Sushant Singh Rajput's last film, released in 2020.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir04",
+        "format": "match",
+        "difficulty": 2,
+        "prompt": "Match the Hindi film to the foreign film it's based on.",
+        "pairs": [
+          [
+            "Badla",
+            "The Invisible Guest"
+          ],
+          [
+            "Zinda",
+            "Oldboy"
+          ],
+          [
+            "Bharat",
+            "Ode to My Father"
+          ],
+          [
+            "Brothers",
+            "Warrior"
+          ]
+        ],
+        "explanation": "The originals are from Spain, South Korea, South Korea and the US.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir05",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Bhool Bhulaiyaa, Chandramukhi and Apthamitra all remake which Malayalam classic?",
+        "options": [
+          "Manichitrathazhu",
+          "Kireedam",
+          "Premam",
+          "Thenmavin Kombath"
+        ],
+        "answer": "Manichitrathazhu",
+        "explanation": "Fazil's 1993 film was remade in Kannada, Tamil, Hindi and Bengali.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir06",
+        "format": "odd_one_out",
+        "difficulty": 2,
+        "prompt": "Which of these is NOT a remake of a Korean film?",
+        "options": [
+          "Zinda",
+          "Rocky Handsome",
+          "Radhe",
+          "Badla"
+        ],
+        "answer": "Badla",
+        "explanation": "Badla is from Spain's The Invisible Guest. The others remake Oldboy, The Man from Nowhere and The Outlaws.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Rowdy Rathore (2012) remakes which Telugu film?",
+        "options": [
+          "Vikramarkudu",
+          "Pokiri",
+          "Okkadu",
+          "Magadheera"
+        ],
+        "answer": "Vikramarkudu",
+        "explanation": "Pokiri became Wanted, and Okkadu became Tevar.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir08",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Gabbar Is Back remakes which Tamil film?",
+        "options": [
+          "Ramana",
+          "Ghajini",
+          "Thuppakki",
+          "Kaththi"
+        ],
+        "answer": "Ramana",
+        "explanation": "Ramana (2002) was directed by A.R. Murugadoss. His Thuppakki became Holiday in Hindi.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir09",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Sitaare Zameen Par (2025) remakes which Spanish film?",
+        "options": [
+          "Champions",
+          "The Invisible Guest",
+          "Mirage",
+          "Julia's Eyes"
+        ],
+        "answer": "Champions",
+        "explanation": "All four are Spanish films with Hindi remakes: Badla, Dobaaraa and Blurr.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir10",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Cirkus remakes Gulzar's Angoor. Both come from which Shakespeare play?",
+        "options": [
+          "The Comedy of Errors",
+          "Twelfth Night",
+          "A Midsummer Night's Dream",
+          "Much Ado About Nothing"
+        ],
+        "answer": "The Comedy of Errors",
+        "explanation": "Two sets of twins, separated at birth.",
+        "source": "indian_remakes_wikidata.json: Cirkus <= Angoor; play from general knowledge",
+        "kind": "question"
+      },
+      {
+        "id": "ir11",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Andhadhun grew out of a 2010 French short film. Which one?",
+        "options": [
+          "L'Accordeur (The Piano Tuner)",
+          "La Jetée",
+          "Le Ballon rouge",
+          "Le Samouraï"
+        ],
+        "answer": "L'Accordeur (The Piano Tuner)",
+        "explanation": "Olivier Treiner's short about a pianist who pretends to be blind.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir13",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Aamir Khan's Akele Hum Akele Tum (1995) is based on which Oscar winner?",
+        "options": [
+          "Kramer vs. Kramer",
+          "Ordinary People",
+          "Terms of Endearment",
+          "Rain Man"
+        ],
+        "answer": "Kramer vs. Kramer",
+        "explanation": "It's a custody battle between separated parents.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      },
+      {
+        "id": "ir15",
+        "format": "match",
+        "difficulty": 3,
+        "prompt": "Match the Hindi remake to the language of its original.",
+        "pairs": [
+          [
+            "Bodyguard",
+            "Malayalam"
+          ],
+          [
+            "Son of Sardaar",
+            "Telugu"
+          ],
+          [
+            "Vikram Vedha",
+            "Tamil"
+          ],
+          [
+            "Days of Tafree",
+            "Gujarati"
+          ]
+        ],
+        "explanation": "The originals are Bodyguard (2010), Maryada Ramanna, Vikram Vedha (2017) and Chhello Divas.",
+        "source": "indian_remakes_wikidata.json",
+        "kind": "question"
+      }
+    ],
+    "lifeline": {
+      "word": "DRISHYAM",
+      "clue": "Malayalam thriller remade in Hindi, Tamil and more",
+      "hint": "Mohanlal, 2013"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 Hindi films remade from Korean originals.",
+      "targets": [
+        "Zinda",
+        "Rocky Handsome",
+        "Radhe",
+        "Bharat"
+      ],
+      "others": [
+        "Badla",
+        "Drishyam",
+        "Andhadhun",
+        "Looop Lapeta",
+        "Dil Bechara",
+        "Brothers",
+        "Sitaare Zameen Par",
+        "Farrey",
+        "Akele Hum Akele Tum",
+        "Cirkus",
+        "Rowdy Rathore",
+        "Gabbar Is Back"
+      ]
+    }
+  },
+  {
+    "id": "tame_impala",
+    "title": "Tame Impala",
+    "medium": "music",
+    "audience": "casual (broad fanbase)",
+    "screens": [
+      {
+        "kind": "question",
+        "id": "ti01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Tame Impala is essentially one person. Who?",
+        "explanation": "Watson and Allbrook have played in the live band.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Kevin Parker",
+          "Jay Watson",
+          "Nick Allbrook",
+          "Mac DeMarco"
+        ],
+        "answer": "Kevin Parker"
+      },
+      {
+        "kind": "question",
+        "id": "ti02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which Australian city did Tame Impala come out of?",
+        "explanation": "Parker started the project there in 2007.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Perth",
+          "Sydney",
+          "Melbourne",
+          "Adelaide"
+        ],
+        "answer": "Perth"
+      },
+      {
+        "kind": "question",
+        "id": "ti03",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which song topped triple j's Hottest 100 of the Decade?",
+        "explanation": "It was announced in March 2020.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "The Less I Know the Better",
+          "Let It Happen",
+          "Elephant",
+          "Feels Like We Only Go Backwards"
+        ],
+        "answer": "The Less I Know the Better"
+      },
+      {
+        "kind": "question",
+        "id": "ti04",
+        "format": "order",
+        "difficulty": 2,
+        "prompt": "Put these albums in release order.",
+        "explanation": "2010, 2012, 2015, 2020. Deadbeat followed in 2025.",
+        "source": "artists.json: musicbrainz release_groups",
+        "answer": [
+          "Innerspeaker",
+          "Lonerism",
+          "Currents",
+          "The Slow Rush"
+        ],
+        "items": [
+          "Innerspeaker",
+          "Lonerism",
+          "Currents",
+          "The Slow Rush"
+        ],
+        "shuffle": true
+      },
+      {
+        "kind": "question",
+        "id": "ti05",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Parker co-wrote and produced which pop star's 2024 album, Radical Optimism?",
+        "explanation": "Rihanna covered his 'New Person, Same Old Mistakes' as 'Same Ol' Mistakes'.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Dua Lipa",
+          "Lady Gaga",
+          "Rihanna",
+          "Lorde"
+        ],
+        "answer": "Dua Lipa"
+      },
+      {
+        "kind": "question",
+        "id": "ti06",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Deadbeat's 'Dracula' became a US top-ten hit in a remix with which K-pop star?",
+        "explanation": "It was Tame Impala's first US top-ten hit.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Jennie",
+          "Rosé",
+          "Lisa",
+          "Jungkook"
+        ],
+        "answer": "Jennie"
+      },
+      {
+        "kind": "question",
+        "id": "ti07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Parker played bass on Saturday Night Live for which rapper?",
+        "explanation": "They performed 'Skeletons', which Parker co-wrote, in 2018.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Travis Scott",
+          "Kanye West",
+          "Kendrick Lamar",
+          "A$AP Rocky"
+        ],
+        "answer": "Travis Scott"
+      },
+      {
+        "kind": "question",
+        "id": "ti08",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Lonerism got a Grammy nomination in which category?",
+        "explanation": "That was at the 2014 Grammys.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Best Alternative Music Album",
+          "Best Rock Album",
+          "Album of the Year",
+          "Best New Artist"
+        ],
+        "answer": "Best Alternative Music Album"
+      },
+      {
+        "kind": "question",
+        "id": "ti09",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Which song did Parker release after a Reddit AMA where fans begged for new music?",
+        "explanation": "That was April 2015, ahead of Currents.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Disciples",
+          "Let It Happen",
+          "'Cause I'm a Man",
+          "Eventually"
+        ],
+        "answer": "Disciples"
+      },
+      {
+        "kind": "question",
+        "id": "ti10",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Before Tame Impala, Parker played in a rock duo called what?",
+        "explanation": "Pond and GUM are projects by his Perth bandmates.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "The Dee Dee Dums",
+          "Pond",
+          "GUM",
+          "Mink Mussel Creek"
+        ],
+        "answer": "The Dee Dee Dums"
+      }
+    ],
+    "lifeline": {
+      "word": "CURRENTS",
+      "clue": "The 2015 album that includes Let It Happen",
+      "hint": "Plural of a flow of water or electricity"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 Tame Impala albums.",
+      "targets": [
+        "Innerspeaker",
+        "Lonerism",
+        "Currents",
+        "The Slow Rush"
+      ],
+      "others": [
+        "Rounds",
+        "Pink",
+        "New Energy",
+        "Parallel",
+        "Black Sands",
+        "Migration",
+        "Fragments",
+        "The North Borders",
+        "Atlas",
+        "Bloom",
+        "Solace",
+        "Surrender"
+      ]
+    }
+  },
+  {
+    "id": "four_tet",
+    "title": "Four Tet",
+    "medium": "music",
+    "audience": "diehard-leaning",
+    "screens": [
+      {
+        "kind": "question",
+        "id": "ft01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "What is Four Tet's real name?",
+        "explanation": "Simon Green is Bonobo, William Bevan is Burial and Sam Shepherd is Floating Points.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Kieran Hebden",
+          "Simon Green",
+          "William Bevan",
+          "Sam Shepherd"
+        ],
+        "answer": "Kieran Hebden"
+      },
+      {
+        "kind": "question",
+        "id": "ft02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "In 2023, Four Tet, Fred again.. and Skrillex were a last-minute replacement closing which festival?",
+        "explanation": "They were billed as 'TBA' after Frank Ocean pulled out.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Coachella",
+          "Glastonbury",
+          "Primavera Sound",
+          "Tomorrowland"
+        ],
+        "answer": "Coachella"
+      },
+      {
+        "kind": "question",
+        "id": "ft03",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Before going solo, Hebden was in which post-rock band?",
+        "explanation": "He formed it at school in Putney and signed a deal at 15.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Fridge",
+          "Tortoise",
+          "Mogwai",
+          "Do Make Say Think"
+        ],
+        "answer": "Fridge"
+      },
+      {
+        "kind": "question",
+        "id": "ft04",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "The press coined which genre tag for his 2001 album Pause?",
+        "explanation": "It describes folk samples cut up into electronic music.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Folktronica",
+          "Chillwave",
+          "IDM",
+          "Trip hop"
+        ],
+        "answer": "Folktronica"
+      },
+      {
+        "kind": "question",
+        "id": "ft05",
+        "format": "order",
+        "difficulty": 2,
+        "prompt": "Put these albums in release order.",
+        "explanation": "2003, 2010, 2017, 2024.",
+        "source": "artists.json: musicbrainz release_groups",
+        "answer": [
+          "Rounds",
+          "There Is Love in You",
+          "New Energy",
+          "Three"
+        ],
+        "items": [
+          "Rounds",
+          "There Is Love in You",
+          "New Energy",
+          "Three"
+        ],
+        "shuffle": true
+      },
+      {
+        "kind": "question",
+        "id": "ft06",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Who joined Four Tet and Thom Yorke on the 2011 12-inch Ego / Mirror?",
+        "explanation": "He's also a former schoolmate of Hebden's.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Burial",
+          "Jamie xx",
+          "Caribou",
+          "Floating Points"
+        ],
+        "answer": "Burial"
+      },
+      {
+        "kind": "question",
+        "id": "ft07",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Hebden arranged which 2021 Madlib album?",
+        "explanation": "Madvillainy is Madlib with MF DOOM. Piñata and Bandana are with Freddie Gibbs.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Sound Ancestors",
+          "Madvillainy",
+          "Piñata",
+          "Bandana"
+        ],
+        "answer": "Sound Ancestors"
+      },
+      {
+        "kind": "question",
+        "id": "ft08",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Which label does Hebden run?",
+        "explanation": "Text has also released Fred again.. records.",
+        "source": "artists.json: release_labels (Text Records)",
+        "options": [
+          "Text Records",
+          "Warp",
+          "Hyperdub",
+          "Ninja Tune"
+        ],
+        "answer": "Text Records"
+      },
+      {
+        "kind": "question",
+        "id": "ft09",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "His first solo release, 'Double Density' (1997), came out under which name?",
+        "explanation": "KH, Percussions and 00110100 01010100 are later aliases.",
+        "source": "artists.json: wikipedia; aliases from general knowledge, verify",
+        "options": [
+          "4T Recordings",
+          "KH",
+          "Percussions",
+          "00110100 01010100"
+        ],
+        "answer": "4T Recordings"
+      },
+      {
+        "kind": "question",
+        "id": "ft10",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Which remix is described as his breakout release?",
+        "explanation": "He has remixed Radiohead and Bloc Party too, but this one broke him out.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Aphex Twin, Selected Ambient Works Vol. II opener",
+          "Radiohead, 'Scatterbrain'",
+          "Bloc Party, 'The Prayer'",
+          "Battles, 'Atlas'"
+        ],
+        "answer": "Aphex Twin, Selected Ambient Works Vol. II opener"
+      }
+    ],
+    "lifeline": {
+      "word": "FRIDGE",
+      "clue": "The post-rock band Kieran Hebden was in before going solo",
+      "hint": "Something you keep food in"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 Four Tet albums.",
+      "targets": [
+        "Rounds",
+        "Pink",
+        "New Energy",
+        "Parallel"
+      ],
+      "others": [
+        "Innerspeaker",
+        "Lonerism",
+        "Currents",
+        "The Slow Rush",
+        "Black Sands",
+        "Migration",
+        "Fragments",
+        "The North Borders",
+        "Atlas",
+        "Bloom",
+        "Solace",
+        "Surrender"
+      ]
+    }
+  },
+  {
+    "id": "bonobo",
+    "title": "Bonobo",
+    "medium": "music",
+    "audience": "fan",
+    "screens": [
+      {
+        "kind": "question",
+        "id": "bo01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "What is Bonobo's real name?",
+        "explanation": "He's from England and started out in Brighton.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Simon Green",
+          "Kieran Hebden",
+          "Fred Gibson",
+          "Kevin Parker"
+        ],
+        "answer": "Simon Green"
+      },
+      {
+        "kind": "question",
+        "id": "bo02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which label signed Bonobo in 2001 and has released him ever since?",
+        "explanation": "Ninja Tune is Coldcut's label. XL offered him a deal earlier.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Ninja Tune",
+          "Warp",
+          "Domino",
+          "XL Recordings"
+        ],
+        "answer": "Ninja Tune"
+      },
+      {
+        "kind": "question",
+        "id": "bo03",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which album earned him a Grammy nomination for Best Dance/Electronic Album?",
+        "explanation": "It was released in 2017. 'Bambro Koyo Ganda' was nominated too.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Migration",
+          "Black Sands",
+          "The North Borders",
+          "Fragments"
+        ],
+        "answer": "Migration"
+      },
+      {
+        "kind": "question",
+        "id": "bo04",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "'The Keeper' features which vocalist?",
+        "explanation": "Green later produced her debut album.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Andreya Triana",
+          "Jamila Woods",
+          "Rhye",
+          "Erykah Badu"
+        ],
+        "answer": "Andreya Triana"
+      },
+      {
+        "kind": "question",
+        "id": "bo05",
+        "format": "order",
+        "difficulty": 2,
+        "prompt": "Put these albums in release order.",
+        "explanation": "2006, 2010, 2013, 2022.",
+        "source": "artists.json: musicbrainz release_groups",
+        "answer": [
+          "Days to Come",
+          "Black Sands",
+          "The North Borders",
+          "Fragments"
+        ],
+        "items": [
+          "Days to Come",
+          "Black Sands",
+          "The North Borders",
+          "Fragments"
+        ],
+        "shuffle": true
+      },
+      {
+        "kind": "question",
+        "id": "bo06",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "'Tides' on Fragments is a collaboration with whom?",
+        "explanation": "It was released in October 2021.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Jamila Woods",
+          "Andreya Triana",
+          "Rhye",
+          "Szjerdene"
+        ],
+        "answer": "Jamila Woods"
+      },
+      {
+        "kind": "question",
+        "id": "bo07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "For which album's tour did he first play with a full live band?",
+        "explanation": "That was the 2010 tour.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Black Sands",
+          "Days to Come",
+          "Migration",
+          "Animal Magic"
+        ],
+        "answer": "Black Sands"
+      },
+      {
+        "kind": "question",
+        "id": "bo08",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Early on, he turned down XL and Mute to stay with which small label?",
+        "explanation": "His debut was on a Tru Thoughts compilation in 1999.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Tru Thoughts",
+          "Fly Casual",
+          "Big Dada",
+          "Warp"
+        ],
+        "answer": "Tru Thoughts"
+      },
+      {
+        "kind": "question",
+        "id": "bo09",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "'Bambro Koyo Ganda' features which Gnawa group?",
+        "explanation": "They're a Brooklyn-based Moroccan Gnawa ensemble.",
+        "source": "artists.json: wikipedia (track); featured artist from general knowledge, verify",
+        "options": [
+          "Innov Gnawa",
+          "Tinariwen",
+          "Songhoy Blues",
+          "Bombino"
+        ],
+        "answer": "Innov Gnawa"
+      },
+      {
+        "kind": "question",
+        "id": "bo10",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Which singer appears on The North Borders track 'Heaven for the Sinner'?",
+        "explanation": "Wikipedia lists Badu among his collaborators.",
+        "source": "artists.json: wikipedia; track pairing from general knowledge, verify",
+        "options": [
+          "Erykah Badu",
+          "Andreya Triana",
+          "Grey Reverend",
+          "Szjerdene"
+        ],
+        "answer": "Erykah Badu"
+      }
+    ],
+    "lifeline": {
+      "word": "KERALA",
+      "clue": "Bonobo track named after an Indian state",
+      "hint": "From Migration"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 Bonobo albums.",
+      "targets": [
+        "Black Sands",
+        "Migration",
+        "Fragments",
+        "The North Borders"
+      ],
+      "others": [
+        "Rounds",
+        "Pink",
+        "New Energy",
+        "Parallel",
+        "Innerspeaker",
+        "Lonerism",
+        "Currents",
+        "The Slow Rush",
+        "Atlas",
+        "Bloom",
+        "Solace",
+        "Surrender"
+      ]
+    }
+  },
+  {
+    "id": "rufus_du_sol",
+    "title": "RÜFÜS DU SOL",
+    "medium": "music",
+    "audience": "casual-to-fan (live-show fandom)",
+    "screens": [
+      {
+        "kind": "question",
+        "id": "rd01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which city is RÜFÜS DU SOL from?",
+        "explanation": "They're a trio: Tyrone Lindqvist, Jon George and James Hunt.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Perth",
+          "Brisbane"
+        ],
+        "answer": "Sydney"
+      },
+      {
+        "kind": "question",
+        "id": "rd02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which song won them a Grammy?",
+        "explanation": "They won Best Dance/Electronic Recording in 2022, after two earlier nominations.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Alive",
+          "Innerbloom",
+          "Underwater",
+          "On My Knees"
+        ],
+        "answer": "Alive"
+      },
+      {
+        "kind": "question",
+        "id": "rd03",
+        "format": "order",
+        "difficulty": 2,
+        "prompt": "Put these albums in release order.",
+        "explanation": "2013, 2016, 2018, 2021. Inhale / Exhale followed in 2024.",
+        "source": "artists.json: musicbrainz release_groups",
+        "answer": [
+          "Atlas",
+          "Bloom",
+          "Solace",
+          "Surrender"
+        ],
+        "items": [
+          "Atlas",
+          "Bloom",
+          "Solace",
+          "Surrender"
+        ],
+        "shuffle": true
+      },
+      {
+        "kind": "question",
+        "id": "rd04",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Their 2020 live album and film were shot in which US national park?",
+        "explanation": "It was presented by Mixmag and their label Rose Avenue.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Joshua Tree",
+          "Yosemite",
+          "Death Valley",
+          "Zion"
+        ],
+        "answer": "Joshua Tree"
+      },
+      {
+        "kind": "question",
+        "id": "rd05",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Who is the lead vocalist?",
+        "explanation": "George plays keys and Hunt plays drums. Kevin Parker is Tame Impala.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Tyrone Lindqvist",
+          "Jon George",
+          "James Hunt",
+          "Kevin Parker"
+        ],
+        "answer": "Tyrone Lindqvist"
+      },
+      {
+        "kind": "question",
+        "id": "rd06",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "For Bloom's 10th anniversary, which composer reimagined 'Innerbloom' with them?",
+        "explanation": "It came out in November 2026.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Hans Zimmer",
+          "Max Richter",
+          "Ólafur Arnalds",
+          "Nils Frahm"
+        ],
+        "answer": "Hans Zimmer"
+      },
+      {
+        "kind": "question",
+        "id": "rd07",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which debut album went to #1 in Australia?",
+        "explanation": "It was released in 2013. Bloom also debuted at #1, in 2016.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Atlas",
+          "Bloom",
+          "Solace",
+          "Surrender"
+        ],
+        "answer": "Atlas"
+      },
+      {
+        "kind": "question",
+        "id": "rd08",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Outside Australia they were first released under which name?",
+        "explanation": "MusicBrainz lists them as 'formerly known as RÜFÜS'.",
+        "source": "artists.json: musicbrainz disambiguation and aliases",
+        "options": [
+          "RÜFÜS",
+          "Du Sol",
+          "Sol Collective",
+          "Rüfüs & the Sun"
+        ],
+        "answer": "RÜFÜS"
+      },
+      {
+        "kind": "question",
+        "id": "rd09",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "Which label released their Live from Joshua Tree album and film?",
+        "explanation": "Rose Avenue presented it with Mixmag. Sweat It Out released their early music in Australia.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Rose Avenue",
+          "Anjunadeep",
+          "Sweat It Out",
+          "Ultra"
+        ],
+        "answer": "Rose Avenue"
+      },
+      {
+        "kind": "question",
+        "id": "rd10",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "In which year was Inhale / Exhale released?",
+        "explanation": "It's their fifth studio album.",
+        "source": "artists.json: musicbrainz release_groups",
+        "options": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "answer": "2024"
+      }
+    ],
+    "lifeline": {
+      "word": "INNERBLOOM",
+      "clue": "The long, slow-building Bloom track fans treat as their anthem",
+      "hint": "Two words fused into one"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 RÜFÜS DU SOL albums.",
+      "targets": [
+        "Atlas",
+        "Bloom",
+        "Solace",
+        "Surrender"
+      ],
+      "others": [
+        "Rounds",
+        "Pink",
+        "New Energy",
+        "Parallel",
+        "Innerspeaker",
+        "Lonerism",
+        "Currents",
+        "The Slow Rush",
+        "Black Sands",
+        "Migration",
+        "Fragments",
+        "The North Borders"
+      ]
+    }
+  },
+  {
+    "id": "fred_again",
+    "title": "Fred again..",
+    "medium": "music",
+    "audience": "casual-to-fan (big, recent, social)",
+    "screens": [
+      {
+        "kind": "question",
+        "id": "fa01",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "What is the Actual Life series built from?",
+        "explanation": "He calls it a 'collaborative diary' that started during the pandemic.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Voice memos and real-world clips",
+          "Old soul records only",
+          "Live field recordings of crowds",
+          "AI-generated vocals"
+        ],
+        "answer": "Voice memos and real-world clips"
+      },
+      {
+        "kind": "question",
+        "id": "fa02",
+        "format": "mcq",
+        "difficulty": 1,
+        "prompt": "Which artist joined him and Four Tet to close Coachella 2023?",
+        "explanation": "They were a last-minute replacement for Frank Ocean.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Skrillex",
+          "Calvin Harris",
+          "Jamie xx",
+          "Swedish House Mafia"
+        ],
+        "answer": "Skrillex"
+      },
+      {
+        "kind": "question",
+        "id": "fa03",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which Grammy-winning track features Flowdan?",
+        "explanation": "With Skrillex. It won Best Dance/Electronic Recording in 2024.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Rumble",
+          "Delilah (pull me out of this)",
+          "Jungle",
+          "leavemealone"
+        ],
+        "answer": "Rumble"
+      },
+      {
+        "kind": "question",
+        "id": "fa04",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Secret Life (2023) is an ambient album made with which legend, who mentored him as a teen?",
+        "explanation": "He met Eno at 16 in an a cappella group.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Brian Eno",
+          "Damon Albarn",
+          "Ryuichi Sakamoto",
+          "Thom Yorke"
+        ],
+        "answer": "Brian Eno"
+      },
+      {
+        "kind": "question",
+        "id": "fa05",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "He wrote or produced 12 of 15 tracks on which Ed Sheeran album?",
+        "explanation": "It was released in 2019.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "No.6 Collaborations Project",
+          "÷ (Divide)",
+          "= (Equals)",
+          "- (Subtract)"
+        ],
+        "answer": "No.6 Collaborations Project"
+      },
+      {
+        "kind": "question",
+        "id": "fa06",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "'Marea (We've Lost Dancing)' plays in which Palme d'Or winner?",
+        "explanation": "Ruben Östlund's 2022 film.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Triangle of Sadness",
+          "Anatomy of a Fall",
+          "The Square",
+          "Titane"
+        ],
+        "answer": "Triangle of Sadness"
+      },
+      {
+        "kind": "question",
+        "id": "fa07",
+        "format": "order",
+        "difficulty": 2,
+        "prompt": "Put these in release order.",
+        "explanation": "2021, 2022, 2023, 2024.",
+        "source": "artists.json: musicbrainz release_groups",
+        "answer": [
+          "Actual Life",
+          "Actual Life 3",
+          "Secret Life",
+          "ten days"
+        ],
+        "items": [
+          "Actual Life",
+          "Actual Life 3",
+          "Secret Life",
+          "ten days"
+        ],
+        "shuffle": true
+      },
+      {
+        "kind": "question",
+        "id": "fa08",
+        "format": "mcq",
+        "difficulty": 2,
+        "prompt": "Which UK number one did he co-produce for Stormzy?",
+        "explanation": "It features Ed Sheeran and Burna Boy.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Own It",
+          "Vossi Bop",
+          "Shut Up",
+          "Big for Your Boots"
+        ],
+        "answer": "Own It"
+      },
+      {
+        "kind": "question",
+        "id": "fa09",
+        "format": "mcq",
+        "difficulty": 3,
+        "prompt": "'leavemealone' (2023) features which rapper?",
+        "explanation": "His joint EP with Skepta came in 2025.",
+        "source": "artists.json: wikipedia + musicbrainz",
+        "options": [
+          "Baby Keem",
+          "Skepta",
+          "Flowdan",
+          "Kendrick Lamar"
+        ],
+        "answer": "Baby Keem"
+      },
+      {
+        "kind": "question",
+        "id": "fa10",
+        "format": "odd_one_out",
+        "difficulty": 3,
+        "prompt": "Actual Life 3 singles are named after people. Which is NOT from Actual Life 3?",
+        "explanation": "'Kyle (i found you)' is from Actual Life 2. Danielle, Bleu, Kammy, Delilah and Clara are the Actual Life 3 singles.",
+        "source": "artists.json: wikipedia (AL3 singles); Kyle on AL2 from general knowledge, verify",
+        "options": [
+          "Kyle",
+          "Kammy",
+          "Bleu",
+          "Delilah"
+        ],
+        "answer": "Kyle"
+      }
+    ],
+    "lifeline": {
+      "word": "RUMBLE",
+      "clue": "Grammy-winning track with Skrillex and Flowdan",
+      "hint": "Released January 2023"
+    },
+    "round": {
+      "kind": "flip",
+      "prompt": "Find the 4 Fred again.. albums.",
+      "targets": [
+        "Actual Life",
+        "Actual Life 3",
+        "Secret Life",
+        "ten days"
+      ],
+      "others": [
+        "Rounds",
+        "Pink",
+        "New Energy",
+        "Parallel",
+        "Innerspeaker",
+        "Lonerism",
+        "Currents",
+        "The Slow Rush",
+        "Black Sands",
+        "Migration",
+        "Fragments",
+        "The North Borders"
+      ]
+    }
+  }
+]
