@@ -69,6 +69,8 @@ export default function App() {
   const [route, setRoute] = useState(location.hash)
   const [player, setP] = useState(getPlayer())
   const [play, setPlay] = useState(null)
+  const [pending, setPending] = useState(null)
+  const start = pl => player ? setPlay(pl) : setPending(pl)
   const [, bump] = useState(0)
   useEffect(() => { const h = () => setRoute(location.hash); addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, [])
   useEffect(() => {
@@ -79,38 +81,34 @@ export default function App() {
   }, [player, play])
   useEffect(() => {
     const m = route.match(/^#\/c\/([^/]+)\/(\d+)\/(\d+)\/(.*)$/)
-    if (!m || !player) return
+    if (!m) return
     const r = findRound(m[1])
     history.replaceState(null, '', location.pathname); setRoute('')
-    if (r) { log('challenge_open', { item_id: r.id }); setPlay({ round: r, ctx: 'feed', ch: { score: +m[2], total: +m[3], name: decodeURIComponent(m[4]) } }) }
+    if (r) { log('challenge_open', { item_id: r.id }); start({ round: r, ctx: 'feed', ch: { score: +m[2], total: +m[3], name: decodeURIComponent(m[4]) } }) }
   }, [route, player])
   if (route.startsWith('#/results')) return <Results />
-  if (!player) return <Welcome onDone={p => { setPlayer(p); setP(p) }} />
+  if (!player && pending) return <NameGate onBack={() => setPending(null)} onDone={p => { setPlayer(p); setP(p); setPlay(pending); setPending(null) }} />
   const next = cur => {
     const done = DONE()
     let r = cur.ctx === 'subject' ? ROUNDS.find(x => x.set.id === cur.round.set.id && !done[x.id]) : null
     const ctx = r ? 'subject' : 'feed'
-    r ||= feedOrder(player.id).find(x => !done[x.id] && (!cur.medium || x.set.medium === cur.medium))
+    if (!r && cur.ctx === 'subject') { setPlay(null); bump(x => x + 1); scrollTo(0, 0); return }
+    r ||= feedOrder(player?.id).find(x => !done[x.id] && (!cur.medium || x.set.medium === cur.medium))
     setPlay(r ? { round: r, ctx, medium: cur.medium } : null); bump(x => x + 1); scrollTo(0, 0)
   }
   if (play) return <RoundRunner key={play.round.id} {...play} onExit={() => { setPlay(null); bump(x => x + 1) }} onNext={() => next(play)} />
-  return <Home player={player} onPlay={p => setPlay(p)} />
+  return <Home player={player} onPlay={start} />
 }
 
-function Welcome({ onDone }) {
+function NameGate({ onDone, onBack }) {
   const [name, setName] = useState('')
-  const [seg, setSeg] = useState('')
+  const go = () => name.trim() && onDone({ id: uuid(), name: name.trim() })
   return <div className="app">
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-      <div className="top" style={{ marginBottom: 6 }}>Fanatic · early test</div>
-      <h1 className="hero">How deep does your fandom go?</h1>
-      <p>Short rounds on film and music. Play one, swipe to the next.</p>
-      <input type="text" placeholder="Your first name" value={name} onChange={e => setName(e.target.value)} maxLength={40} />
-      <p style={{ marginBottom: 8, fontSize: 14 }}>How deep are you into film and music?</p>
-      <div className="chips">
-        {[['casual', 'Casual'], ['fan', 'Proper fan'], ['diehard', 'Diehard']].map(([k, l]) => <button key={k} className={'chip ' + (seg === k ? 'on' : '')} onClick={() => setSeg(k)}>{l}</button>)}
-      </div>
-      <button className="btn" disabled={!name.trim() || !seg} onClick={() => onDone({ id: uuid(), name: name.trim(), segment: seg })}>Let's go</button>
+      <h1 className="hero">What's your name?</h1>
+      <input type="text" autoFocus placeholder="First name" value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && go()} maxLength={40} />
+      <button className="btn" disabled={!name.trim()} onClick={go}>Start</button>
+      <button className="link" onClick={onBack}>Back</button>
     </div>
   </div>
 }
@@ -119,7 +117,7 @@ function Home({ player, onPlay }) {
   const [med, setMed] = useState(LS('fr_medium') || 'music')
   const pickMed = m => { setMed(m); LS('fr_medium', m); log('medium_toggle', { value: m }) }
   const done = DONE(), d = today(), daily = dailyRound(d), dd = done[daily.id]
-  const feed = feedOrder(player.id).filter(r => r.set.medium === med)
+  const feed = feedOrder(player?.id).filter(r => r.set.medium === med)
   const nextR = feed.find(r => !done[r.id])
   const subs = SETS.map((s, i) => [s, i]).filter(([s]) => s.medium === med)
   const [selAll, setSelAll] = useState(() => { try { return JSON.parse(LS('fr_sel') || '{}') } catch { return {} } })
