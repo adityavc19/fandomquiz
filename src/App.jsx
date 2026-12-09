@@ -278,11 +278,31 @@ function Question({ q, setId, onDone, onNext }) {
     </>}
   </>
 }
+function Pixel({ src, open }) {
+  const cv = useRef(null), im = useRef(null), [ok, setOk] = useState(false), [bad, setBad] = useState(false)
+  const draw = n => {
+    const c = cv.current, i = im.current; if (!c || !i) return
+    const S = 300; c.width = S; c.height = S
+    const t = document.createElement('canvas'); t.width = n; t.height = n
+    const g = t.getContext('2d'); g.imageSmoothingEnabled = true; g.drawImage(i, 0, 0, n, n)
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(t, 0, 0, S, S)
+  }
+  useEffect(() => { const i = new Image(); i.onload = () => { im.current = i; setOk(true) }; i.onerror = () => setBad(true); i.src = src }, [src])
+  useEffect(() => {
+    if (!ok) return
+    if (!open) { draw(14); return }
+    const steps = [18, 30, 60, 120, 300]; let k = 0
+    const iv = setInterval(() => { draw(steps[k++]); if (k >= steps.length) clearInterval(iv) }, 110)
+    return () => clearInterval(iv)
+  }, [ok, open])
+  if (bad) return null
+  return <canvas ref={cv} className="pxl" />
+}
 function BlurCover({ q, setId, res, finish }) {
   const opts = useMemo(() => shuffle(q.options, hash(q.id)), [q])
   const [pick, setPick] = useState(null)
   return <>
-    <div className={'blurcov' + (res ? ' open' : '')}><Cov src={coverFor(setId, q.answer)} size={300} r={0} /></div>
+    <div className="blurcov"><Pixel src={coverFor(setId, q.answer)} open={!!res} /></div>
     <>{opts.map(o => {
       let cls = 'opt'
       if (res) cls += o === q.answer ? ' ok' : o === pick ? ' bad' : ' dim'
