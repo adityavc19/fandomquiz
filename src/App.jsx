@@ -76,15 +76,16 @@ export default function App() {
   const [player, setP] = useState(getPlayer())
   const [play, setPlay] = useState(null)
   const [pending, setPending] = useState(null)
-  const [tab, setTab] = useState('home')
-  const [artist, setArtist] = useState(null)
+  const entry = window.__ENTRY && SETS.some(x => x.id === window.__ENTRY) ? window.__ENTRY : null
+  const [tab, setTab] = useState(entry ? 'games' : 'home')
+  const [artist, setArtist] = useState(entry)
   const openArtist = id => { setTab('games'); setArtist(id); scrollTo(0, 0) }
   const start = pl => player ? setPlay(pl) : setPending(pl)
   const [, bump] = useState(0)
   useEffect(() => { const h = () => setRoute(location.hash); addEventListener('hashchange', h); return () => removeEventListener('hashchange', h) }, [])
   useEffect(() => {
     if (!player) return
-    log('visit', { day: today() })
+    log('visit', { day: today(), ...(entry ? { src: entry } : {}) })
     const v = () => { if (document.visibilityState === 'hidden') log('leave', { set_id: play?.round.set.id || null, step: window.__step || null }) }
     document.addEventListener('visibilitychange', v); return () => document.removeEventListener('visibilitychange', v)
   }, [player, play])
@@ -96,7 +97,7 @@ export default function App() {
     if (r) { log('challenge_open', { item_id: r.id }); start({ round: r, ctx: 'feed', ch: { score: +m[2], total: +m[3], name: decodeURIComponent(m[4]) } }) }
   }, [route, player])
   if (route.startsWith('#/results')) return <Results />
-  if (!player && pending) return <NameGate onBack={() => setPending(null)} onDone={p => { setPlayer(p); setP(p); setPlay(pending); setPending(null) }} />
+  if (!player && pending) return <NameGate onBack={() => setPending(null)} onDone={p => { p = entry ? { ...p, segment: entry } : p; setPlayer(p); setP(p); setPlay(pending); setPending(null) }} />
   const next = cur => {
     const done = DONE()
     let r = cur.ctx === 'subject' ? ROUNDS.find(x => x.set.id === cur.round.set.id && !done[x.id]) : null
@@ -107,11 +108,12 @@ export default function App() {
   }
   if (play) return <RoundRunner key={play.round.id} {...play} onExit={() => { setPlay(null); bump(x => x + 1) }} onNext={() => next(play)} />
   const go = t => { setTab(t); setArtist(null); scrollTo(0, 0) }
-  return <><div style={{ paddingBottom: 76 }}>
+  const focus = entry && artist === entry && ratingOf(entry).done === 0 // arrived by an artist link, nothing played yet: show only that artist
+  return <><div style={{ paddingBottom: focus ? 24 : 76 }}>
     {tab === 'home' && <Home player={player} onPlay={p => { setArtist(null); start(p) }} onOpen={openArtist} onGames={() => go('games')} />}
-    {tab === 'games' && (artist ? <ArtistPage id={artist} player={player} onBack={() => setArtist(null)} onPlay={start} /> : <Games onOpen={openArtist} />)}
+    {tab === 'games' && (artist ? <ArtistPage id={artist} player={player} onBack={focus ? null : () => setArtist(null)} onPlay={start} /> : <Games onOpen={openArtist} />)}
     {tab === 'you' && <You player={player} onOpen={openArtist} />}
-  </div><Tabs tab={tab} onTab={go} /></>
+  </div>{!focus && <Tabs tab={tab} onTab={go} />}</>
 }
 
 function NameGate({ onDone, onBack }) {
@@ -181,7 +183,7 @@ function ArtistPage({ id, player, onBack, onPlay }) {
   const myRank = lb && lb.length >= 3 ? lb.findIndex(p => p.me) + 1 : 0
   useEffect(() => { let on = true; sb.rpc('get_leaderboard', { p_set: id, p_player: player?.id || null }).then(({ data, error }) => { if (on) setLb(error ? [] : data || []) }); return () => { on = false } }, [id, player?.id, R.done])
   return <div className="app" style={{ '--key': keyFor(id) }}>
-    <div className="top"><button className="link" onClick={onBack}>← Games</button><span>{s.medium}</span></div>
+    <div className="top">{onBack ? <button className="link" onClick={onBack}>← Games</button> : <span className="brand">FANATIC</span>}<span>{s.medium}</span></div>
     <div className="ahead"><Thumb s={s} size={96} r={14} /><div><h1 className="hero" style={{ fontSize: 30, margin: 0 }}>{s.title}</h1>
       <small className="sub">{R.done}/{R.of} rounds done</small></div></div>
     <div className="rating"><div><b>{R.score != null ? R.score : '—'}</b><small>your fan score</small></div>
