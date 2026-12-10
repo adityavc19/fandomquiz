@@ -35,6 +35,10 @@ jobs:
           else
             cp -r sets/dist/* site/
           fi
+      - name: Keep old /rounds/ link working
+        run: |
+          mkdir -p site/rounds
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><link rel="canonical" href="../"><a href="../">Open Fanatic</a>' > site/rounds/index.html
       - name: Deploy to Surge
         if: env.SURGE_TOKEN != ''
         run: npx --yes surge ./site "$SURGE_DOMAIN"
